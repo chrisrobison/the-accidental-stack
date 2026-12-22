@@ -1,0 +1,180 @@
+{
+  "environment": {
+    "node": "v22.23.5",
+    "react": "19.3.1",
+    "vite": "7.3.8",
+    "platform": "linux-x64"
+  },
+  "native": {
+    "installMs": 0,
+    "buildMs": 0,
+    "installedPackages": 0,
+    "nodeModulesBytes": 0,
+    "nodeModulesFiles": 0,
+    "source": {
+      "count": 5,
+      "rawBytes": 13837,
+      "gzipBytes": 4702,
+      "lines": 457,
+      "details": [
+        {
+          "file": "api.js",
+          "rawBytes": 899,
+          "gzipBytes": 447,
+          "lines": 27
+        },
+        {
+          "file": "app.js",
+          "rawBytes": 6249,
+          "gzipBytes": 1802,
+          "lines": 230
+        },
+        {
+          "file": "domain.js",
+          "rawBytes": 1289,
+          "gzipBytes": 594,
+          "lines": 43
+        },
+        {
+          "file": "index.html",
+          "rawBytes": 3066,
+          "gzipBytes": 953,
+          "lines": 88
+        },
+        {
+          "file": "styles.css",
+          "rawBytes": 2334,
+          "gzipBytes": 906,
+          "lines": 69
+        }
+      ]
+    },
+    "deployed": {
+      "count": 5,
+      "rawBytes": 13837,
+      "gzipBytes": 4702,
+      "lines": 457,
+      "details": [
+        {
+          "file": "api.js",
+          "rawBytes": 899,
+          "gzipBytes": 447,
+          "lines": 27
+        },
+        {
+          "file": "app.js",
+          "rawBytes": 6249,
+          "gzipBytes": 1802,
+          "lines": 230
+        },
+        {
+          "file": "domain.js",
+          "rawBytes": 1289,
+          "gzipBytes": 594,
+          "lines": 43
+        },
+        {
+          "file": "index.html",
+          "rawBytes": 3066,
+          "gzipBytes": 953,
+          "lines": 88
+        },
+        {
+          "file": "styles.css",
+          "rawBytes": 2334,
+          "gzipBytes": 906,
+          "lines": 69
+        }
+      ]
+    }
+  },
+  "react": {
+    "installMs": 12344,
+    "buildMs": 2289,
+    "installedPackages": 115,
+    "nodeModulesBytes": 38672304,
+    "nodeModulesFiles": 2273,
+    "source": {
+      "count": 8,
+      "rawBytes": 13804,
+      "gzipBytes": 4821,
+      "lines": 434,
+      "details": [
+        {
+          "file": "package.json",
+          "rawBytes": 357,
+          "gzipBytes": 201,
+          "lines": 20
+        },
+        {
+          "file": "vite.config.js",
+          "rawBytes": 135,
+          "gzipBytes": 120,
+          "lines": 7
+        },
+        {
+          "file": "index.html",
+          "rawBytes": 292,
+          "gzipBytes": 220,
+          "lines": 13
+        },
+        {
+          "file": "src/App.jsx",
+          "rawBytes": 8264,
+          "gzipBytes": 2164,
+          "lines": 244
+        },
+        {
+          "file": "src/api.js",
+          "rawBytes": 899,
+          "gzipBytes": 447,
+          "lines": 27
+        },
+        {
+          "file": "src/domain.js",
+          "rawBytes": 1289,
+          "gzipBytes": 594,
+          "lines": 43
+        },
+        {
+          "file": "src/main.jsx",
+          "rawBytes": 234,
+          "gzipBytes": 169,
+          "lines": 11
+        },
+        {
+          "file": "src/styles.css",
+          "rawBytes": 2334,
+          "gzipBytes": 906,
+          "lines": 69
+        }
+      ]
+    },
+    "deployed": {
+      "count": 3,
+      "rawBytes": 231359,
+      "gzipBytes": 72400,
+      "lines": 26,
+      "details": [
+        {
+          "file": "assets/index-CAQUZaZk.js",
+          "rawBytes": 229037,
+          "gzipBytes": 71307,
+          "lines": 10
+        },
+        {
+          "file": "assets/index-DnYkROXQ.css",
+          "rawBytes": 1934,
+          "gzipBytes": 820,
+          "lines": 2
+        },
+        {
+          "file": "index.html",
+          "rawBytes": 388,
+          "gzipBytes": 273,
+          "lines": 14
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Venue Bookings (Browser-Native)</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Venue Bookings</h1>
+      <div id="summary" class="summary" aria-live="polite"></div>
+    </header>
+
+    <section class="panel toolbar" aria-label="Filter bookings">
+      <div class="field">
+        <label for="search">Search</label>
+        <input id="search" type="search" placeholder="Title, customer, or ID">
+      </div>
+      <div class="field">
+        <label for="status-filter">Status</label>
+        <select id="status-filter">
+          <option value="all">All statuses</option>
+          <option value="inquiry">Inquiry</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+    </section>
+
+    <div id="banner" aria-live="polite"></div>
+
+    <div class="layout">
+      <section class="panel" aria-label="Bookings list">
+        <table>
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th>Customer</th>
+              <th>Date</th>
+              <th>Cap.</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="bookings-body"></tbody>
+        </table>
+        <p id="empty-state" class="muted" hidden>No bookings match the current filter.</p>
+      </section>
+
+      <aside class="panel" aria-label="Edit booking">
+        <h2 style="margin-top:0;font-size:1.1rem">Edit Booking</h2>
+        <p id="editor-placeholder" class="muted">Select a booking to edit its details.</p>
+        <form id="editor-form" class="editor-form" hidden novalidate>
+          <div class="field">
+            <label for="edit-title">Event title</label>
+            <input id="edit-title" name="title" required>
+          </div>
+          <div class="field">
+            <label for="edit-date">Date</label>
+            <input id="edit-date" name="date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="edit-capacity">Capacity</label>
+            <input id="edit-capacity" name="capacity" type="number" min="1" step="1" required>
+          </div>
+          <div class="field">
+            <label for="edit-status">Status</label>
+            <select id="edit-status" name="status">
+              <option value="inquiry">Inquiry</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div id="editor-errors" aria-live="polite"></div>
+          <div class="actions">
+            <button id="save-btn" class="primary" type="submit">Save changes</button>
+            <button id="cancel-btn" type="button">Cancel</button>
+          </div>
+        </form>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
