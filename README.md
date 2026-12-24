@@ -4,7 +4,7 @@
 
 **Christopher Robison**
 
-Modern web stacks accumulated one reasonable solution at a time. As the browser grew into a capable application platform, some of those original requirements changed. This book takes a practical, historically grounded look at what web tooling brought us, what browsers now provide natively, and how to choose an architecture deliberately. Frameworks and build tools may be the right choice; the goal is to understand the trade before making it.
+Modern web stacks accumulated one reasonable solution at a time. Now that the browser has grown into a capable application platform, some of those original solutions should be re-examined. This book takes a practical, historically grounded look at what web tooling brought us, what browsers now provide natively, and how to choose an architecture deliberately. Frameworks and build tools may be the right choice; the goal is to understand the trade before making it.
 
 ## Repository Layout
 
