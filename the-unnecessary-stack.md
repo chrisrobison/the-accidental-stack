@@ -29,6 +29,11 @@
 13. AI and the End of One-Size-Fits-All Software
 14. Making Complexity Intentional
 
+### Back Matter
+- Notes and Further Reading
+- Colophon
+- About the Author
+
 ---
 
 ## Introduction: The Weight We Forgot We Were Carrying
@@ -1701,6 +1706,13 @@ Open your editor and build something. The web grew up. We get to build like it.
 - MDN, [`Element.innerHTML`](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML) security considerations (Chapters 7, 9).
 - TypeScript documentation, [`checkJs`](https://www.typescriptlang.org/tsconfig/checkJs.html) and `noEmit` (Chapter 5).
 
+## Hummingbird natural history (Colophon)
+
+- University of Michigan Museum of Zoology, Animal Diversity Web, [Trochilidae (hummingbirds)](https://animaldiversity.org/accounts/Trochilidae/): classification, range, diet, and torpor.
+- Smithsonian's National Zoo and Conservation Biology Institute, [Hummingbirds](https://nationalzoo.si.edu/migratory-birds/hummingbirds): size, plumage, and flight.
+- National Audubon Society, [Hummingbird Flight Is Like Nothing Else in the Bird World](https://www.audubon.org/news/hummingbird-flight-nothing-else-bird-world): flight maneuverability and wingbeat frequency.
+- Alejandro Rico-Guevara, Tai-Hsi Fan, and Margaret A. Rubega, [Hummingbird tongues are elastic micropumps](https://doi.org/10.1098/rspb.2015.1014), *Proceedings of the Royal Society B*, 282 (2015), 20151014.
+
 ## Companion books and projects
 
 - Christopher Robison, *Learning LARC: A Hands-On Guide to Modern Web Development*, LARC Press, 2026.
@@ -1710,3 +1722,45 @@ Open your editor and build something. The web grew up. We get to build like it.
 - [CURTV](https://curtv.com/crvideo/channels): scheduled broadcast channels that sparked Qew Studio.
 - [Qew Studio](https://github.com/chrisrobison/qew-studio) ([web examples](https://chrisrobison.github.io/qew-studio/)): declarative text-driven multimedia timeline runtime and editor.
 - [Backstage](https://github.com/chrisrobison/panic-backstage): live-venue booking and operations prototype.
+
+---
+
+# Colophon
+
+The animal on the cover of *The Accidental Stack* is a hummingbird, a member of the family Trochilidae. The illustration is an original, AI-generated engraving-style interpretation of a hummingbird in flight; it does not depict an identified species.
+
+**Scientific classification**
+
+- Kingdom: Animalia
+- Phylum: Chordata
+- Class: Aves
+- Order: Apodiformes
+- Family: Trochilidae
+
+Hummingbirds are native to the Americas, with the greatest diversity in the tropics. Their closest relatives include the swifts and treeswifts. They are among the smallest birds in the world: the bee hummingbird (*Mellisuga helenae*) of Cuba weighs about two grams.
+
+What sets hummingbirds apart is their extraordinary maneuverability. They can remain suspended in midair, fly backward, and make abrupt changes in direction. Their wings beat dozens of times a second, producing the distinctive hum that gives the birds their name. Many species also have iridescent throat feathers, or gorgets, whose brilliant colors can appear or disappear as the angle of the light changes.
+
+Such aerial acrobatics come with an enormous appetite. Hummingbirds feed largely on nectar and supplement their diet with small insects. To conserve energy, many can enter a state called torpor, during which their body temperature and metabolic rate fall considerably.
+
+One of my favorite discoveries about the hummingbird is comparatively recent. For a long time, scientists thought the grooves in its tongue filled with nectar through capillary action. In 2015, researchers using high-speed cameras demonstrated a different mechanism: the tongue is compressed as it passes through the bill, and its grooves spring open on contact with nectar, drawing the liquid in. The tongue functions as a tiny elastic pump. Even something as familiar as a hummingbird can reward a fresh look at how it actually works.
+
+## Why a hummingbird?
+
+I chose the hummingbird because it captures something I had rediscovered in my own work: the pleasure of being able to move quickly, change direction, and do a surprising amount without carrying a lot of weight.
+
+There is another reason it makes an appropriate mascot for this book. A hummingbird may look effortless in flight, but its agility depends on highly specialized anatomy and an expensive metabolism. The bird isn't simple. Its complexity has a job.
+
+Software can benefit from the same distinction. Some complexity buys us capabilities we need; some is baggage we have grown accustomed to carrying. The trick is learning to tell the difference.
+
+---
+
+# About the Author
+
+Christopher Robison has been working professionally in software since 1996. His career has taken him through Internet service providers, early web startups, online securities trading, biotechnology, digital advertising, and transportation. Along the way, he has built software for small companies and large organizations, managed engineering teams, and worked on advertising systems serving more than a billion impressions a day. He has served as CTO of D. Harris Tours, where software has the rather tangible job of getting people and buses to the right places.
+
+After years of building applications with successive generations of web frameworks, he rediscovered how much he enjoyed developing directly against the browser platform. He created [LARC](https://larcjs.com/), an open-source toolkit for composing web applications using standard browser technologies, and is the author of *Learning LARC* and *Building with LARC*. His other projects include a browser-based game engine, multimedia tools, and software for running live music venues.
+
+Christopher lives in San Francisco and has a particular weakness for making machines that make things. His projects outside software include building 3D printers, a laser cutter and engraver, and a 3D scanner from repurposed video game hardware.
+
+More of his work can be found at [github.com/chrisrobison](https://github.com/chrisrobison).

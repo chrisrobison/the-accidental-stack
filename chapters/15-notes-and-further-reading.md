@@ -21,6 +21,13 @@
 - MDN, [`Element.innerHTML`](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML) security considerations (Chapters 7, 9).
 - TypeScript documentation, [`checkJs`](https://www.typescriptlang.org/tsconfig/checkJs.html) and `noEmit` (Chapter 5).
 
+## Hummingbird natural history (Colophon)
+
+- University of Michigan Museum of Zoology, Animal Diversity Web, [Trochilidae (hummingbirds)](https://animaldiversity.org/accounts/Trochilidae/): classification, range, diet, and torpor.
+- Smithsonian's National Zoo and Conservation Biology Institute, [Hummingbirds](https://nationalzoo.si.edu/migratory-birds/hummingbirds): size, plumage, and flight.
+- National Audubon Society, [Hummingbird Flight Is Like Nothing Else in the Bird World](https://www.audubon.org/news/hummingbird-flight-nothing-else-bird-world): flight maneuverability and wingbeat frequency.
+- Alejandro Rico-Guevara, Tai-Hsi Fan, and Margaret A. Rubega, [Hummingbird tongues are elastic micropumps](https://doi.org/10.1098/rspb.2015.1014), *Proceedings of the Royal Society B*, 282 (2015), 20151014.
+
 ## Companion books and projects
 
 - Christopher Robison, *Learning LARC: A Hands-On Guide to Modern Web Development*, LARC Press, 2026.

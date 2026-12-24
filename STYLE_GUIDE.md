@@ -45,6 +45,12 @@ To prevent recycling the same five ideas across 14 chapters, each chapter owns o
 - **Ch. 13: AI and the End of One-Size-Fits-All Software**: How LLMs change build-vs-buy economics, how AI also amplifies stack bloat, bespoke role-specific UIs, what engineering judgment remains ours.
 - **Ch. 14: Making Complexity Intentional**: Crisp principles for choosing an architecture deliberately, plus an experiment that can lead to either a framework or a native approach.
 
+## Back Matter
+
+- **Notes and Further Reading**: Primary references, further reading, companion projects, and sources for the cover animal's natural history.
+- **Colophon**: Concise, sourced natural history and scientific classification of the cover animal, with a first-person explanation of its connection to the book. Identify the artwork accurately; do not assign a species that the illustration does not establish.
+- **About the Author**: A short, third-person biography based on verified professional and personal details, with links to the author's work. Avoid résumé language and unsupported credentials.
+
 ## Revision Status
 - [x] Introduction
 - [x] Chapter 1: The Industrialization of Hello World
