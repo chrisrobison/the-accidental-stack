@@ -8,7 +8,7 @@ Modern web stacks accumulated one reasonable solution at a time. As the browser 
 
 ## Repository Layout
 
-- [`the-unnecessary-stack.md`](./the-unnecessary-stack.md): Complete assembled manuscript.
+- [`the-accidental-stack.md`](./the-accidental-stack.md): Complete assembled manuscript.
 - [`chapters/`](./chapters/): Individual Markdown files for the Introduction, Chapters 1–14, Notes and Further Reading, Colophon, and About the Author.
 - [`STYLE_GUIDE.md`](./STYLE_GUIDE.md): Editorial voice guide and chapter ownership map.
 - [`benchmark/`](./benchmark/): Reproducible Chapter 11 head-to-head comparison (**Venue Bookings Manager** built once in browser-native HTML/CSS/ESM and once in React 19 + Vite 7).
