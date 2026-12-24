@@ -1,12 +1,12 @@
-# Part III — Composing Software
+# Part III: Composing Software
 
 ## Chapter 7: Small Pieces, Loosely Coupled
 
-Everybody in software claims to love modularity. The hard part isn't agreeing with the word—it's drawing the boundaries in the right places.
+Everybody in software claims to love modularity. The hard part is drawing the boundaries in the right places.
 
 Splitting a ten-thousand-line app into a hundred files doesn't automatically make it modular. If forty of those files mutate the same shared state object, depend on mysterious initialization order, and can't be tested without booting the entire application, you haven't built a modular system. You've just spread a monolith across more folders.
 
-A real component earns its boundary when it has one recognizable job, a clear public contract, and enough independence that you can understand it—or rip it out and replace it—without rewriting the neighbors around it.
+A real component earns its boundary when it has one recognizable job, a clear public contract, and enough independence that you can understand it or rip it out and replace it without rewriting the neighbors around it. That is equally true of a native custom element, a React component, or a server-rendered template.
 
 ### Separate the domain from the DOM
 
@@ -96,11 +96,11 @@ A few small details here do heavy lifting:
 - Interaction relies on a native `<button type="button">`, so keyboard focus and activation work out of the box.
 - Callers listen for `event-select` without reaching into the shadow tree or knowing anything about the internal markup.
 
-If you later swap the internal rendering to a `<template>`, add Constructable Stylesheets, or even pull in a tiny rendering helper inside that one component, nothing outside `<event-summary>` breaks—because the DOM contract stayed stable.
+If you later swap the internal rendering to a `<template>`, add Constructable Stylesheets, or even pull in a tiny rendering helper inside that one component, nothing outside `<event-summary>` breaks because the DOM contract stayed stable.
 
 ### Five things every component contract should answer
 
-Whenever a component is more than a one-off helper, spell out five things—even if it's just a short comment block at the top of the file:
+Whenever a component is more than a one-off helper, spell out five things, even if it's just a short comment block at the top of the file:
 
 1. **Inputs:** What attributes, properties, or slots does it accept?
 2. **Outputs:** What events does it emit, and what shape is `event.detail`?
@@ -108,7 +108,7 @@ Whenever a component is more than a one-off helper, spell out five things—even
 4. **Lifecycle:** What listeners, timers, or subscriptions does it spin up in `connectedCallback()`, and does `disconnectedCallback()` cleanly tear every one of them down if the element is moved or removed?
 5. **Failure behavior:** What does it show if required data is missing or an upstream request fails?
 
-When a component starts accumulating twenty-five optional attributes to handle every corner case on the site, stop. You're no longer building a component—you're accidentally building an undocumented mini-framework.
+When a component starts accumulating twenty-five optional attributes to handle every corner case on the site, stop. At that point, you're building an undocumented mini-framework instead of a component.
 
 ### Composition beats kitchen-sink components
 
@@ -123,7 +123,7 @@ Resist the urge to build one universal `<super-dashboard>` element configured by
 </venue-dashboard>
 ```
 
-Just reading those six lines tells a new engineer the shape of the screen. You can drop a new widget in or pull an old one out without surgery on its siblings—*provided* those siblings aren't hard-wired straight into each other's internals.
+Just reading those six lines tells a new engineer the shape of the screen. You can drop a new widget in or pull an old one out without surgery on its siblings, *provided* those siblings aren't hard-wired straight into each other's internals.
 
 For immediate parent-child wiring, properties and normal DOM events work fine. Once half a dozen independent widgets on a page all need to stay in sync without knowing each other exist, you need a cleaner way for them to talk.
 

@@ -1,13 +1,17 @@
-# The Unnecessary Stack
+# The Accidental Stack
 
-*Building Modern Software Without the Baggage* — Christopher Robison
+*How Software Got Complicated and What We Can Do About It*
+
+**Christopher Robison**
+
+Modern web stacks accumulated one reasonable solution at a time. As the browser grew into a capable application platform, some of those original requirements changed. This book takes a practical, historically grounded look at what web tooling brought us, what browsers now provide natively, and how to choose an architecture deliberately. Frameworks and build tools may be the right choice; the goal is to understand the trade before making it.
 
 ## Repository Layout
 
-- [`the-unnecessary-stack.md`](./the-unnecessary-stack.md) — Complete assembled manuscript.
-- [`chapters/`](./chapters/) — Individual Markdown files for the Introduction, Chapters 1–14, and Notes & Further Reading.
-- [`STYLE_GUIDE.md`](./STYLE_GUIDE.md) — Editorial voice guide and chapter ownership map.
-- [`benchmark/`](./benchmark/) — Reproducible Chapter 11 head-to-head comparison (**Venue Bookings Manager** built once in browser-native HTML/CSS/ESM and once in React 19 + Vite 7).
+- [`the-unnecessary-stack.md`](./the-unnecessary-stack.md): Complete assembled manuscript.
+- [`chapters/`](./chapters/): Individual Markdown files for the Introduction, Chapters 1–14, and Notes & Further Reading.
+- [`STYLE_GUIDE.md`](./STYLE_GUIDE.md): Editorial voice guide and chapter ownership map.
+- [`benchmark/`](./benchmark/): Reproducible Chapter 11 head-to-head comparison (**Venue Bookings Manager** built once in browser-native HTML/CSS/ESM and once in React 19 + Vite 7).
 
 ## Running the Chapter 11 Benchmark & Tests
 

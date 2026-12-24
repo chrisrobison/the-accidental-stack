@@ -1,42 +1,44 @@
-## Chapter 14: A Manifesto for Browser-Native Development
+## Chapter 14: Making Complexity Intentional
 
 When I walked away from the default modern stack, I expected to miss things.
 
-What I found instead was that I could build everything I wanted—a component bus, a WebGL game engine, a declarative broadcast/media studio, a venue platform—with less friction, cleaner debugging, and code that won't rot on disk while my back is turned.
+What I found instead was that I could build a component bus, a WebGL game engine, a declarative broadcast and media studio, and a venue platform with less friction and a much more direct connection to the code I wrote. I had a great time building them. I didn't need to persuade myself that I was using the right architecture; I could see for myself what worked and what didn't.
 
-This isn't a pitch for a new mandatory stack. It's ten rules for keeping your software—and your sanity—light.
+That experience is the reason I wrote this book. Yours may be different. The useful part is running the experiment rather than accepting an answer because everyone else has already accepted it.
 
 ### Ten principles
 
-1. **Treat the browser as a platform, not a compilation target.** Check what HTML, CSS, JavaScript, and native Web APIs already do before bolting another runtime on top of them.
-2. **Speak web standards at the boundaries.** URLs, HTTP, JSON, semantic HTML, ES modules, and DOM events outlive every framework cycle.
-3. **Make every dependency earn its lifetime rent.** Compare the time to write a narrow solution against the *lifetime* cost of owning, upgrading, and debugging a third-party package.
-4. **Keep your source code runnable.** The files in your editor should run in the browser without a mandatory compiler standing in the way. Optimize for production when measurements ask for it.
-5. **Match the tooling to the app.** Don't pull in 115 packages and 38 megabytes of toolchain to build a simple screen unless you can name the exact return you're buying.
-6. **Compose small pieces around explicit contracts.** Keep business rules out of the DOM, keep components independent, and connect them with plain properties, events, or a documented bus.
-7. **Spend complexity on the problem, not the ceremony.** Use boring, proven tools for hard, dangerous jobs (databases, crypto, auth, media codecs); keep everything else ruthlessly lean.
-8. **Add layers when you feel real friction—and delete them when you don't.** Plan upfront for irreversible foundations like tenancy and security; let everything else earn its way in.
-9. **Measure both sides honestly.** Check install weight, shipped bytes, real browser traces, and maintenance friction—and admit where a framework actually wins.
-10. **Protect your right to walk away.** Keep data readable, isolate external tools behind thin adapters, and leave the repo so someone can run it five years from now without an archeology degree.
+1. **Evaluate the platform you have today.** Check what HTML, CSS, JavaScript, and native Web APIs already provide, within the support requirements of your actual users.
+2. **Understand how the stack got here.** Ask what problem each layer originally solved and what problem it solves for you now.
+3. **Choose the right kind of complexity.** Count the benefits and costs of every dependency, including collaboration, correctness, accessibility, maintenance and deployment.
+4. **Keep source runnable whenever practical.** Prefer a short feedback loop and a clear path from authored code to runtime behavior. Use compilation and optimization when they provide a worthwhile return.
+5. **Match tooling to the app and the team.** A small public form and a deeply interactive collaborative editor may call for very different stacks. Familiar conventions can be as valuable as technical capabilities.
+6. **Compose small pieces around explicit contracts.** Keep domain logic independent of the UI and preserve stable interfaces between parts.
+7. **Never economize on fundamentals.** Use proven tools where correctness, security, data integrity and accessibility depend on them. A short dependency list is a poor substitute for quality.
+8. **Make reversible choices, and name when to revisit them.** Plan ahead for critical foundations; add or remove optional layers where the evidence supports doing so.
+9. **Measure honestly.** Compare install weight, shipped bytes, real browser traces, developer experience and maintenance. Publish the inconvenient results too.
+10. **Protect your right to change direction.** Keep data readable, isolate external tools where it makes sense, and document how to run the system.
 
-Nothing in those ten lines bans React, Vue, or TypeScript. They simply insist you *choose* them instead of inheriting them on autopilot.
+These principles can lead to a browser-native application or to an application built with a framework. Either can be an intentional stack.
 
 ### The one-project challenge
 
 If you've spent the last decade building exclusively inside frameworks, try one small experiment.
 
-Pick a real project—an internal tool, a personal utility, a small dashboard, an experiment you actually care about—and before you touch `npm init`, stop.
+Pick a real project, perhaps an internal tool, personal utility or small dashboard, and take an inventory of its requirements. If it is small enough to do so safely, start with an `index.html`, a stylesheet and a couple of ES modules on a plain HTTP server. Discover what the browser already gives you. Keep a running note of the gaps.
 
-Write down what it has to do. Open a directory, create an `index.html`, a stylesheet, and a couple of ES modules, point a plain HTTP server at it, and start building.
+When you encounter friction, ask whether the platform has an API you haven't explored yet, whether a focused library can help, or whether a framework would simplify the whole set of requirements. If the last option makes sense, try it. For an existing application, one independently testable feature or component is an equally useful experiment; there's no reason to rewrite the application to prove a point.
 
-Whenever you hit friction, don't immediately reach for a framework out of habit. Pause and ask: is this a real gap in the platform, or just an API I haven't used directly yet? If you genuinely need a library, test it from a CDN, vendor it if it sticks, and write down why you brought it in.
+When you're done, look back at these questions:
 
-When you're done, look back at four questions:
-- What did I expect to miss?
-- What did I *actually* miss?
-- How fast was it to debug when something broke?
-- Will this exact folder still run untouched two years from now?
+- Which problems were already solved by the browser?
+- Which capabilities did my usual tools provide that I genuinely missed?
+- What did each approach cost in development time, verification, debugging and delivery?
+- Would another engineer be able to run, understand and modify this system after I've moved on?
+- What would have to change for me to choose a different architecture?
 
-Maybe you'll conclude your usual framework really was worth every kilobyte for that kind of app. Great—now you know *why* instead of guessing. More likely, you'll realize how much machinery you've been dragging around out of habit—and how good it feels to put it down.
+Maybe you'll conclude your usual framework is worth every kilobyte. Great, now you know why. Or you might discover that some of the tooling you thought was essential doesn't solve any problem this particular application has.
+
+We inherited a stack made up of decades of reasonable decisions. We have the opportunity to make the next decision deliberately.
 
 Open your editor and build something. The web grew up. We get to build like it.
