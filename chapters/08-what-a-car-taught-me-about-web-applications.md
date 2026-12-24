@@ -14,13 +14,13 @@ Sitting there in the garage, I started wondering: why don't we build web applica
 
 Native Web Components already give you clean encapsulation. What they don't give you out of the box is a tidy way for sibling components spread across a page to coordinate without tangling together.
 
-Say you have three widgets on an events page: a search bar, a matching-events list, and a result count. Wiring them directly is easy enough—the search bar updates the list, the list updates the count.
+Say you have three widgets on an events page: a search bar, a matching-events list, and a result count. Wiring them directly is easy enough: the search bar updates the list, the list updates the count.
 
 Now add a calendar view, a venue map, and an active-filters bar. Suddenly every widget knows where three other widgets live, what methods they expose, and which order they mount in. Remove one widget and you're hunting down broken references across the whole page.
 
-A shared message bus flips that wiring inside out. That's the exact idea behind the Page Area Network—or **PAN**—at the heart of my LARC project. The search bar publishes a `filters.changed` message. A data service listening to that topic fetches the matching events and publishes `events.loaded`. The list, counter, calendar, and map each subscribe independently and update themselves.
+A shared message bus flips that wiring inside out. That's the exact idea behind the Page Area Network (**PAN**) at the heart of my LARC project. The search bar publishes a `filters.changed` message. A data service listening to that topic fetches the matching events and publishes `events.loaded`. The list, counter, calendar, and map each subscribe independently and update themselves.
 
-Add a new view later? Drop it on the page and subscribe—nothing else changes. Rip out the map? Everything else keeps humming without a single broken import.
+Add a new view later? Drop it on the page and subscribe; nothing else changes. Rip out the map? Everything else keeps humming without a single broken import.
 
 ### Start with a twelve-line native bus
 
@@ -59,13 +59,13 @@ More importantly, **`dispatchEvent` runs every listener synchronously** right in
 
 The fastest way to ruin an event-driven architecture is confusing *"no direct imports"* with *"no coupling."*
 
-If Component A publishes a message and the app breaks unless Component B receives that exact payload, they are still coupled—the dependency just moved from an `import` line into a runtime message contract. Left sloppy, a bus turns debugging into guesswork.
+If Component A publishes a message and the app breaks unless Component B receives that exact payload, they are still coupled. The dependency just moved from an `import` line into a runtime message contract. Left sloppy, a bus turns debugging into guesswork.
 
 Three habits keep a bus clean:
 
 1. **Name topics after concrete domain facts, never vague verbs.** Topics named `update`, `change`, `ready`, or `data` turn your trace log into a séance. Use specific, scoped names like `booking.saved`, `booking.cancelled`, `filters.date-range.changed`, or `door.count.updated`.
 2. **Document every topic contract in one place.** Write down who publishes it, the exact payload shape, and whether it announces a fact that already happened (`booking.saved`) or requests an action (`booking.save.requested`).
-3. **Add a development tracer early.** A five-line wrapper in `publish()` that logs topic, timestamp, and caller in dev mode saves hours of blind hunting—and immediately exposes accidental feedback loops where Component A triggers Component B, which re-publishes right back to Component A. (Just keep sensitive payloads out of production logs.)
+3. **Add a development tracer early.** A five-line wrapper in `publish()` that logs topic, timestamp, and caller in dev mode saves hours of blind hunting and immediately exposes accidental feedback loops where Component A triggers Component B, which re-publishes right back to Component A. (Just keep sensitive payloads out of production logs.)
 
 ### Events are notifications, not a database
 
@@ -100,12 +100,12 @@ disconnectedCallback() {
 }
 ```
 
-One `abort()` tears down every listener wired to that signal. Just remember that aborting the event listener doesn't automatically cancel an in-flight `fetch` inside `refreshBooking`—pass a signal to `fetch` as well (or guard against stale responses) so a slow response never writes into a detached element.
+One `abort()` tears down every listener wired to that signal. Just remember that aborting the event listener doesn't automatically cancel an in-flight `fetch` inside `refreshBooking`; pass a signal to `fetch` as well (or guard against stale responses) so a slow response never writes into a detached element.
 
 ### Know when *not* to use the bus
 
-A bus isn't the right hammer for every nail.
+A bus isn't the right hammer for every nail. A framework's built-in state and communication conventions may be more useful when most of the application already works within that framework.
 
 If function A needs an immediate return value from function B, call function B. If a parent component wants to pass a title or theme to its direct child, use an attribute or property. If a button needs to notify its immediate parent form, a normal bubbling DOM event is clearer and more standard.
 
-Reach for a shared bus when multiple independent parts of the screen care about the same domain events and shouldn't be wired directly to each other. Just like the CAN bus under my dashboard, it shines when you want a system that keeps working—and stays open to new capabilities—long after the original parts were bolted in.
+Reach for a shared bus when multiple independent parts of the screen care about the same domain events and shouldn't be wired directly to each other. Just like the CAN bus under my dashboard, it shines when you want a system that keeps working and stays open to new capabilities long after the original parts were bolted in.
