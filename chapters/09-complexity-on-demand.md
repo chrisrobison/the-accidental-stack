@@ -50,9 +50,9 @@ Keeping a codebase lean is supposed to give you *more* room for fundamentals, ne
 
 Nothing about browser-native development forces you to render every page in client-side JavaScript.
 
-If you're building content pages, public event listings, docs, or mostly form-driven admin screens, rendering clean HTML on the server and sprinkling in small browser modules or custom elements where interactivity actually pays off is hard to beat. Links work natively, the server can send usable HTML without waiting for client rendering, and you avoid many state serialization, client routing, and hydration complications. Actual load time still needs to be measured.
+If you're building content pages, public event listings, docs, or mostly form-driven admin screens, rendering clean HTML on the server and sprinkling in small browser modules or custom elements where interactivity actually pays off is hard to beat. Links work natively, the server can send usable HTML without waiting for client rendering, and you avoid many state serialization, client routing, and hydration complications.
 
-Save rich client-side runtimes for screens that actually behave like interactive applications: editors, live consoles, games, offline-capable tools. Mixing server-rendered HTML with client-side Web Components is one useful way to combine the two halves of the web. Frameworks that support server rendering and progressive enhancement can serve the same goal.
+Save rich client-side runtimes for screens that actually behave like interactive applications: editors, live consoles, games, offline-capable tools. Mixing server-rendered HTML with client-side Web Components is one useful way to combine the two halves of the web.
 
 ### What about a fifty-developer team?
 
@@ -60,6 +60,6 @@ The fair pushback to lightweight stacks is always scale: two engineers can stay 
 
 That's completely true. Where teams get tripped up is assuming an all-in-one frontend framework is the *only* guardrail that works.
 
-Large teams stay coherent through **clear boundaries and boring shared agreements**: documented component and API contracts, a small shared design-token stylesheet, automated linting and browser regression tests, a handful of reference component patterns, and clear code ownership. A framework can bundle some of those habits for you, and for some large orgs, that trade is worth every byte. Just don't confuse standardizing on one framework with having clean architecture; a standard tool is useful only if the team uses it to create clear boundaries and maintainable code.
+Large teams stay coherent through **clear boundaries and boring shared agreements**: documented component and API contracts, a small shared design-token stylesheet, automated linting and browser regression tests, a handful of reference component patterns, and clear code ownership. A framework can bundle some of those habits for you, and for some large orgs, that trade is worth every byte. It just can't draw clean boundaries for you.
 
-Grow the guardrails alongside the team, strengthen the contracts at the boundaries, and choose tooling based on the coordination and quality benefits your team needs. Sometimes you can see those requirements clearly on day one.
+Grow the guardrails alongside the team, strengthen the contracts at the boundaries, and choose tooling based on the coordination and quality benefits your team needs.

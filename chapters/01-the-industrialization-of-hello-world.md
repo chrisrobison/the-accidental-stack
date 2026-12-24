@@ -83,6 +83,8 @@ Ownership cost is the one that ambushed my Ouija board. On day one, pulling in a
 
 You've probably run a generator for a brand-new web project and watched it pull down a hundred megabytes of `node_modules` just to print a welcome screen.
 
+My own first React version of the Chapter 11 app started out over 100MB. Even after trimming it to the essentials, its `node_modules` was still 38MB.
+
 To be fair, a massive `node_modules` directory doesn't automatically mean a massive browser bundle. Dev tooling stays on your machine, and a good bundler can tree-shake a lot of dead code before anything hits the wire. Those are separate numbers and worth keeping straight.
 
 Disk space isn't the real issue anyway. Storage is cheap. What isn't cheap is the living ecosystem sitting inside that folder: hundreds of transitive packages with their own release schedules, breaking changes, deprecations, and runtime assumptions. You now own the care and feeding of a miniature operating system just to edit a webpage.
@@ -95,7 +97,7 @@ The thing I missed most during my framework-heavy years, without even realizing 
 
 When you write browser-native code, the file in your editor is the file the browser runs. When something misbehaves, you open DevTools, look at the actual DOM, set a breakpoint in the exact module you wrote, inspect the network request, and trace a real DOM event. There's no transpiled output to mentally reverse-engineer, no framework scheduler hiding why a render fired twice, no source map that drifted out of sync with the line numbers.
 
-Source maps recover the connection between authored and generated code, and framework devtools can give you valuable visibility into component state and rendering. In simple browser-native applications, the ordinary browser tools already let you trace the code you wrote without that translation layer. On a complicated application, the additional inspection tools may be a real advantage.
+Source maps and framework devtools close much of that gap, and on a complicated application they can be a real advantage. In a simple browser-native app, the ordinary browser tools are enough to trace the code you wrote.
 
 You can still optimize for production later: minify, compress, fingerprint assets, or bundle when measurements show a real request waterfall. Just keep delivery optimizations separate from whether your source code can run while you're working on it.
 

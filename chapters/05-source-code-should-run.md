@@ -78,6 +78,7 @@ export class DoorCounter extends HTMLElement {
     this.attachShadow({ mode: 'open' });
     this.shadowRoot.adoptedStyleSheets = [sheet];
     this.state = createCounterState({ capacity: 100 });
+    this.requestedCount = 0;
 
     this.shadowRoot.innerHTML = `
       <p class="readout"></p>
@@ -111,9 +112,12 @@ export class DoorCounter extends HTMLElement {
     const parsed = Number.parseInt(newValue, 10);
     if (!Number.isSafeInteger(parsed)) return;
 
+    // Attributes can arrive in either order, so remember the requested count
+    // and apply it again whenever the capacity changes.
     if (name === 'capacity' && parsed > 0) {
-      this.state = createCounterState({ ...this.state, capacity: parsed });
+      this.state = createCounterState({ ...this.state, capacity: parsed, count: this.requestedCount });
     } else if (name === 'count' && parsed >= 0) {
+      this.requestedCount = parsed;
       this.state = createCounterState({ ...this.state, count: parsed });
     }
     this.render();
@@ -122,6 +126,7 @@ export class DoorCounter extends HTMLElement {
   updateState(nextState) {
     if (nextState.count === this.state.count) return;
     this.state = nextState;
+    this.requestedCount = nextState.count;
     this.render();
     this.dispatchEvent(new CustomEvent('count-changed', {
       bubbles: true,
@@ -230,7 +235,7 @@ export function stepCount(state, delta) {
 }
 ```
 
-The checker validates your types; the browser ignores the comments and runs the exact file you saved. It isn't as terse as full TypeScript syntax for deeply generic code, yet it proves an important point: you can keep the safety check in your validation pipeline without forcing a transpiler into your runtime.
+The checker validates your types; the browser ignores the comments and runs the exact file you saved. It's wordier than TypeScript, but you keep the safety check without putting a transpiler between your source and the browser.
 
 ### Development vs. production delivery
 

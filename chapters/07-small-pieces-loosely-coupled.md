@@ -41,7 +41,7 @@ Before writing a single line of Shadow DOM rendering, design how the rest of the
 Suppose you need a compact interactive summary card for an upcoming event:
 
 ```html
-<event-summary event-id="ev-412" title="Late Night Jazz"
+<event-summary event-id="ev-412" heading="Late Night Jazz"
                doors="20:00" capacity="250"></event-summary>
 ```
 
@@ -49,7 +49,7 @@ Keep the public surface simple: attributes for basic declarative config, propert
 
 ```js
 export class EventSummary extends HTMLElement {
-  static observedAttributes = ['title', 'doors', 'capacity'];
+  static observedAttributes = ['heading', 'doors', 'capacity'];
 
   constructor() {
     super();
@@ -83,7 +83,7 @@ export class EventSummary extends HTMLElement {
   render() {
     const doors = this.getAttribute('doors') ?? 'TBA';
     const capacity = this.getAttribute('capacity') ?? '—';
-    this.titleEl.textContent = this.getAttribute('title') ?? 'Untitled event';
+    this.titleEl.textContent = this.getAttribute('heading') ?? 'Untitled event';
     this.metaEl.textContent = `Doors ${doors} · Capacity ${capacity}`;
   }
 }

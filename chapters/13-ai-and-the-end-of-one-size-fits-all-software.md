@@ -64,6 +64,6 @@ That only works if your backend contracts and permissions are rock-solid. A tail
 
 Here's another reason to favor stable contracts: in my experience, coding assistants often have an easier time working with well-established browser APIs than with a framework whose conventions have shifted between releases.
 
-HTML, CSS, DOM events, Fetch, ES modules, and SQL have decades of clean, stable documentation and don't break their core idioms every eighteen months. Contrast that with framework APIs where the model mixes up React 17 patterns, React 19 hooks, Next.js Pages Router, and App Router in the same file. Building on stable, documented interfaces can help both the next human engineer and the AI tools helping you maintain the code. That doesn't guarantee either will get it right. Pin the context and verify the result.
+HTML, CSS, DOM events, Fetch, ES modules, and SQL have decades of clean, stable documentation and don't break their core idioms every eighteen months. Contrast that with framework APIs where the model mixes up React 17 patterns, React 19 hooks, Next.js Pages Router, and App Router in the same file. Stable, documented interfaces help both the next engineer and the AI tools working alongside them. Pin the context and verify the result.
 
 AI changes the speed of writing code. It doesn't change who is on the hook for choosing the right problem, protecting user data, verifying edge cases, and keeping the system alive five years from now. That part is still ours.

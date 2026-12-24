@@ -26,7 +26,7 @@ To understand why a team might reconsider its stack, it helps to remember why th
 
 **AngularJS and its contemporaries.** In the early 2010s, keeping application data and a complex DOM synchronized required a lot of bookkeeping. AngularJS made synchronization declarative through directives and model binding. Its [data-binding guide](https://docs.angularjs.org/guide/databinding) describes a model that stays in step with its view. Modern HTML forms, events, property setters, and `Proxy` can make narrow synchronization tasks straightforward; a couple of listeners may be all a small screen needs. But `Proxy` is an interception mechanism, not a complete reactive system. It gives you no automatic rendering scheduler, dependency tracking or lifecycle management. A team with intricate forms and shared reactive state may prefer a framework's tested model.
 
-**React, 2013.** React took a different approach: describe views as a function of data, compose them from components, and let the runtime handle the updates. [Pete Hunt's original explanation](https://legacy.reactjs.org/blog/2013/06/05/why-react.html) described many of the advantages that still make React attractive. The native browser now has a standard component boundary in Custom Elements, its own lifecycle callbacks, templates and style encapsulation through Shadow DOM. Those are useful foundations for UI reuse across different stacks. They do not implement React's declarative render model, reconciliation, hooks, or broader ecosystem. For an application with many interacting views, that abstraction can deliver substantial value. For a small component that updates a few DOM nodes, it might be unnecessary.
+**React, 2013.** React took a different approach: describe views as a function of data, compose them from components, and let the runtime handle the updates. [Pete Hunt's original explanation](https://legacy.reactjs.org/blog/2013/06/05/why-react.html) described many of the advantages that still make React attractive. The native browser now has a standard component boundary in Custom Elements, its own lifecycle callbacks, templates and style encapsulation through Shadow DOM. Those are useful foundations for UI reuse across stacks, though they stop short of React's declarative rendering, hooks and ecosystem. That abstraction earns its keep across many interacting views. A component that updates a few DOM nodes may not need it.
 
 Notice the pattern. A library often solved several different problems at once. As the platform solves some of those problems directly, it changes the bargain. It doesn't make the whole library obsolete. The interesting work is identifying which benefits still matter to your application.
 
@@ -92,7 +92,7 @@ document.querySelector("#booking").textContent =
   formatBooking("Mabuhay Gardens");
 ```
 
-These are alternatives for the same small job, with each using its own module format. They are not an argument that every existing AMD app should be migrated, or that a production bundle is never worth building.
+Both do the same small job. Neither is a reason to migrate a working AMD app.
 
 When evaluating a real project, I like to ask what the native approach misses. If it takes six extra lines to do the same job, that's one kind of trade. If it requires reinventing a reactive renderer, an accessible component suite or a module optimizer, that's quite another. The comparison has to include the behaviors the framework actually provides.
 
@@ -151,7 +151,7 @@ For years, developers reached for libraries just to survive JavaScript's rough e
 - **`Proxy` and `Reflect`** let you intercept property reads and writes cleanly at the language level, which is the exact foundation you need if you ever want lightweight reactive state without adopting a full framework.
 - **`EventTarget` and `CustomEvent`** give every browser tab a built-in publish/subscribe mechanism.
 
-These are standardized language and Web APIs, broadly available in modern browsers. They can eliminate categories of glue code that used to be automatic installs; verify the specific features against the browsers your application supports.
+All of these are standard and broadly available, and they eliminate whole categories of glue code that used to be automatic installs.
 
 ### Native components, all the way down
 
@@ -208,13 +208,11 @@ Here are a few other places where the question comes up in everyday feature deve
 | Theme and spacing values | CSS custom properties | Existing token generation, cross-platform design-system requirements |
 | Reusable widget across different applications | Standard Custom Elements and DOM contracts | Framework-specific composition, state integration, or rendering that adds real value |
 
-The native APIs in that table don't replace every feature of the established tools; they give you alternatives for the specific jobs they cover. Keep your team's conventions and check behavior on the browsers you support. An existing, well-tested dialog component may be the better option, especially if replacing it would create extra accessibility work. Using native markup and CSS within the dialog could still be an improvement.
+Keep your team's conventions and check behavior on the browsers you support. An existing, well-tested dialog component may well beat a replacement you'd have to make accessible yourself.
 
 There's one particularly important boundary: let the framework own the DOM it renders. Use its supported lifecycle and element-reference mechanisms to invoke an imperative browser API when needed, and clean up resources when components disappear. Don't race the framework's renderer by manually rearranging nodes it expects to manage.
 
-The point isn't to convert your React application into something that looks suspiciously like a second framework. It's to take advantage of the platform underneath the one you already have. For a new feature, that might mean fewer lines, fewer dependencies, or simply a more direct way to express what the feature does.
-
-You can reconsider those choices individually, without reopening the company's decision to use React or Vue.
+The point is to take advantage of the platform underneath the framework you already have. You can make those choices one feature at a time, without reopening the company's decision to use React or Vue.
 
 ### Where the browser still draws the line
 

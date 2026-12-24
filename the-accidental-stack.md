@@ -48,7 +48,7 @@ And then I stopped.
 
 Not because I was new to web development, or because I hadn't taken the time to learn the current tools. I've been working in software since the 1990s. I've built applications using React, React Native, Angular (both generations of it), Vue, and a collection of frameworks whose names are probably now more useful for winning pub trivia than finding employment. I've built software for startups and large organizations, and I've managed the teams responsible for building it. I've worked on everything from online securities trading to pet cloning to advertising systems serving more than a billion impressions a day.
 
-I understand why frameworks exist. I've benefited from them. I am grateful that they existed when I needed them. But I was also feeling frustrated at the state of most modern development stacks. Your development environment shouldn't be more complicated than the app you're building. A simple "Hello World" program shouldn't drag in more than 50MB of supporting code.
+I understand why frameworks exist. I've benefited from them. I am grateful that they existed when I needed them. But I was also feeling frustrated at the state of most modern development stacks. Your development environment shouldn't be more complicated than the app you're building. A small app shouldn't need 38MB of supporting code before you can build it.
 
 So when I decided to build applications directly on the web platform using standard HTML, CSS, JavaScript, native browser APIs, and as few dependencies as possible, something unexpected happened.
 
@@ -197,6 +197,8 @@ Ownership cost is the one that ambushed my Ouija board. On day one, pulling in a
 
 You've probably run a generator for a brand-new web project and watched it pull down a hundred megabytes of `node_modules` just to print a welcome screen.
 
+My own first React version of the Chapter 11 app started out over 100MB. Even after trimming it to the essentials, its `node_modules` was still 38MB.
+
 To be fair, a massive `node_modules` directory doesn't automatically mean a massive browser bundle. Dev tooling stays on your machine, and a good bundler can tree-shake a lot of dead code before anything hits the wire. Those are separate numbers and worth keeping straight.
 
 Disk space isn't the real issue anyway. Storage is cheap. What isn't cheap is the living ecosystem sitting inside that folder: hundreds of transitive packages with their own release schedules, breaking changes, deprecations, and runtime assumptions. You now own the care and feeding of a miniature operating system just to edit a webpage.
@@ -209,7 +211,7 @@ The thing I missed most during my framework-heavy years, without even realizing 
 
 When you write browser-native code, the file in your editor is the file the browser runs. When something misbehaves, you open DevTools, look at the actual DOM, set a breakpoint in the exact module you wrote, inspect the network request, and trace a real DOM event. There's no transpiled output to mentally reverse-engineer, no framework scheduler hiding why a render fired twice, no source map that drifted out of sync with the line numbers.
 
-Source maps recover the connection between authored and generated code, and framework devtools can give you valuable visibility into component state and rendering. In simple browser-native applications, the ordinary browser tools already let you trace the code you wrote without that translation layer. On a complicated application, the additional inspection tools may be a real advantage.
+Source maps and framework devtools close much of that gap, and on a complicated application they can be a real advantage. In a simple browser-native app, the ordinary browser tools are enough to trace the code you wrote.
 
 You can still optimize for production later: minify, compress, fingerprint assets, or bundle when measurements show a real request waterfall. Just keep delivery optimizations separate from whether your source code can run while you're working on it.
 
@@ -456,7 +458,7 @@ To understand why a team might reconsider its stack, it helps to remember why th
 
 **AngularJS and its contemporaries.** In the early 2010s, keeping application data and a complex DOM synchronized required a lot of bookkeeping. AngularJS made synchronization declarative through directives and model binding. Its [data-binding guide](https://docs.angularjs.org/guide/databinding) describes a model that stays in step with its view. Modern HTML forms, events, property setters, and `Proxy` can make narrow synchronization tasks straightforward; a couple of listeners may be all a small screen needs. But `Proxy` is an interception mechanism, not a complete reactive system. It gives you no automatic rendering scheduler, dependency tracking or lifecycle management. A team with intricate forms and shared reactive state may prefer a framework's tested model.
 
-**React, 2013.** React took a different approach: describe views as a function of data, compose them from components, and let the runtime handle the updates. [Pete Hunt's original explanation](https://legacy.reactjs.org/blog/2013/06/05/why-react.html) described many of the advantages that still make React attractive. The native browser now has a standard component boundary in Custom Elements, its own lifecycle callbacks, templates and style encapsulation through Shadow DOM. Those are useful foundations for UI reuse across different stacks. They do not implement React's declarative render model, reconciliation, hooks, or broader ecosystem. For an application with many interacting views, that abstraction can deliver substantial value. For a small component that updates a few DOM nodes, it might be unnecessary.
+**React, 2013.** React took a different approach: describe views as a function of data, compose them from components, and let the runtime handle the updates. [Pete Hunt's original explanation](https://legacy.reactjs.org/blog/2013/06/05/why-react.html) described many of the advantages that still make React attractive. The native browser now has a standard component boundary in Custom Elements, its own lifecycle callbacks, templates and style encapsulation through Shadow DOM. Those are useful foundations for UI reuse across stacks, though they stop short of React's declarative rendering, hooks and ecosystem. That abstraction earns its keep across many interacting views. A component that updates a few DOM nodes may not need it.
 
 Notice the pattern. A library often solved several different problems at once. As the platform solves some of those problems directly, it changes the bargain. It doesn't make the whole library obsolete. The interesting work is identifying which benefits still matter to your application.
 
@@ -522,7 +524,7 @@ document.querySelector("#booking").textContent =
   formatBooking("Mabuhay Gardens");
 ```
 
-These are alternatives for the same small job, with each using its own module format. They are not an argument that every existing AMD app should be migrated, or that a production bundle is never worth building.
+Both do the same small job. Neither is a reason to migrate a working AMD app.
 
 When evaluating a real project, I like to ask what the native approach misses. If it takes six extra lines to do the same job, that's one kind of trade. If it requires reinventing a reactive renderer, an accessible component suite or a module optimizer, that's quite another. The comparison has to include the behaviors the framework actually provides.
 
@@ -581,7 +583,7 @@ For years, developers reached for libraries just to survive JavaScript's rough e
 - **`Proxy` and `Reflect`** let you intercept property reads and writes cleanly at the language level, which is the exact foundation you need if you ever want lightweight reactive state without adopting a full framework.
 - **`EventTarget` and `CustomEvent`** give every browser tab a built-in publish/subscribe mechanism.
 
-These are standardized language and Web APIs, broadly available in modern browsers. They can eliminate categories of glue code that used to be automatic installs; verify the specific features against the browsers your application supports.
+All of these are standard and broadly available, and they eliminate whole categories of glue code that used to be automatic installs.
 
 ### Native components, all the way down
 
@@ -638,13 +640,11 @@ Here are a few other places where the question comes up in everyday feature deve
 | Theme and spacing values | CSS custom properties | Existing token generation, cross-platform design-system requirements |
 | Reusable widget across different applications | Standard Custom Elements and DOM contracts | Framework-specific composition, state integration, or rendering that adds real value |
 
-The native APIs in that table don't replace every feature of the established tools; they give you alternatives for the specific jobs they cover. Keep your team's conventions and check behavior on the browsers you support. An existing, well-tested dialog component may be the better option, especially if replacing it would create extra accessibility work. Using native markup and CSS within the dialog could still be an improvement.
+Keep your team's conventions and check behavior on the browsers you support. An existing, well-tested dialog component may well beat a replacement you'd have to make accessible yourself.
 
 There's one particularly important boundary: let the framework own the DOM it renders. Use its supported lifecycle and element-reference mechanisms to invoke an imperative browser API when needed, and clean up resources when components disappear. Don't race the framework's renderer by manually rearranging nodes it expects to manage.
 
-The point isn't to convert your React application into something that looks suspiciously like a second framework. It's to take advantage of the platform underneath the one you already have. For a new feature, that might mean fewer lines, fewer dependencies, or simply a more direct way to express what the feature does.
-
-You can reconsider those choices individually, without reopening the company's decision to use React or Vue.
+The point is to take advantage of the platform underneath the framework you already have. You can make those choices one feature at a time, without reopening the company's decision to use React or Vue.
 
 ### Where the browser still draws the line
 
@@ -738,6 +738,7 @@ export class DoorCounter extends HTMLElement {
     this.attachShadow({ mode: 'open' });
     this.shadowRoot.adoptedStyleSheets = [sheet];
     this.state = createCounterState({ capacity: 100 });
+    this.requestedCount = 0;
 
     this.shadowRoot.innerHTML = `
       <p class="readout"></p>
@@ -771,9 +772,12 @@ export class DoorCounter extends HTMLElement {
     const parsed = Number.parseInt(newValue, 10);
     if (!Number.isSafeInteger(parsed)) return;
 
+    // Attributes can arrive in either order, so remember the requested count
+    // and apply it again whenever the capacity changes.
     if (name === 'capacity' && parsed > 0) {
-      this.state = createCounterState({ ...this.state, capacity: parsed });
+      this.state = createCounterState({ ...this.state, capacity: parsed, count: this.requestedCount });
     } else if (name === 'count' && parsed >= 0) {
+      this.requestedCount = parsed;
       this.state = createCounterState({ ...this.state, count: parsed });
     }
     this.render();
@@ -782,6 +786,7 @@ export class DoorCounter extends HTMLElement {
   updateState(nextState) {
     if (nextState.count === this.state.count) return;
     this.state = nextState;
+    this.requestedCount = nextState.count;
     this.render();
     this.dispatchEvent(new CustomEvent('count-changed', {
       bubbles: true,
@@ -890,7 +895,7 @@ export function stepCount(state, delta) {
 }
 ```
 
-The checker validates your types; the browser ignores the comments and runs the exact file you saved. It isn't as terse as full TypeScript syntax for deeply generic code, yet it proves an important point: you can keep the safety check in your validation pipeline without forcing a transpiler into your runtime.
+The checker validates your types; the browser ignores the comments and runs the exact file you saved. It's wordier than TypeScript, but you keep the safety check without putting a transpiler between your source and the browser.
 
 ### Development vs. production delivery
 
@@ -1044,7 +1049,7 @@ Before writing a single line of Shadow DOM rendering, design how the rest of the
 Suppose you need a compact interactive summary card for an upcoming event:
 
 ```html
-<event-summary event-id="ev-412" title="Late Night Jazz"
+<event-summary event-id="ev-412" heading="Late Night Jazz"
                doors="20:00" capacity="250"></event-summary>
 ```
 
@@ -1052,7 +1057,7 @@ Keep the public surface simple: attributes for basic declarative config, propert
 
 ```js
 export class EventSummary extends HTMLElement {
-  static observedAttributes = ['title', 'doors', 'capacity'];
+  static observedAttributes = ['heading', 'doors', 'capacity'];
 
   constructor() {
     super();
@@ -1086,7 +1091,7 @@ export class EventSummary extends HTMLElement {
   render() {
     const doors = this.getAttribute('doors') ?? 'TBA';
     const capacity = this.getAttribute('capacity') ?? '—';
-    this.titleEl.textContent = this.getAttribute('title') ?? 'Untitled event';
+    this.titleEl.textContent = this.getAttribute('heading') ?? 'Untitled event';
     this.metaEl.textContent = `Doors ${doors} · Capacity ${capacity}`;
   }
 }
@@ -1300,9 +1305,9 @@ Keeping a codebase lean is supposed to give you *more* room for fundamentals, ne
 
 Nothing about browser-native development forces you to render every page in client-side JavaScript.
 
-If you're building content pages, public event listings, docs, or mostly form-driven admin screens, rendering clean HTML on the server and sprinkling in small browser modules or custom elements where interactivity actually pays off is hard to beat. Links work natively, the server can send usable HTML without waiting for client rendering, and you avoid many state serialization, client routing, and hydration complications. Actual load time still needs to be measured.
+If you're building content pages, public event listings, docs, or mostly form-driven admin screens, rendering clean HTML on the server and sprinkling in small browser modules or custom elements where interactivity actually pays off is hard to beat. Links work natively, the server can send usable HTML without waiting for client rendering, and you avoid many state serialization, client routing, and hydration complications.
 
-Save rich client-side runtimes for screens that actually behave like interactive applications: editors, live consoles, games, offline-capable tools. Mixing server-rendered HTML with client-side Web Components is one useful way to combine the two halves of the web. Frameworks that support server rendering and progressive enhancement can serve the same goal.
+Save rich client-side runtimes for screens that actually behave like interactive applications: editors, live consoles, games, offline-capable tools. Mixing server-rendered HTML with client-side Web Components is one useful way to combine the two halves of the web.
 
 ### What about a fifty-developer team?
 
@@ -1310,9 +1315,9 @@ The fair pushback to lightweight stacks is always scale: two engineers can stay 
 
 That's completely true. Where teams get tripped up is assuming an all-in-one frontend framework is the *only* guardrail that works.
 
-Large teams stay coherent through **clear boundaries and boring shared agreements**: documented component and API contracts, a small shared design-token stylesheet, automated linting and browser regression tests, a handful of reference component patterns, and clear code ownership. A framework can bundle some of those habits for you, and for some large orgs, that trade is worth every byte. Just don't confuse standardizing on one framework with having clean architecture; a standard tool is useful only if the team uses it to create clear boundaries and maintainable code.
+Large teams stay coherent through **clear boundaries and boring shared agreements**: documented component and API contracts, a small shared design-token stylesheet, automated linting and browser regression tests, a handful of reference component patterns, and clear code ownership. A framework can bundle some of those habits for you, and for some large orgs, that trade is worth every byte. It just can't draw clean boundaries for you.
 
-Grow the guardrails alongside the team, strengthen the contracts at the boundaries, and choose tooling based on the coordination and quality benefits your team needs. Sometimes you can see those requirements clearly on day one.
+Grow the guardrails alongside the team, strengthen the contracts at the boundaries, and choose tooling based on the coordination and quality benefits your team needs.
 
 ---
 
@@ -1628,7 +1633,7 @@ That only works if your backend contracts and permissions are rock-solid. A tail
 
 Here's another reason to favor stable contracts: in my experience, coding assistants often have an easier time working with well-established browser APIs than with a framework whose conventions have shifted between releases.
 
-HTML, CSS, DOM events, Fetch, ES modules, and SQL have decades of clean, stable documentation and don't break their core idioms every eighteen months. Contrast that with framework APIs where the model mixes up React 17 patterns, React 19 hooks, Next.js Pages Router, and App Router in the same file. Building on stable, documented interfaces can help both the next human engineer and the AI tools helping you maintain the code. That doesn't guarantee either will get it right. Pin the context and verify the result.
+HTML, CSS, DOM events, Fetch, ES modules, and SQL have decades of clean, stable documentation and don't break their core idioms every eighteen months. Contrast that with framework APIs where the model mixes up React 17 patterns, React 19 hooks, Next.js Pages Router, and App Router in the same file. Stable, documented interfaces help both the next engineer and the AI tools working alongside them. Pin the context and verify the result.
 
 AI changes the speed of writing code. It doesn't change who is on the hook for choosing the right problem, protecting user data, verifying edge cases, and keeping the system alive five years from now. That part is still ours.
 
