@@ -191,6 +191,31 @@ Before installing a package for a new requirement, check what the browser alread
 
 These are primitives, not finished business logic. `fetch` won't decide your auth strategy or retry policy for an idempotent payment. `IndexedDB` won't design your schema, and its raw callback API is verbose enough that a tiny wrapper is often money well spent. Knowing what the browser already provides simply stops you from installing a 200-kilobyte abstraction when a 30-line wrapper around a native API does the job.
 
+### The browser is still your platform, even inside a framework
+
+A React application is still a web application. So is a Vue application. Nothing requires you to stop using the technology your team already knows just because the browser has picked up new capabilities.
+
+The container query example above works in a framework's component stylesheet as well as it does in a plain HTML page. If all you need is a card that rearranges itself as its available space changes, native CSS may remove the need for a resize listener, a state variable, and a JavaScript layout helper. The framework can continue doing the work it does well.
+
+Here are a few other places where the question comes up in everyday feature development:
+
+| Within an existing React or Vue project | Native capability to consider | When the established tool may still help |
+|---|---|---|
+| Responsive card or panel layout | Grid, Flexbox, container queries | Shared design-system layout patterns and support for older browsers |
+| Ordinary form inputs and basic validation | Semantic HTML, constraint validation, `FormData` | Complex cross-field rules, dynamic forms, localized error presentation |
+| Simple HTTP request and cancellation | `fetch`, `AbortController` | App-wide caching, deduplication, retry policies, authentication integration |
+| Straightforward modal | `<dialog>`, `showModal()` | A vetted design-system component with accessibility and focus behavior already integrated |
+| Theme and spacing values | CSS custom properties | Existing token generation, cross-platform design-system requirements |
+| Reusable widget across different applications | Standard Custom Elements and DOM contracts | Framework-specific composition, state integration, or rendering that adds real value |
+
+The native APIs in that table don't replace every feature of the established tools; they give you alternatives for the specific jobs they cover. Keep your team's conventions and check behavior on the browsers you support. An existing, well-tested dialog component may be the better option, especially if replacing it would create extra accessibility work. Using native markup and CSS within the dialog could still be an improvement.
+
+There's one particularly important boundary: let the framework own the DOM it renders. Use its supported lifecycle and element-reference mechanisms to invoke an imperative browser API when needed, and clean up resources when components disappear. Don't race the framework's renderer by manually rearranging nodes it expects to manage.
+
+The point isn't to convert your React application into something that looks suspiciously like a second framework. It's to take advantage of the platform underneath the one you already have. For a new feature, that might mean fewer lines, fewer dependencies, or simply a more direct way to express what the feature does.
+
+You can reconsider those choices individually, without reopening the company's decision to use React or Vue.
+
 ### Where the browser still draws the line
 
 Calling the browser a platform doesn't mean pretending it's a full operating system.

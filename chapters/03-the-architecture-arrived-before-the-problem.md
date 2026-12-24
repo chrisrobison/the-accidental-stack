@@ -34,6 +34,30 @@ Hiring plays a role too. Managers like popular frameworks because they believe a
 
 The last thing I want is for simplicity itself to turn into a résumé badge. The day that happens, someone will launch a twelve-week Simplicity Bootcamp with certification exams, and we'll be right back where we started.
 
+### A little architectural subversion
+
+What if you're not the CTO? Most engineers don't get to choose their company's technology stack. You inherited a React or Vue application, a prescribed deployment pipeline, and a design system somebody spent three years building. You're going to be working in that environment on Monday morning, whatever you think of this book.
+
+Good. There's plenty you can do on Monday morning.
+
+You don't need to replace a stack to change the way it gets used. Take the next feature you're assigned and look at the problem before reaching for another abstraction. Maybe a component only needs a bit of state that can live locally. Maybe an existing browser API can do the job of a proposed dependency. Maybe an ostensible performance problem is six lines of CSS away from disappearing. Solve it in a way that fits the codebase you have, then let your colleagues review the result.
+
+If you're looking for a place to start, I'd try the following:
+
+1. **Look for a small, reversible win.** Choose a task already on the backlog. A single form, layout, request handler, or display component makes a much better experiment than half the application.
+2. **Work within the existing architecture.** Keep the approved framework, public contracts, design system, tests and deployment process. Write the smallest change you can justify. Don't introduce a private alternative stack in the corner of the repo.
+3. **Compare the actual behavior.** Will the simpler version satisfy the same requirements, accessibility expectations, browser support and edge cases? Does it improve the code, the bundle or the debugging experience? Measure what matters and include what you lose.
+4. **Make the benefit visible.** A pull request that removes an unnecessary listener, avoids a package upgrade, or replaces a fragile layout helper with straightforward CSS is a better argument than a slide deck about the evils of frameworks. Explain the reason in the review so the next developer knows what happened.
+5. **Make the winning pattern reusable.** If the approach holds up, share it in the team's component library, reference implementation or engineering guidelines through the normal review process. Let it become the easy default for the next person.
+
+I like to think of this as subversive engineering in the most constructive sense. You're challenging a habitual solution by shipping something that works, without demanding that everyone adopt your philosophy first. Review, security, accessibility and team boundaries still apply. Those constraints are part of the problem to solve, not obstacles to sneak around.
+
+If a shared dependency is required by company policy or used in lots of other places, you may not be able to remove it from the application. That's fine. Avoiding an additional layer in a new feature is useful even if the dependency graph doesn't change. A simpler component is still a simpler component.
+
+If your coworkers like the result, they'll start asking whether other features could benefit from the same approach. That's how the stack accumulated in the first place: one reasonable decision at a time. It can evolve in the other direction the same way.
+
+You don't have to sell a revolution. A good pull request will do.
+
 ### Let the problem dictate the shape
 
 The browser hosts wildly different kinds of software, and forcing all of them into one template is how you end up with absurd architectures.

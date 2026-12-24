@@ -355,6 +355,30 @@ Hiring plays a role too. Managers like popular frameworks because they believe a
 
 The last thing I want is for simplicity itself to turn into a résumé badge. The day that happens, someone will launch a twelve-week Simplicity Bootcamp with certification exams, and we'll be right back where we started.
 
+### A little architectural subversion
+
+What if you're not the CTO? Most engineers don't get to choose their company's technology stack. You inherited a React or Vue application, a prescribed deployment pipeline, and a design system somebody spent three years building. You're going to be working in that environment on Monday morning, whatever you think of this book.
+
+Good. There's plenty you can do on Monday morning.
+
+You don't need to replace a stack to change the way it gets used. Take the next feature you're assigned and look at the problem before reaching for another abstraction. Maybe a component only needs a bit of state that can live locally. Maybe an existing browser API can do the job of a proposed dependency. Maybe an ostensible performance problem is six lines of CSS away from disappearing. Solve it in a way that fits the codebase you have, then let your colleagues review the result.
+
+If you're looking for a place to start, I'd try the following:
+
+1. **Look for a small, reversible win.** Choose a task already on the backlog. A single form, layout, request handler, or display component makes a much better experiment than half the application.
+2. **Work within the existing architecture.** Keep the approved framework, public contracts, design system, tests and deployment process. Write the smallest change you can justify. Don't introduce a private alternative stack in the corner of the repo.
+3. **Compare the actual behavior.** Will the simpler version satisfy the same requirements, accessibility expectations, browser support and edge cases? Does it improve the code, the bundle or the debugging experience? Measure what matters and include what you lose.
+4. **Make the benefit visible.** A pull request that removes an unnecessary listener, avoids a package upgrade, or replaces a fragile layout helper with straightforward CSS is a better argument than a slide deck about the evils of frameworks. Explain the reason in the review so the next developer knows what happened.
+5. **Make the winning pattern reusable.** If the approach holds up, share it in the team's component library, reference implementation or engineering guidelines through the normal review process. Let it become the easy default for the next person.
+
+I like to think of this as subversive engineering in the most constructive sense. You're challenging a habitual solution by shipping something that works, without demanding that everyone adopt your philosophy first. Review, security, accessibility and team boundaries still apply. Those constraints are part of the problem to solve, not obstacles to sneak around.
+
+If a shared dependency is required by company policy or used in lots of other places, you may not be able to remove it from the application. That's fine. Avoiding an additional layer in a new feature is useful even if the dependency graph doesn't change. A simpler component is still a simpler component.
+
+If your coworkers like the result, they'll start asking whether other features could benefit from the same approach. That's how the stack accumulated in the first place: one reasonable decision at a time. It can evolve in the other direction the same way.
+
+You don't have to sell a revolution. A good pull request will do.
+
 ### Let the problem dictate the shape
 
 The browser hosts wildly different kinds of software, and forcing all of them into one template is how you end up with absurd architectures.
@@ -591,6 +615,31 @@ Before installing a package for a new requirement, check what the browser alread
 | Routing & URLs | `<a>`, `URL`, `URLPattern`, History API |
 
 These are primitives, not finished business logic. `fetch` won't decide your auth strategy or retry policy for an idempotent payment. `IndexedDB` won't design your schema, and its raw callback API is verbose enough that a tiny wrapper is often money well spent. Knowing what the browser already provides simply stops you from installing a 200-kilobyte abstraction when a 30-line wrapper around a native API does the job.
+
+### The browser is still your platform, even inside a framework
+
+A React application is still a web application. So is a Vue application. Nothing requires you to stop using the technology your team already knows just because the browser has picked up new capabilities.
+
+The container query example above works in a framework's component stylesheet as well as it does in a plain HTML page. If all you need is a card that rearranges itself as its available space changes, native CSS may remove the need for a resize listener, a state variable, and a JavaScript layout helper. The framework can continue doing the work it does well.
+
+Here are a few other places where the question comes up in everyday feature development:
+
+| Within an existing React or Vue project | Native capability to consider | When the established tool may still help |
+|---|---|---|
+| Responsive card or panel layout | Grid, Flexbox, container queries | Shared design-system layout patterns and support for older browsers |
+| Ordinary form inputs and basic validation | Semantic HTML, constraint validation, `FormData` | Complex cross-field rules, dynamic forms, localized error presentation |
+| Simple HTTP request and cancellation | `fetch`, `AbortController` | App-wide caching, deduplication, retry policies, authentication integration |
+| Straightforward modal | `<dialog>`, `showModal()` | A vetted design-system component with accessibility and focus behavior already integrated |
+| Theme and spacing values | CSS custom properties | Existing token generation, cross-platform design-system requirements |
+| Reusable widget across different applications | Standard Custom Elements and DOM contracts | Framework-specific composition, state integration, or rendering that adds real value |
+
+The native APIs in that table don't replace every feature of the established tools; they give you alternatives for the specific jobs they cover. Keep your team's conventions and check behavior on the browsers you support. An existing, well-tested dialog component may be the better option, especially if replacing it would create extra accessibility work. Using native markup and CSS within the dialog could still be an improvement.
+
+There's one particularly important boundary: let the framework own the DOM it renders. Use its supported lifecycle and element-reference mechanisms to invoke an imperative browser API when needed, and clean up resources when components disappear. Don't race the framework's renderer by manually rearranging nodes it expects to manage.
+
+The point isn't to convert your React application into something that looks suspiciously like a second framework. It's to take advantage of the platform underneath the one you already have. For a new feature, that might mean fewer lines, fewer dependencies, or simply a more direct way to express what the feature does.
+
+You can reconsider those choices individually, without reopening the company's decision to use React or Vue.
 
 ### Where the browser still draws the line
 
@@ -1610,6 +1659,8 @@ If you've spent the last decade building exclusively inside frameworks, try one 
 Pick a real project, perhaps an internal tool, personal utility or small dashboard, and take an inventory of its requirements. If it is small enough to do so safely, start with an `index.html`, a stylesheet and a couple of ES modules on a plain HTTP server. Discover what the browser already gives you. Keep a running note of the gaps.
 
 When you encounter friction, ask whether the platform has an API you haven't explored yet, whether a focused library can help, or whether a framework would simplify the whole set of requirements. If the last option makes sense, try it. For an existing application, one independently testable feature or component is an equally useful experiment; there's no reason to rewrite the application to prove a point.
+
+If you don't control the stack at work, take the smaller version of the challenge from Chapter 3. Keep the framework and the team's standards in place. Pick one feature where a native capability might replace extra code or a proposed dependency. Implement it, verify it against the established requirements, and put it through a normal code review. If the first attempt is less clear or less reliable, keep the established approach. If it succeeds, you have something other engineers can try without asking for permission to rewrite the application.
 
 When you're done, look back at these questions:
 

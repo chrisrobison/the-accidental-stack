@@ -8,6 +8,7 @@ The modern stack is an accumulation of individually reasonable solutions to hist
 - Distinguish initial releases, interoperable browser support, and practical availability for a project's actual users. Cite primary sources and compatibility records.
 - Preserve the author's experiences as examples of possible architectures, not universal proof. Present comparative results with their scope, limitations, and countervailing benefits.
 - Keep punctuating with periods, commas, colons and semicolons; reserve dashes for rare cases where they genuinely improve readability.
+- Include engineers who cannot choose the organizational stack. Show transparent, incremental, reviewable improvements within React, Vue or other existing frameworks, without bypassing team standards or rewriting whole applications.
 - Maintain the four parts and fourteen chapters. Chapter 14 closes on decision-making and reassessment, not adoption of one preferred stack.
 
 ## Voice Target
