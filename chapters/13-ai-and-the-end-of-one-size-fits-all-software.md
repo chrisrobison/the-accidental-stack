@@ -12,7 +12,7 @@ Suppose you need a bespoke interactive chart, a small timeline scrubber, or a cl
 
 Five years ago, writing it from scratch against raw Canvas, SVG, or DOM APIs meant burning days on boilerplate and edge cases, so you imported a heavy general-purpose library and accepted its conventions forever.
 
-Today, you can spec the exact contract, constraints, and edge cases, have a coding assistant draft a 100-line browser-native module alongside targeted unit tests, inspect every line yourself, and tighten it until it does *only* what your application actually needs. You might end up owning a hundred lines of readable code instead of importing a large abstraction. If the generated module fails to cover important edge cases that a tested library already handles, that bargain can disappear quickly.
+Today, you can spec the exact contract, constraints, and edge cases, have a coding assistant draft a 100-line browser-native module alongside targeted unit tests, inspect every line yourself, and tighten it until it does *only* what your application needs. You might end up owning a hundred lines of readable code instead of importing a large abstraction. If the generated module fails to cover important edge cases that a tested library already handles, that bargain can disappear quickly.
 
 That doesn't mean rolling your own crypto, compilers, or databases. The boundaries from Chapter 2 haven't budged. It means the middle ground of everyday UI and utility code no longer forces you into a false choice between three weeks of manual grind and a bloated dependency tree.
 
@@ -34,7 +34,7 @@ Do not add any runtime dependency unless you first justify what gap it closes.
 Include Node unit tests for empty, invalid, and stale-response cases.
 ```
 
-That short spec doesn't ban libraries outright. It forces the tool to justify weight before adding it.
+That short spec still allows libraries, but the tool has to justify the weight first.
 
 ### Work in small diffs and use AI to delete code
 
@@ -56,9 +56,9 @@ Think about a live music venue backed by a clean, authoritative API like Backsta
 
 These four people do completely different jobs. Why on earth are we cramming all of them into the same sprawling dashboard?
 
-When authoritative rules and permissions live cleanly on the backend, and UI pieces are small, composable browser-native modules, AI makes building and refining focused, role-specific interfaces genuinely cheap. Instead of one bloated Swiss-army app nobody loves, you ship small, sharp tools shaped around the actual person using them.
+When authoritative rules and permissions live cleanly on the backend, and UI pieces are small, composable browser-native modules, AI makes building and refining focused, role-specific interfaces cheap. Instead of one bloated Swiss-army app nobody loves, you ship small, sharp tools shaped around the person using them.
 
-That only works if your backend contracts and permissions are rock-solid. A tailored or AI-assisted view must never invent an authorization rule the server doesn't enforce.
+That only works if your backend contracts and permissions are sound. A tailored or AI-assisted view must never invent an authorization rule the server doesn't enforce.
 
 ### Standards are an AI superpower too
 
@@ -66,4 +66,4 @@ Here's another reason to favor stable contracts: in my experience, coding assist
 
 HTML, CSS, DOM events, Fetch, ES modules, and SQL have decades of clean, stable documentation and don't break their core idioms every eighteen months. Contrast that with framework APIs where the model mixes up React 17 patterns, React 19 hooks, Next.js Pages Router, and App Router in the same file. Stable, documented interfaces help both the next engineer and the AI tools working alongside them. Pin the context and verify the result.
 
-AI changes the speed of writing code. It doesn't change who is on the hook for choosing the right problem, protecting user data, verifying edge cases, and keeping the system alive five years from now. That part is still ours.
+AI changes the speed of writing code. It doesn't change who is on the hook for choosing the right problem, protecting user data, verifying edge cases, and keeping the system alive five years from now.

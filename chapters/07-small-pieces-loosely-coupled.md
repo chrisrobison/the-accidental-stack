@@ -6,7 +6,7 @@ Everybody in software claims to love modularity. The hard part is drawing the bo
 
 Splitting a ten-thousand-line app into a hundred files doesn't automatically make it modular. If forty of those files mutate the same shared state object, depend on mysterious initialization order, and can't be tested without booting the entire application, you haven't built a modular system. You've just spread a monolith across more folders.
 
-A real component earns its boundary when it has one recognizable job, a clear public contract, and enough independence that you can understand it or rip it out and replace it without rewriting the neighbors around it. That is equally true of a native custom element, a React component, or a server-rendered template.
+A component earns its boundary when it has one recognizable job, a clear public contract, and enough independence that you can understand it or rip it out and replace it without rewriting the neighbors around it. That is equally true of a native custom element, a React component, or a server-rendered template.
 
 ### Separate the domain from the DOM
 
@@ -98,9 +98,9 @@ A few small details here do heavy lifting:
 
 If you later swap the internal rendering to a `<template>`, add Constructable Stylesheets, or even pull in a tiny rendering helper inside that one component, nothing outside `<event-summary>` breaks because the DOM contract stayed stable.
 
-### Five things every component contract should answer
+### What a component contract should answer
 
-Whenever a component is more than a one-off helper, spell out five things, even if it's just a short comment block at the top of the file:
+Whenever a component is more than a one-off helper, spell out the following, even if it's just a short comment block at the top of the file:
 
 1. **Inputs:** What attributes, properties, or slots does it accept?
 2. **Outputs:** What events does it emit, and what shape is `event.detail`?

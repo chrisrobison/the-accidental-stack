@@ -37,18 +37,18 @@ export function debounce(fn, delay) {
 }
 ```
 
-Be honest about what those nine lines cover and what they don't. They give you trailing execution, preserve `this` and arguments, and expose `cancel()`. They don't give you leading-edge execution, `maxWait`, or promise return values. If you only need trailing debounce, write a tiny unit test and move on with your day.
+Know what those nine lines cover and what they don't. They give you trailing execution, preserve `this` and arguments, and expose `cancel()`. They don't give you leading-edge execution, `maxWait`, or promise return values. If you only need trailing debounce, write a tiny unit test and move on with your day.
 
 And don't mistake debouncing a keystroke for cancelling an in-flight network request. If that search box hits an HTTP endpoint, you still need `AbortController` or a request sequence counter so a slow earlier response can't overwrite a faster newer one. Whether you write `debounce` yourself or install a library, you have to solve the whole problem.
 
-### Six checks for a real dependency
+### Checking a real dependency
 
-When a problem *is* genuinely deep enough to justify bringing in third-party code, evaluate it with clear eyes:
+When a problem *is* deep enough to justify bringing in third-party code, evaluate it with clear eyes:
 
-| Question | What you're actually checking |
+| Question | What you're checking |
 |---|---|
 | **What exact job does it do?** | Are we using 80% of this package, or 3%? |
-| **Is there real proof it works?** | Tests, production track record, edge-case handling, not just GitHub stars. |
+| **Is there proof it works?** | Tests, production track record, edge-case handling, not just GitHub stars. |
 | **What else rides in with it?** | Transitive packages, build requirements, bundle size, runtime assumptions. |
 | **Can we contain it?** | Can we wrap the slice we use behind a small local adapter? |
 | **Who maintains it, and how?** | License, release stability, security response, bus factor. |
@@ -56,7 +56,7 @@ When a problem *is* genuinely deep enough to justify bringing in third-party cod
 
 ### Stop counting packages and calling it architecture
 
-A low package count isn't automatically virtuous. You can have zero npm dependencies and still maintain a tangled, undocumented custom framework that nobody else on the team can decipher. Conversely, you can have ten tiny, zero-transitive, rock-solid utilities that save everyone real headaches.
+A low package count isn't automatically virtuous. You can have zero npm dependencies and still maintain a tangled, undocumented custom framework that nobody else on the team can decipher. Conversely, you can have ten tiny, zero-transitive, reliable utilities that save everyone headaches.
 
 Keep two more distinctions straight:
 
@@ -69,7 +69,7 @@ I'm not anti-dependency. I'm anti-dependency without a compelling return on inve
 
 When a dependency earns its keep, I want it to be aggressively boring. Give me **MySQL**. I've been using it for decades. It's mature, predictable, well-documented, and rarely surprises me. I don't need my database to be exciting. I need it to be there when I wake up in the morning.
 
-The same goes for the browser's own TLS stack, vetted cryptographic libraries, mature media decoders like FFmpeg, and rock-solid standard protocols. Those systems absorb massive, genuinely hard complexity behind stable, predictable boundaries. Owning that complexity myself wouldn't make me independent. It would just keep me awake at 3 a.m.
+The same goes for the browser's own TLS stack, vetted cryptographic libraries, mature media decoders like FFmpeg, and well-established standard protocols. Those systems absorb massive, hard complexity behind stable, predictable boundaries. Owning that complexity myself wouldn't make me independent. It would only make me busier.
 
 Notice the difference between a great dependency and a parasitic one:
 - A **great dependency** stays in its lane behind a clean boundary and mostly disappears from your daily thoughts.
@@ -81,8 +81,8 @@ I'll generally take the boring one unless the broader tool solves a problem I wo
 
 Whenever you adopt an external library (for charting, rich text editing, analytics, or payments), don't let its internal conventions leak straight into your business logic.
 
-Keep your application data in plain, domain-owned objects with clear field names. Put a thin adapter file between your app and the library that translates your data into whatever format the library expects. Don't over-engineer a grand "universal provider interface" for hypothetical future tools; just isolate the five functions you actually call into one module.
+Keep your application data in plain, domain-owned objects with clear field names. Put a thin adapter file between your app and the library that translates your data into whatever format the library expects. Don't over-engineer a grand "universal provider interface" for hypothetical future tools; just isolate the five functions you call into one module.
 
-That single seam gives you two immediate payoffs: you have one clean place to test the contract you rely on when upgrading versions, and if the library goes sideways two years from now, replacing it means rewriting one adapter file instead of performing open-heart surgery on your whole codebase.
+That single seam gives you two immediate payoffs: you have one clean place to test the contract you rely on when upgrading versions, and if the library goes sideways two years from now, replacing it means rewriting one adapter file instead of rewriting code across your whole codebase.
 
-Once you've decided which tools deserve a seat at the table, the real engineering question begins: how do you organize your own code into pieces that stay clean as the application grows? That's Part III.
+Once you've decided which tools deserve a seat at the table, the next engineering question is: how do you organize your own code into pieces that stay clean as the application grows? That's Part III.

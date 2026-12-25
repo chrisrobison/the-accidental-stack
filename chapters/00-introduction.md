@@ -31,15 +31,15 @@ The tools we built around the browser tell a different story. They were answers 
 
 The trouble is that the platform changed beneath those tools, and our defaults didn't always change with it.
 
-That's what I mean by *the accidental stack*. Nobody sat down and designed the whole thing. We solved one problem, then another, then a third. Each solution made sense in its own context. Some became less necessary as the native platform matured; others grew into valuable tools in their own right. Their combination became our default, often before anyone asked what the next application actually required.
+That's what I mean by *the accidental stack*. Nobody sat down and designed the whole thing. We solved one problem, then another, then a third. Each solution made sense in its own context. Some became less necessary as the native platform matured; others grew into valuable tools in their own right. Their combination became our default, often before anyone asked what the next application required.
 
 I began to wonder what we'd choose if we were making those decisions afresh, with the browser we have today rather than the browser we remember.
 
-### Keep your frameworks if you actually chose them
+### Keep your frameworks if you chose them
 
 I have no interest in replacing one mandatory way of building software with another.
 
-Frameworks buy real things: a shared vocabulary across teams, tested ecosystems, familiar onboarding paths, declarative rendering for complicated interfaces. There are projects I would still happily build with one. Good engineers also occasionally write a seventy-line JavaScript file and go home early because the problem is solved.
+Frameworks buy a lot: a shared vocabulary across teams, tested ecosystems, familiar onboarding paths, declarative rendering for complicated interfaces. There are projects I would still happily build with one. Good engineers also occasionally write a seventy-line JavaScript file and go home early because the problem is solved.
 
 The point is knowing *why* a tool is in the repo. If you finish this book, take a fresh look at the native platform, and decide React is exactly what your next project needs, I'd consider that a successful outcome.
 
@@ -53,15 +53,15 @@ Every application comes with problems you can't dodge: the messy reality of the 
 
 Everything around it (abstractions, runtime libraries, build pipelines, config files, deployment glue) is *incidental complexity*. Some of it pays for itself many times over. A solid database or a well-scoped library can swallow whole categories of misery so you don't have to.
 
-The mistake is treating incidental complexity as free. Every dependency is a long-term maintenance agreement. Every abstraction is another layer to peel back when it leaks at 2 a.m. Every build step is one more translation between what you wrote and what broke in the browser.
+The mistake is treating incidental complexity as free. Every dependency is a long-term maintenance agreement. Every abstraction is another layer to peel back when it leaks Every build step is one more translation between what you wrote and what broke in the browser.
 
-Throughout this book, I treat complexity as a finite budget. Spend it on the actual problem, on reliability, on security, on usability. When you spend it on tooling or abstraction, demand a clear return.
+Throughout this book, I treat complexity as a finite budget. Spend it on the problem, on reliability, on security, on usability. When you spend it on tooling or abstraction, demand a clear return.
 
 ### What this book covers
 
 I'm not pitching a new framework, and you don't need to adopt any library I've written to get value out of these pages. The premise is simple: evaluate the problem, evaluate the browser as it exists now, and choose what else you need. Keep source runnable whenever practical, compose small independent pieces around clean contracts, and treat any new layer as a decision with a cost and a benefit. We'll look at what our familiar tools originally solved, which of those capabilities the platform has acquired, and what still makes the tools worth using.
 
-I arrived at this approach by building real things with it: a browser-native component bus (LARC), a vanilla JS and WebGL game engine (GX), a declarative timeline runtime for animated media (Qew Studio), and a live-venue operations platform (Backstage). Four very different problems, all built on the same bias: start with the platform, keep the pieces small enough to hold in your head, and let the problem pull in complexity instead of pre-installing it.
+I arrived at this approach by building things with it: a browser-native component bus (LARC), a vanilla JS and WebGL game engine (GX), a declarative timeline runtime for animated media (Qew Studio), and a live-venue operations platform (Backstage). Four very different problems, all built on the same bias: start with the platform, keep the pieces small enough to hold in your head, and let the problem pull in complexity instead of pre-installing it.
 
 I've also written two companion books, *Learning LARC* and *Building with LARC*, for readers who want a deep dive into that specific architecture. This book stands on its own. If you never touch LARC, fine. The goal is to give you more freedom in how you build, not hand you another dependency.
 
@@ -73,8 +73,8 @@ AI-assisted coding shifts that math. Writing a focused, well-tested hundred-line
 
 ### Making software fun again
 
-At the end of the day, I want building software to feel fun again. That means spending your afternoon on the problem you actually sat down to solve instead of wrestling with the machinery required to compile a button.
+At the end of the day, I want building software to feel fun again. That means spending your afternoon on the problem you sat down to solve instead of wrestling with the machinery required to compile a button.
 
-You'll probably disagree with some of the calls I make in these pages. Good. Architecture is tradeoffs, and half the point of this book is to give you the ammunition (and the nerve) to ask "do we actually need this?" the next time someone tells you a stack is just how things are done.
+You'll probably disagree with some of the calls I make in these pages. Good. Architecture is tradeoffs, and half the point of this book is to give you the ammunition (and the nerve) to ask "do we need this?" the next time someone tells you a stack is just how things are done.
 
 The best part of this job is still making something work that didn't exist yesterday. Everything else is supposed to help.

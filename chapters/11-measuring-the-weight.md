@@ -23,7 +23,7 @@ Both apps talk to the exact same local JSON API server and implement the exact s
 
 Crucially, the React version is **lean and idiomatic**: just `react`, `react-dom`, `vite`, and `@vitejs/plugin-react`. No router, no state library, no CSS-in-JS, no component kit. And we measure React's **minified, tree-shaken production build** (`vite build`), never dev mode.
 
-### The real numbers
+### The numbers
 
 Both versions were measured on Linux x64 with Node `v22.23.5`, React `19.3.1`, and Vite `7.3.8`. Shared domain unit tests and live HTTP API tests (`node --test`) passed 5/5 checks, and both `native/` and `react/dist/` served cleanly from the same HTTP server. Compressed sizes use gzip level 9 per deployed file.
 
@@ -68,15 +68,15 @@ Setup, disk, build, and transfer weight are objective and reproducible, which is
 
 Before you argue over architecture inside your own team, measure across six distinct categories and never collapse them into one fake score:
 
-| Category | What to actually measure |
+| Category | What to measure |
 |---|---|
 | **Setup** | Clean-checkout install time, disk footprint, required runtime/tooling versions |
 | **Artifact** | Deployed file count, compressed JS and total transfer bytes, cacheability |
 | **Runtime** | Cold vs. warm load in DevTools, network waterfall, interaction latency under realistic data |
 | **Correctness** | Shared acceptance tests, keyboard navigation, and behavior under broken networks or out-of-order responses |
-| **Maintenance** | Time and friction for a second engineer to add a real requirement (e.g., adding a cancellation reason across filter, editor, API, and summary) |
+| **Maintenance** | Time and friction for a second engineer to add a new requirement (e.g., adding a cancellation reason across filter, editor, API, and summary) |
 | **Longevity** | Open the repo again in a year. Does it still run on today's machine without an afternoon of dependency surgery? |
 
 That last row rarely shows up in synthetic benchmarks, yet it's the one that bites hardest in real life. Look back at our table: `native/` has **0 packages** that can deprecate, break on a Node upgrade, or trigger a transitive security audit next year. `react/` has **115**, before you've even installed a router or a form library.
 
-For this screen, we know exactly what we traded: the native version shipped less code without a required build, while React used slightly fewer source lines and Vite produced a conveniently cacheable artifact. What we don't know is the long-term cost of maintaining either approach in your organization. If your established React component library or developer experience saves enough time, that runtime may be a bargain. Measuring both sides honestly lets you make that call with your eyes open instead of guessing.
+For this screen, we know exactly what we traded: the native version shipped less code without a required build, while React used slightly fewer source lines and Vite produced a conveniently cacheable artifact. What we don't know is the long-term cost of maintaining either approach in your organization. If your established React component library or developer experience saves enough time, that runtime may be a bargain. Measuring both sides honestly lets you make that call on evidence instead of guessing.

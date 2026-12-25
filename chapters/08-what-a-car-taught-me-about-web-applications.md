@@ -51,7 +51,7 @@ publish('booking.saved', {
 });
 ```
 
-Keep your eyes open about what this tiny bus *doesn't* do. Unlike a fuller implementation like LARC's PAN bus, these twelve lines have no wildcard topic matching, no retained last values for late-joining subscribers, no request/response helper, and no built-in message inspector.
+Note what this tiny bus *doesn't* do. Unlike a fuller implementation like LARC's PAN bus, these twelve lines have no wildcard topic matching, no retained last values for late-joining subscribers, no request/response helper, and no built-in message inspector.
 
 More importantly, **`dispatchEvent` runs every listener synchronously** right inside the `publish()` call. A slow listener blocks the publisher, an uncaught exception in one handler needs care, and a handler that triggers another `publish()` runs re-entrantly on the same call stack. That's completely fine for light in-page coordination as long as you know it's synchronous and don't treat it like a durable background queue.
 

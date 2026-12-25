@@ -10,7 +10,7 @@ In software, we blur that line constantly. We need a clear way to tell when our 
 
 ### Two kinds of complexity
 
-Every real software problem brings unavoidable difficulty with it. A food-ordering platform has to track menus, store hours, modifiers, delivery zones, payment failures, and restaurants that run out of ingredients mid-rush. A media editor has to coordinate timelines, assets, and frame-accurate rendering. You can't install a smarter JavaScript library and make those rules disappear. That's *essential complexity*. It exists because the real world is messy.
+Every software problem brings unavoidable difficulty with it. A food-ordering platform has to track menus, store hours, modifiers, delivery zones, payment failures, and restaurants that run out of ingredients mid-rush. A media editor has to coordinate timelines, assets, and frame-accurate rendering. You can't install a smarter JavaScript library and make those rules disappear. That's *essential complexity*. It exists because the real world is messy.
 
 Everything else you bring to the table (frameworks, transpilers, package managers, orchestration scripts, deployment pipelines, and the rules required to keep them talking to each other) is *incidental complexity*.
 
@@ -41,7 +41,7 @@ To smoke out hidden costs, I look at complexity across five dimensions:
 | **Operations** | How hard is it to deploy, monitor, debug, and roll back? |
 | **Organization** | How much coordination and specialized knowledge does this architecture demand? |
 
-Don't turn this into a weighted spreadsheet score. Use it as a checklist of blind spots. A heavy framework can genuinely lower *organizational* complexity when fifty engineers need a shared structure and standard onboarding path. A two-person team may get less benefit from standardized onboarding, though a framework both developers already know can still save them a great deal of time. Conversely, a lightweight custom setup keeps tooling lean, while putting more responsibility on the team to document its own conventions clearly.
+Don't turn this into a weighted spreadsheet score. Use it as a checklist of blind spots. A heavy framework can lower *organizational* complexity when fifty engineers need a shared structure and standard onboarding path. A two-person team may get less benefit from standardized onboarding, though a framework both developers already know can still save them a great deal of time. Conversely, a lightweight custom setup keeps tooling lean, while putting more responsibility on the team to document its own conventions clearly.
 
 ### Writing the decision down
 
@@ -49,7 +49,7 @@ Most stack bloat happens because choices are made casually in Slack or copied fr
 
 Suppose you're building an internal reservations screen backed by existing JSON endpoints. Users browse bookings, search by customer, edit dates, and see confirmation status. Someone suggests dropping in a centralized client-side state library.
 
-Before installing it, map out what state actually exists:
+Before installing it, map out what state exists:
 
 - The search query belongs to the input or the URL.
 - An in-progress edit belongs to the editor until the user saves.
@@ -62,8 +62,8 @@ Write the call down in five lines:
 
 > **Decision:** Keep confirmed reservations server-owned, hold draft edits locally, and notify open views after a confirmed save.
 > **Alternatives:** Centralized client store; local state with a lightweight event notification.
-> **Why:** Almost no shared mutable client state exists yet. Adding a store buys another abstraction without simplifying the actual screen.
-> **Reconsider when:** Multiple views need coordinated optimistic updates, or tracing state changes starts causing real bugs.
+> **Why:** Almost no shared mutable client state exists yet. Adding a store buys another abstraction without simplifying the screen.
+> **Reconsider when:** Multiple views need coordinated optimistic updates, or tracing state changes starts causing bugs.
 > **Exit path:** Keep API and UI contracts independent of whichever state mechanism sits between them.
 
 That takes two minutes to write, needs no committee approval, and does the single most valuable thing an architecture note can do: it names the **reconsideration trigger**. Choices are hypotheses about what makes a system easier to build. Naming the conditions that would change your mind makes it easy to adapt later without turning a technical tweak into a religious argument.
@@ -72,7 +72,7 @@ That takes two minutes to write, needs no committee approval, and does the singl
 
 Simplicity cuts both ways. If you reject a mature library just because you dislike its line count, you inherit every ugly edge case it already solved. A lean directory tree isn't a win if your app chokes on valid user input or leaks user data.
 
-Let's draw the bright line once here so I don't have to repeat it in every chapter: **a smaller dependency count is never an excuse to cut corners on security, data integrity, or accessibility.**
+Let's draw the line once here so I don't have to repeat it in every chapter: **a smaller dependency count is never an excuse to cut corners on security, data integrity, or accessibility.**
 
 - Don't roll your own cryptography, password hashing, session primitives, or payment-card handling. Use vetted, actively maintained implementations and standard protocols.
 - Don't invent an HTML sanitizer out of regexes when handling untrusted rich markup.
@@ -84,7 +84,7 @@ Dependencies carry ownership cost. So does refusing them. Always compare the lif
 
 Teams already know how to talk about performance budgets and cloud spend. Complexity deserves the same visibility.
 
-Before adding a major tool or layer, run through six quick questions:
+Before adding a major tool or layer, run through a few questions:
 
 - What concrete requirement does this solve?
 - How far does the platform already take us?

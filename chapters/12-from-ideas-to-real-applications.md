@@ -1,6 +1,6 @@
 ## Chapter 12: From Ideas to Real Applications
 
-Every architecture looks clean inside a three-button tutorial. The real test is whether the same ideas hold up when you build real software with real quirks, deadlines, and blind spots.
+Every architecture looks clean inside a three-button tutorial. The test is whether the same ideas hold up when you build working software with quirks, deadlines, and blind spots.
 
 Over the past few years, I've pushed this browser-native approach across four very different projects: a component communication architecture, a composable game engine, a declarative multimedia runtime, and a live-venue operations platform. None of them are perfect, and they're at different levels of maturity. Here is why I built each one, how it's put together, and where the rough edges still live.
 
@@ -12,7 +12,7 @@ Once the convertible-top CAN bus project (Chapter 8) gave me the mental model, t
 
 What I like most about this design is coexistence. You don't have to blow up an existing React app or server-rendered site to try it. A custom element with a clean DOM contract can sit right inside an existing page, letting you build new features or replace aging ones without betting the company on a rewrite.
 
-I eventually wrote two full companion books on it, *Learning LARC* and *Building with LARC*. Writing hundreds of pages about "simplicity" is its own kind of irony, and it highlights an honest truth: a lean execution model doesn't shrink your business domain. State ownership, routing, offline caching, and debugging still need real discipline. Left undocumented, a message bus can hide dependencies just as badly as any framework. That is why LARC only earns its place if you pair it with clear topic contracts and tracing.
+I eventually wrote two full companion books on it, *Learning LARC* and *Building with LARC*. Writing hundreds of pages about "simplicity" is its own kind of irony, and it taught me something: a lean execution model doesn't shrink your business domain. State ownership, routing, offline caching, and debugging still need discipline. Left undocumented, a message bus can hide dependencies just as badly as any framework. That is why LARC only earns its place if you pair it with clear topic contracts and tracing.
 
 *Project:* [larcjs.com](https://larcjs.com/)
 
@@ -41,7 +41,7 @@ adapter
 
 Because the simulation systems (inventories, economics, recipes, discovery, progression, automation) never touch the DOM or WebGL, I can run fast economy and simulation tests headless in Node, while Playwright handles browser regression checks as a dev-only dependency. None of that test machinery ever ships to players.
 
-Building five different games on one engine also taught me where generalization hurts. When I added layer compaction globally, it subtly broke *Gold Fever*'s prospecting balance, so it had to become opt-in. Optimization passes that sped up one game slowed down another. And writing directly against WebGL means owning real graphics plumbing yourself. That is a worthwhile trade for a focused family of games, and a terrible idea if what you actually need is a general-purpose 3D engine like Godot or Unreal.
+Building five different games on one engine also taught me where generalization hurts. When I added layer compaction globally, it subtly broke *Gold Fever*'s prospecting balance, so it had to become opt-in. Optimization passes that sped up one game slowed down another. And writing directly against WebGL means owning the graphics plumbing yourself. That is a worthwhile trade for a focused family of games, and a terrible idea if what you need is a general-purpose 3D engine like Godot or Unreal.
 
 *Project:* [GX source](https://github.com/chrisrobison/gx) and [playable games](https://chrisrobison.github.io/gx/)
 
@@ -55,7 +55,7 @@ Then I started putting together additional channels of my own using public-domai
 
 That's where I hit an unexpected wall. Those old films all had wildly different running times. To pad them out and make the lineup feel fluid and programmed like real television, I needed simple bumpers and intermission cards: a background image, a looping audio track, and a bit of animated text on screen.
 
-I was genuinely surprised to find there was no standard, human-readable way to describe that. Your choices jumped straight from hand-coding raw HTML all the way to heavyweight tools like PowerPoint or After Effects.
+I was surprised to find there was no standard, human-readable way to describe that. Your choices jumped straight from hand-coding raw HTML all the way to heavyweight tools like PowerPoint or After Effects.
 
 That itch connected straight back to a huge pain from my years in ad tech at **Mediaplex / Conversant**. One of our biggest recurring headaches was malicious JavaScript getting smuggled inside uploaded rich-media ad creatives. Even back in the Flash era, I'd wished for a human-readable, composable, declarative format for multimedia presentations: a format where a creative is built from a clean timeline definition with **no arbitrary code executed**.
 
@@ -73,7 +73,7 @@ For **Backstage**, I wanted the technology stack to stay aggressively ordinary s
 
 Because the API boundary stays clean, a compact mobile door-check view and a dense office booking dashboard can share the exact same backend rules without sharing a bloated single-page shell.
 
-Backstage is still a working prototype, and building it reinforced an important humility check: stripping out a frontend build pipeline doesn't magically solve backend operations. Even in local testing, a fresh demo database needed migrations applied before one of the public event pages would load, and production-grade auth, payments, and multi-tenant isolation still demand hard, careful engineering regardless of how clean your JavaScript is.
+Backstage is still a working prototype, and building it was humbling: stripping out a frontend build pipeline doesn't magically solve backend operations. Even in local testing, a fresh demo database needed migrations applied before one of the public event pages would load, and production-grade auth, payments, and multi-tenant isolation still demand hard, careful engineering regardless of how clean your JavaScript is.
 
 *Project:* [Backstage source](https://github.com/chrisrobison/panic-backstage)
 

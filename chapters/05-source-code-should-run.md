@@ -205,13 +205,13 @@ Native modules import relative paths cleanly out of the box. When you want a nam
 </script>
 ```
 
-When I'm experimenting with an external browser-ready module, my workflow is simple: **first pull it in from a CDN** to see if it actually earns its place. If I'm still using it once the feature settles down, **I vendor a pinned local copy** into `./vendor/` and update the one line in the import map.
+When I'm experimenting with an external browser-ready module, my workflow is simple: **first pull it in from a CDN** to see if it's worth keeping. If I'm still using it once the feature settles down, **I vendor a pinned local copy** into `./vendor/` and update the one line in the import map.
 
 Why bother vendoring? Because a remote CDN URL is a live runtime dependency. CDNs go down, change URL schemes, get bought, or become supply-chain targets. A pinned file sitting right inside your repo means your app still works five years from now without asking permission from a third-party server. (And remember: copying a library into `./vendor/` doesn't make it "zero-dependency"; you still own keeping track of security updates for it. You've just eliminated the toolchain and network fragility around loading it.)
 
 ### Plain JavaScript, Vim, and optional type checks
 
-Let's be honest about TypeScript. Static type checking catches real bugs on large teams and makes big refactors safer. What drives me crazy is turning a type checker into a mandatory compile step for code that is 95 percent plain JavaScript.
+Static type checking catches bugs on large teams and makes big refactors safer. What drives me crazy is turning a type checker into a mandatory compile step for code that is 95 percent plain JavaScript.
 
 Personally, I live in Vim rather than a heavyweight IDE, so I write plain JavaScript day to day. I still try to write clean JSDoc comments to document function shapes and contracts for the next human reading the file, even if I'm not staring at IDE hover tooltips all afternoon.
 
@@ -239,12 +239,12 @@ The checker validates your types; the browser ignores the comments and runs the 
 
 ### Development vs. production delivery
 
-Keeping development no-build doesn't forbid you from running a build step for production when real numbers justify it.
+Keeping development no-build doesn't forbid you from running a build step for production when measurements justify it.
 
 For small-to-medium apps, HTTP/2 or HTTP/3 with gzip or Brotli compression and sane cache headers is often plenty fast as-is. If you end up with hundreds of tiny modules creating a measurable request waterfall on slow connections, bundle or preload them. If you want content-hashed asset filenames for aggressive long-term caching, generate them at deploy time. Several of my own projects ship a single-file built artifact for distribution while keeping day-to-day development completely build-free.
 
 Two operational rules apply either way:
-1. **Test what you actually deploy**, not just your local source tree.
+1. **Test what you deploy**, not just your local source tree.
 2. **Never set indefinite `immutable` caching on unversioned URLs**, and be ruthless about testing Service Worker updates so users don't get stuck mixing old and new modules across a release.
 
 ### Budget for verification

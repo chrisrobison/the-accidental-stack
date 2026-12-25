@@ -34,7 +34,7 @@ For database-backed systems, treat **clean data export** as a first-class featur
 
 If you used the web in the 1990s and 2000s, you remember how normal it was for different tools to interoperate across boundaries: RSS feeds, Usenet, IRC, XMPP, open email, websites linking freely without walled gardens.
 
-None of those protocols were utopias; spam, moderation, and rough UX were real headaches. Still, they gave users something rare: the ability to pick a different client without abandoning their data or their network.
+None of those protocols were utopias; spam, moderation, and rough UX caused headaches. Still, they gave users something rare: the ability to pick a different client without abandoning their data or their network.
 
 Application architecture faces the same trade-off on a smaller scale. Adopting a slick, all-encompassing framework or proprietary cloud platform can feel effortless on day one, right up until you realize every component, route, query, and test is written in its private dialect. Sometimes that convenience is a great bargain. Just never sign away portability by accident.
 
@@ -44,7 +44,7 @@ Picture a stranger cloning your repo on a quiet Tuesday afternoon. After two yea
 
 Can they figure out how to run it in five minutes? Can they tell which interfaces are public contracts and which files are internal helpers? If a vendored dependency needs an update or replacement, is its exact version visible? Can they run the test suite locally without begging for credentials to a retired staging server?
 
-You don't need a 400-page wiki (and I say that as someone who has written more documentation than is strictly healthy). Leave behind seven small, high-leverage artifacts:
+You don't need a 400-page wiki (and I say that as someone who has written more documentation than is strictly healthy). Leave behind a few small artifacts:
 
 - A concise README with exact local setup and run commands.
 - Pinned, verifiable references (or vendored copies) for external dependencies.
@@ -58,7 +58,7 @@ None of those require a heavy stack, and every single one pays off the day you o
 
 ### Evolve internals freely; protect public contracts
 
-Longevity doesn't mean freezing code in amber. It means knowing *where* change is cheap and *where* change hurts others.
+Longevity depends on knowing *where* change is cheap and *where* change hurts others.
 
 Inside a component or behind a service boundary, refactor ruthlessly: swap a rendering technique, tune a SQL index, replace a vendored helper behind an adapter. At your public boundaries (HTTP APIs, saved file formats, published custom element events, database exports), move carefully: prefer additive changes, version breaking transitions explicitly, and give consumers a clear migration path.
 
@@ -66,8 +66,8 @@ Inside a component or behind a service boundary, refactor ruthlessly: swap a ren
 
 When you evaluate any tool, framework, or platform, the most underrated question isn't *"How fast can I start using this?"* It's **"How hard is it to stop using this?"**
 
-Can you export your data cleanly? Can you replace one piece without rewriting the rest? Can you self-host if pricing changes? Can you read the code that actually runs in production?
+Can you export your data cleanly? Can you replace one piece without rewriting the rest? Can you self-host if pricing changes? Can you read the code that runs in production?
 
-Everything in Parts I through III comes down to that kind of engineering freedom. A framework can be part of a long-lived system when its boundaries are clear and the cost of change is understood. Of course, principles are cheap on paper. Any architecture sounds clean until you measure what it weighs and build non-trivial applications with it.
+Everything in Parts I through III comes down to that kind of engineering freedom. A framework can be part of a long-lived system when its boundaries are clear and the cost of change is understood. Any architecture sounds clean until you measure what it weighs and build non-trivial applications with it.
 
 That brings us to Part IV: prove it.

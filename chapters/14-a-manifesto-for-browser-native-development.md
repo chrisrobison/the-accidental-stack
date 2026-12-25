@@ -8,7 +8,7 @@ That experience is the reason I wrote this book. Yours may be different. The use
 
 ### Ten principles
 
-1. **Evaluate the platform you have today.** Check what HTML, CSS, JavaScript, and native Web APIs already provide, within the support requirements of your actual users.
+1. **Evaluate the platform you have today.** Check what HTML, CSS, JavaScript, and native Web APIs already provide, within the support requirements of your users.
 2. **Understand how the stack got here.** Ask what problem each layer originally solved and what problem it solves for you now.
 3. **Choose the right kind of complexity.** Count the benefits and costs of every dependency, including collaboration, correctness, accessibility, maintenance and deployment.
 4. **Keep source runnable whenever practical.** Prefer a short feedback loop and a clear path from authored code to runtime behavior. Use compilation and optimization when they provide a worthwhile return.
@@ -34,7 +34,7 @@ If you don't control the stack at work, take the smaller version of the challeng
 When you're done, look back at these questions:
 
 - Which problems were already solved by the browser?
-- Which capabilities did my usual tools provide that I genuinely missed?
+- Which capabilities did my usual tools provide that I missed?
 - What did each approach cost in development time, verification, debugging and delivery?
 - Would another engineer be able to run, understand and modify this system after I've moved on?
 - What would have to change for me to choose a different architecture?
