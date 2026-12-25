@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 8: What a Car Taught Me About Web Applications · The Accidental Stack</title>
+  <meta name="description" content="How Software Got Complicated and What We Can Do About It">
+  <meta property="og:title" content="Chapter 8: What a Car Taught Me About Web Applications · The Accidental Stack">
+  <meta property="og:description" content="How Software Got Complicated and What We Can Do About It">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../">The Accidental Stack</a> <a href="./">Contents</a></header>
+<main>
+<article>
+<p class="kicker">Part III: Composing Software</p><h1>Chapter 8: What a Car Taught Me About Web Applications</h1>
+<p>I wrench on my own cars, and the reason I know my way around CAN
+buses and OBD-II is a small hardware project I built for a
+convertible.</p>
+<p>I wired a custom device onto the car's CAN bus and programmed it to
+watch for the keyfob unlock signal. Tap unlock normally and the car
+behaves just as the factory built it. Hold unlock for three seconds, and
+my little module sends the right messages onto the bus to drop the
+convertible top automatically.</p>
+<p>Halfway through getting that working, something clicked that had
+nothing to do with cars.</p>
+<p>Think about what I had <em>not</em> done. I hadn't reflashed the
+keyfob receiver to tell it my device existed. I hadn't modified the
+convertible-top controller to accept a new caller. I hadn't run
+dedicated wires from every sensor to every actuator. The car's
+controllers all sat on a shared bus, speaking agreed-upon messages.
+Because the pieces were loosely coupled around a simple communication
+contract, I could plug an entirely new capability into a complex,
+reliable machine without breaking anything already running.</p>
+<p>Sitting there in the garage, I started wondering: why don't we build
+web applications out of independent components like that?</p>
+<h2 id="from-can-bus-to-page-area-network">From CAN bus to Page Area
+Network</h2>
+<p>Native Web Components already give you clean encapsulation. What they
+don't give you out of the box is a tidy way for sibling components
+spread across a page to coordinate without tangling together.</p>
+<p>Say you have three widgets on an events page: a search bar, a
+matching-events list, and a result count. Wiring them directly is easy
+enough: the search bar updates the list, the list updates the count.</p>
+<p>Now add a calendar view, a venue map, and an active-filters bar.
+Suddenly every widget knows where three other widgets live, what methods
+they expose, and which order they mount in. Remove one widget and you're
+hunting down broken references across the whole page.</p>
+<p>A shared message bus flips that wiring inside out. That's the exact
+idea behind the Page Area Network (<strong>PAN</strong>) at the heart of
+my LARC project. The search bar publishes a <code>filters.changed</code>
+message. A data service listening to that topic fetches the matching
+events and publishes <code>events.loaded</code>. The list, counter,
+calendar, and map each subscribe independently and update
+themselves.</p>
+<p>Add a new view later? Drop it on the page and subscribe; nothing else
+changes. Rip out the map? Everything else keeps humming without a single
+broken import.</p>
+<h2 id="start-with-a-twelve-line-native-bus">Start with a twelve-line
+native bus</h2>
+<p>You don't even need a library to try this pattern. The browser
+already gives you <code>EventTarget</code> and
+<code>CustomEvent</code>:</p>
+<pre class="js"><code>// bus.js
+const target = new EventTarget();
+
+export function publish(topic, detail) {
+  target.dispatchEvent(new CustomEvent(topic, { detail }));
+}
+
+export function subscribe(topic, handler, options = {}) {
+  const listener = (event) =&gt; handler(event.detail);
+  target.addEventListener(topic, listener, options);
+  return () =&gt;
+    target.removeEventListener(topic, listener, options.capture ?? false);
+}</code></pre>
+<p>Any module on the page can publish a domain fact without holding a
+reference to a single consumer:</p>
+<pre class="js"><code>publish(&#39;booking.saved&#39;, {
+  id: &#39;B-104&#39;,
+  revision: 8
+});</code></pre>
+<p>Note what this tiny bus <em>doesn't</em> do. Unlike a fuller
+implementation like LARC's PAN bus, these twelve lines have no wildcard
+topic matching, no retained last values for late-joining subscribers, no
+request/response helper, and no built-in message inspector.</p>
+<p>More importantly, <strong><code>dispatchEvent</code> runs every
+listener synchronously</strong> right inside the <code>publish()</code>
+call. A slow listener blocks the publisher, an uncaught exception in one
+handler needs care, and a handler that triggers another
+<code>publish()</code> runs re-entrantly on the same call stack. That's
+completely fine for light in-page coordination as long as you know it's
+synchronous and don't treat it like a durable background queue.</p>
+<h2 id="how-to-keep-an-event-bus-from-turning-into-spaghetti">How to
+keep an event bus from turning into spaghetti</h2>
+<p>The fastest way to ruin an event-driven architecture is confusing
+<em>"no direct imports"</em> with <em>"no coupling."</em></p>
+<p>If Component A publishes a message and the app breaks unless
+Component B receives that exact payload, they are still coupled. The
+dependency just moved from an <code>import</code> line into a runtime
+message contract. Left sloppy, a bus turns debugging into guesswork.</p>
+<p>Three habits keep a bus clean:</p>
+<ol type="1">
+<li><strong>Name topics after concrete domain facts, never vague
+verbs.</strong> Topics named <code>update</code>, <code>change</code>,
+<code>ready</code>, or <code>data</code> turn your trace log into a
+séance. Use specific, scoped names like <code>booking.saved</code>,
+<code>booking.cancelled</code>, <code>filters.date-range.changed</code>,
+or <code>door.count.updated</code>.</li>
+<li><strong>Document every topic contract in one place.</strong> Write
+down who publishes it, the exact payload shape, and whether it announces
+a fact that already happened (<code>booking.saved</code>) or requests an
+action (<code>booking.save.requested</code>).</li>
+<li><strong>Add a development tracer early.</strong> A five-line wrapper
+in <code>publish()</code> that logs topic, timestamp, and caller in dev
+mode saves hours of blind hunting and immediately exposes accidental
+feedback loops where Component A triggers Component B, which
+re-publishes right back to Component A. (Just keep sensitive payloads
+out of production logs.)</li>
+</ol>
+<h2 id="events-are-notifications-not-a-database">Events are
+notifications, not a database</h2>
+<p>A common trap with pub/sub UIs is assuming every component was
+already mounted when the last message went by. What happens when a user
+switches tabs and mounts a fresh <code>&lt;booking-detail&gt;</code>
+element <em>after</em> <code>booking.saved</code> already fired?</p>
+<p>Events tell you something <em>changed</em>; they are not your system
+of record.</p>
+<p>A clean pattern is keeping authoritative state in a backend or a
+dedicated client state service, and using the bus for invalidation and
+snapshots. When a new component connects, it asks the service for its
+current snapshot (or receives it via property, or reads a retained topic
+if your bus supports retained messages), and then subscribes to future
+updates.</p>
+<p>And never rely on a fire-and-forget bus event to guarantee a critical
+side effect like charging a credit card or finalizing a settlement. The
+service owning that operation enforces the business guarantees with the
+backend; the bus just tells the rest of the UI once the result is
+confirmed.</p>
+<h2 id="clean-up-your-subscriptions">Clean up your subscriptions</h2>
+<p>Web Components get mounted, moved, and detached from the DOM all the
+time. If <code>connectedCallback()</code> subscribes to a topic and
+<code>disconnectedCallback()</code> forgets to unsubscribe, you've just
+created a memory leak and ghost handlers firing on dead elements.</p>
+<p><code>AbortController</code> makes cleanup dead simple:</p>
+<pre class="js"><code>connectedCallback() {
+  this.controller?.abort();
+  this.controller = new AbortController();
+
+  subscribe(
+    &#39;booking.saved&#39;,
+    (message) =&gt; this.refreshBooking(message.id),
+    { signal: this.controller.signal }
+  );
+}
+
+disconnectedCallback() {
+  this.controller?.abort();
+}</code></pre>
+<p>One <code>abort()</code> tears down every listener wired to that
+signal. Just remember that aborting the event listener doesn't
+automatically cancel an in-flight <code>fetch</code> inside
+<code>refreshBooking</code>; pass a signal to <code>fetch</code> as well
+(or guard against stale responses) so a slow response never writes into
+a detached element.</p>
+<h2 id="know-when-not-to-use-the-bus">Know when <em>not</em> to use the
+bus</h2>
+<p>A bus isn't the right hammer for every nail. A framework's built-in
+state and communication conventions may be more useful when most of the
+application already works within that framework.</p>
+<p>If function A needs an immediate return value from function B, call
+function B. If a parent component wants to pass a title or theme to its
+direct child, use an attribute or property. If a button needs to notify
+its immediate parent form, a normal bubbling DOM event is clearer and
+more standard.</p>
+<p>Reach for a shared bus when multiple independent parts of the screen
+care about the same domain events and shouldn't be wired directly to
+each other. Just like the CAN bus under my dashboard, it shines when you
+want a system that keeps working and stays open to new capabilities long
+after the original parts were bolted in.</p>
+</article>
+<nav class="pager" aria-label="Chapters"><a rel="prev" href="07-small-pieces-loosely-coupled.html">← Chapter 7: Small Pieces, Loosely Coupled</a><a rel="next" href="09-complexity-on-demand.html">Chapter 9: Complexity on Demand →</a></nav>
+</main>
+<footer>
+  <p>© 2026 Christopher Robison. Text: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.
+  Code: <a href="https://github.com/chrisrobison/the-accidental-stack/blob/main/LICENSE-MIT.txt">MIT</a>. <a href="https://github.com/chrisrobison/the-accidental-stack">Source on GitHub</a>.</p>
+</footer>
+</body>
+</html>

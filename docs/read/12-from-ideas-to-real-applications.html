@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 12: From Ideas to Real Applications · The Accidental Stack</title>
+  <meta name="description" content="How Software Got Complicated and What We Can Do About It">
+  <meta property="og:title" content="Chapter 12: From Ideas to Real Applications · The Accidental Stack">
+  <meta property="og:description" content="How Software Got Complicated and What We Can Do About It">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../">The Accidental Stack</a> <a href="./">Contents</a></header>
+<main>
+<article>
+<p class="kicker">Part IV: Prove It</p><h1>Chapter 12: From Ideas to Real Applications</h1>
+<p>Every architecture looks clean inside a three-button tutorial. The
+test is whether the same ideas hold up when you build working software
+with quirks, deadlines, and blind spots.</p>
+<p>Over the past few years, I've pushed this browser-native approach
+across four very different projects: a component communication
+architecture, a composable game engine, a declarative multimedia
+runtime, and a live-venue operations platform. None of them are perfect,
+and they're at different levels of maturity. Here is why I built each
+one, how it's put together, and where the rough edges still live.</p>
+<h2
+id="larc-an-alternative-for-composing-browser-native-components">LARC:
+an alternative for composing browser-native components</h2>
+<p>LARC grew straight out of a simple frustration: I wanted a
+structured, practical way to build serious web applications without
+automatically reaching for React or Vue every time I opened a new
+directory.</p>
+<p>Once the convertible-top CAN bus project (Chapter 8) gave me the
+mental model, the centerpiece became the <strong>PAN</strong> (Page Area
+Network) bus, a small shared messaging layer that lets native Web
+Components, services, and stateful modules coordinate around explicit
+domain topics while keeping everything else plain HTML, CSS, and ES
+modules.</p>
+<p>What I like most about this design is coexistence. You don't have to
+blow up an existing React app or server-rendered site to try it. A
+custom element with a clean DOM contract can sit right inside an
+existing page, letting you build new features or replace aging ones
+without betting the company on a rewrite.</p>
+<p>I eventually wrote two full companion books on it, <em>Learning
+LARC</em> and <em>Building with LARC</em>. Writing hundreds of pages
+about "simplicity" is its own kind of irony, and it taught me something:
+a lean execution model doesn't shrink your business domain. State
+ownership, routing, offline caching, and debugging still need
+discipline. Left undocumented, a message bus can hide dependencies just
+as badly as any framework. That is why LARC only earns its place if you
+pair it with clear topic contracts and tracing.</p>
+<p><em>Project:</em> <a href="https://larcjs.com/">larcjs.com</a></p>
+<h2 id="gx-a-composable-game-engine-with-swappable-views">GX: a
+composable game engine with swappable views</h2>
+<p>GX started for a completely unglamorous reason: I was between roles,
+looking for work, and wanted a meaty engineering project to keep my
+skills sharp.</p>
+<p>I'd also been carrying around an itch for years: why aren't more game
+engines truly composable? Why not build them around a core simulation so
+you can swap the renderer out and look at the exact same game in 2D, 3D,
+first-person, third-person, or even text-only?</p>
+<p>I built GX in vanilla JavaScript, native ES modules, and WebGL, and
+used it to ship five distinct incremental exploration games: desert
+excavation in <em>One Trillion Grains</em>, orbital salvage in
+<em>Orbital Janitor</em>, prospecting in <em>Gold Fever</em>, clearing
+snow in <em>Snowbound</em>, and mowing lawns in <em>Grass
+Roots</em>.</p>
+<p>The architectural win is the wall between the simulation and
+everything visual:</p>
+<pre class="text"><code>Game definitions &amp; extensions
+              |
+              v
+   Core engine &amp; registries
+              |
+              v
+      Simulation systems
+     /        |         \
+World     Renderer     UI / input / audio
+adapter</code></pre>
+<p>Because the simulation systems (inventories, economics, recipes,
+discovery, progression, automation) never touch the DOM or WebGL, I can
+run fast economy and simulation tests headless in Node, while Playwright
+handles browser regression checks as a dev-only dependency. None of that
+test machinery ever ships to players.</p>
+<p>Building five different games on one engine also taught me where
+generalization hurts. When I added layer compaction globally, it subtly
+broke <em>Gold Fever</em>'s prospecting balance, so it had to become
+opt-in. Optimization passes that sped up one game slowed down another.
+And writing directly against WebGL means owning the graphics plumbing
+yourself. That is a worthwhile trade for a focused family of games, and
+a terrible idea if what you need is a general-purpose 3D engine like
+Godot or Unreal.</p>
+<p><em>Project:</em> <a href="https://github.com/chrisrobison/gx">GX
+source</a> and <a href="https://chrisrobison.github.io/gx/">playable
+games</a></p>
+<h2 id="qew-studio-curtv-film-day-at-school-and-safe-multimedia">Qew
+Studio: CURTV, "Film Day at School," and safe multimedia</h2>
+<p>Qew Studio started when I was helping a friend launch a 24/7
+broadcast channel for his video content. He wants to be the next
+MTV.</p>
+<p>I built <strong>CURTV</strong> (pronounced
+<em>"See-Your-TeeVee"</em>, at <a
+href="https://curtv.com/crvideo/channels">curtv.com/crvideo/channels</a>).
+We didn't want to burn live-streaming servers and bandwidth when nobody
+was tuned in, so I designed it as a scheduled broadcast illusion: every
+channel follows a timetable, and the instant you tune in, the player
+jumps to the exact playback offset where the broadcast <em>should</em>
+be right now. Everyone watching sees the same moment together, giving
+you the feel of an always-on cable channel at a fraction of the
+infrastructure cost.</p>
+<p>Then I started putting together additional channels of my own using
+public-domain footage from the Internet Archive, including <strong>"Film
+Day at School,"</strong> playing the kind of old educational movies
+hungover teachers used to roll out on the classroom AV cart.</p>
+<p>That's where I hit an unexpected wall. Those old films all had wildly
+different running times. To pad them out and make the lineup feel fluid
+and programmed like real television, I needed simple bumpers and
+intermission cards: a background image, a looping audio track, and a bit
+of animated text on screen.</p>
+<p>I was surprised to find there was no standard, human-readable way to
+describe that. Your choices jumped straight from hand-coding raw HTML
+all the way to heavyweight tools like PowerPoint or After Effects.</p>
+<p>That itch connected straight back to a huge pain from my years in ad
+tech at <strong>Mediaplex / Conversant</strong>. One of our biggest
+recurring headaches was malicious JavaScript getting smuggled inside
+uploaded rich-media ad creatives. Even back in the Flash era, I'd wished
+for a human-readable, composable, declarative format for multimedia
+presentations: a format where a creative is built from a clean timeline
+definition with <strong>no arbitrary code executed</strong>.</p>
+<p>That became <strong>Qew Studio</strong>. A Qew project describes
+clips, timing, audio, and layout in plain, readable text. A small
+compiler turns that text into a timeline representation that the player
+renders, completely separate from the visual studio editor. Swap the
+editor or rewrite the renderer, and the creative work itself stays
+intact and readable.</p>
+<p>Qew also illustrates a practical boundary around "no build": during
+development, I serve the ES modules straight off disk, while a small
+build script bundles a dependency-free single-file player for anyone who
+wants an easy drop-in embed. Heavy offline video rendering sits cleanly
+behind optional browser/FFmpeg paths instead of bloating the core
+runtime. And a custom declarative format isn't automatically immune to
+abuse. The parser, renderer, and asset-loading rules still need strict
+security boundaries.</p>
+<p><em>Project:</em> <a
+href="https://github.com/chrisrobison/qew-studio">Qew Studio source</a>
+and <a href="https://chrisrobison.github.io/qew-studio/">web
+examples</a></p>
+<h2
+id="backstage-ordinary-infrastructure-for-live-venue-operations">Backstage:
+ordinary infrastructure for live-venue operations</h2>
+<p>Live music venues run on messy, intertwined workflows: an inquiry
+comes in, turns into a booking, becomes an event with contracts and
+production specs, runs through doors and soundcheck, and ends in
+financial settlement.</p>
+<p>For <strong>Backstage</strong>, I wanted the technology stack to stay
+aggressively ordinary so all my attention stayed on that business spine:
+a PHP backend serving JSON endpoints, MySQL/MariaDB storing the records
+(the boring database I argued for in Chapter 6), and a browser-native
+HTML, CSS, and Web Components frontend wired together with a pinned PAN
+module.</p>
+<p>Because the API boundary stays clean, a compact mobile door-check
+view and a dense office booking dashboard can share the exact same
+backend rules without sharing a bloated single-page shell.</p>
+<p>Backstage is still a working prototype, and building it was humbling:
+stripping out a frontend build pipeline doesn't magically solve backend
+operations. Even in local testing, a fresh demo database needed
+migrations applied before one of the public event pages would load, and
+production-grade auth, payments, and multi-tenant isolation still demand
+hard, careful engineering regardless of how clean your JavaScript
+is.</p>
+<p><em>Project:</em> <a
+href="https://github.com/chrisrobison/panic-backstage">Backstage
+source</a></p>
+<h2 id="the-thread-connecting-all-four">The thread connecting all
+four</h2>
+<p>These are four completely different domains: a component bus, a
+multi-view WebGL game engine, a declarative TV-bumper and animation
+language, and a live-venue booking platform. Every one of them rests on
+the same habit: keep the core contracts small, keep the data readable,
+evaluate what the platform can already do, and pay for complexity where
+it helps. They show that this path can work for several real
+applications. They don't settle which stack you should choose for
+yours.</p>
+</article>
+<nav class="pager" aria-label="Chapters"><a rel="prev" href="11-measuring-the-weight.html">← Chapter 11: Measuring the Weight</a><a rel="next" href="13-ai-and-the-end-of-one-size-fits-all-software.html">Chapter 13: AI and the End of One-Size-Fits-All Software →</a></nav>
+</main>
+<footer>
+  <p>© 2026 Christopher Robison. Text: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.
+  Code: <a href="https://github.com/chrisrobison/the-accidental-stack/blob/main/LICENSE-MIT.txt">MIT</a>. <a href="https://github.com/chrisrobison/the-accidental-stack">Source on GitHub</a>.</p>
+</footer>
+</body>
+</html>

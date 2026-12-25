@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 5: Source Code Should Run · The Accidental Stack</title>
+  <meta name="description" content="How Software Got Complicated and What We Can Do About It">
+  <meta property="og:title" content="Chapter 5: Source Code Should Run · The Accidental Stack">
+  <meta property="og:description" content="How Software Got Complicated and What We Can Do About It">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../">The Accidental Stack</a> <a href="./">Contents</a></header>
+<main>
+<article>
+<p class="kicker">Part II: The Platform Grew Up</p><h1>Chapter 5: Source Code Should Run</h1>
+<p>There is a quiet relief in deleting a <code>dist/</code> folder and
+realizing you don't need a build watcher running in a terminal tab just
+to edit a webpage.</p>
+<p>Whenever practical, I prefer the source code I write to run directly
+on the platform it targets. For web applications written with native
+HTML, CSS and JavaScript, the files in the editor can be the exact files
+the browser loads and executes. A compiler is worth considering when it
+buys something valuable, such as static checks or a declarative language
+the platform doesn't provide.</p>
+<p>That doesn't restrict you to trivial one-file toys. You still get
+modules, encapsulated components, clean separation between business
+logic and UI, and automated tests, all without a mandatory compiler
+sitting between saving a file and seeing it work.</p>
+<h2 id="a-mini-interactive-component-zero-build">A mini interactive
+component, zero build</h2>
+<p>Suppose you're building a live door-count widget for a venue,
+something staff can tap on a tablet at the entrance to track attendance
+against capacity, get a clear warning as the room fills up, and notify
+the rest of the page whenever the count changes.</p>
+<p>Four files are all it takes:</p>
+<pre class="text"><code>door-counter/
+  index.html
+  styles.css
+  counter.js
+  door-counter.js</code></pre>
+<p>Start with the domain logic in a plain ES module that knows nothing
+about the DOM:</p>
+<pre class="js"><code>// counter.js
+export function createCounterState({ capacity, count = 0, warnAt = 0.85 }) {
+  if (!Number.isSafeInteger(capacity) || capacity &lt;= 0) {
+    throw new RangeError(&#39;Capacity must be a positive whole number&#39;);
+  }
+  const clamped = Math.max(0, Math.min(count, capacity));
+  return { capacity, count: clamped, warnAt };
+}
+
+export function stepCount(state, delta) {
+  const next = Math.max(0, Math.min(state.count + delta, state.capacity));
+  return { ...state, count: next };
+}
+
+export function getStatus(state) {
+  const ratio = state.count / state.capacity;
+  if (state.count &gt;= state.capacity) return &#39;full&#39;;
+  if (ratio &gt;= state.warnAt) return &#39;near-capacity&#39;;
+  return &#39;open&#39;;
+}</code></pre>
+<p>Because <code>counter.js</code> has zero DOM calls, you can run unit
+tests on it directly in Node in milliseconds.</p>
+<p>Now wrap that logic in a native Custom Element using Shadow DOM and a
+Constructable Stylesheet shared across every instance of the
+component:</p>
+<pre class="js"><code>// door-counter.js
+import { createCounterState, stepCount, getStatus } from &#39;./counter.js&#39;;
+
+const sheet = new CSSStyleSheet();
+sheet.replaceSync(`
+  :host {
+    display: inline-grid;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid #d0d7de;
+    border-radius: 0.5rem;
+    font: 1rem/1.4 system-ui, sans-serif;
+  }
+  .readout { font-size: 1.5rem; font-weight: 600; margin: 0; }
+  .status[data-state=&quot;near-capacity&quot;] { color: #9a6700; }
+  .status[data-state=&quot;full&quot;] { color: #cf222e; font-weight: 600; }
+  .controls { display: flex; gap: 0.5rem; }
+  button { font: inherit; padding: 0.5rem 0.9rem; cursor: pointer; }
+`);
+
+export class DoorCounter extends HTMLElement {
+  static observedAttributes = [&#39;capacity&#39;, &#39;count&#39;];
+
+  constructor() {
+    super();
+    this.attachShadow({ mode: &#39;open&#39; });
+    this.shadowRoot.adoptedStyleSheets = [sheet];
+    this.state = createCounterState({ capacity: 100 });
+    this.requestedCount = 0;
+
+    this.shadowRoot.innerHTML = `
+      &lt;p class=&quot;readout&quot;&gt;&lt;/p&gt;
+      &lt;p class=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+      &lt;div class=&quot;controls&quot;&gt;
+        &lt;button type=&quot;button&quot; data-delta=&quot;-1&quot; aria-label=&quot;Remove one guest&quot;&gt;-1&lt;/button&gt;
+        &lt;button type=&quot;button&quot; data-delta=&quot;1&quot; aria-label=&quot;Add one guest&quot;&gt;+1&lt;/button&gt;
+        &lt;button type=&quot;button&quot; data-reset&gt;Reset&lt;/button&gt;
+      &lt;/div&gt;
+    `;
+
+    this.readout = this.shadowRoot.querySelector(&#39;.readout&#39;);
+    this.statusEl = this.shadowRoot.querySelector(&#39;.status&#39;);
+
+    this.shadowRoot.querySelector(&#39;.controls&#39;).addEventListener(&#39;click&#39;, (event) =&gt; {
+      const btn = event.target.closest(&#39;button&#39;);
+      if (!btn) return;
+      if (btn.hasAttribute(&#39;data-reset&#39;)) {
+        this.updateState({ ...this.state, count: 0 });
+      } else {
+        this.updateState(stepCount(this.state, Number(btn.dataset.delta)));
+      }
+    });
+  }
+
+  connectedCallback() {
+    this.render();
+  }
+
+  attributeChangedCallback(name, _oldValue, newValue) {
+    const parsed = Number.parseInt(newValue, 10);
+    if (!Number.isSafeInteger(parsed)) return;
+
+    // Attributes can arrive in either order, so remember the requested count
+    // and apply it again whenever the capacity changes.
+    if (name === &#39;capacity&#39; &amp;&amp; parsed &gt; 0) {
+      this.state = createCounterState({ ...this.state, capacity: parsed, count: this.requestedCount });
+    } else if (name === &#39;count&#39; &amp;&amp; parsed &gt;= 0) {
+      this.requestedCount = parsed;
+      this.state = createCounterState({ ...this.state, count: parsed });
+    }
+    this.render();
+  }
+
+  updateState(nextState) {
+    if (nextState.count === this.state.count) return;
+    this.state = nextState;
+    this.requestedCount = nextState.count;
+    this.render();
+    this.dispatchEvent(new CustomEvent(&#39;count-changed&#39;, {
+      bubbles: true,
+      composed: true,
+      detail: { ...this.state, status: getStatus(this.state) }
+    }));
+  }
+
+  render() {
+    const status = getStatus(this.state);
+    const remaining = this.state.capacity - this.state.count;
+    this.readout.textContent = `${this.state.count} / ${this.state.capacity}`;
+    this.statusEl.dataset.state = status;
+    this.statusEl.textContent = status === &#39;full&#39;
+      ? &#39;At capacity&#39;
+      : `${remaining} remaining`;
+  }
+}
+
+customElements.define(&#39;door-counter&#39;, DoorCounter);</code></pre>
+<p>Drop it into an ordinary HTML page alongside a listener for the
+custom event:</p>
+<pre class="html"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Main Room Door Count&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;./styles.css&quot;&gt;
+  &lt;script type=&quot;module&quot; src=&quot;./door-counter.js&quot;&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Main Room&lt;/h1&gt;
+    &lt;door-counter id=&quot;door&quot; capacity=&quot;250&quot; count=&quot;210&quot;&gt;&lt;/door-counter&gt;
+    &lt;p id=&quot;log&quot;&gt;&lt;/p&gt;
+  &lt;/main&gt;
+  &lt;script type=&quot;module&quot;&gt;
+    document.querySelector(&#39;#door&#39;).addEventListener(&#39;count-changed&#39;, (event) =&gt; {
+      const { count, capacity, status } = event.detail;
+      document.querySelector(&#39;#log&#39;).textContent =
+        `Last update: ${count}/${capacity} (${status})`;
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>With a few lines in <code>styles.css</code> for page typography and
+spacing, you have an encapsulated, accessible, reusable interactive
+component with clean event boundaries and pure, testable logic
+underneath. No bundler. No transpiler. No <code>package.json</code>.</p>
+<h2 id="serving-it-locally-no-magic-dev-server-required">Serving it
+locally (no magic dev server required)</h2>
+<p>Native ES modules enforce standard CORS and MIME-type rules, so
+you'll generally serve modular apps over HTTP rather than
+double-clicking <code>index.html</code> off the filesystem.</p>
+<p>That still requires zero frontend build tooling. I keep
+<strong>Apache</strong> running locally on my machine: save a file in
+Vim, refresh the browser, done. If you don't run Apache, nginx, Caddy,
+or a one-liner like
+<code>python3 -m http.server 8080 --bind 127.0.0.1</code> works just as
+well.</p>
+<p>A static HTTP server sending files off disk is fundamentally
+different from a compilation daemon transforming your source into
+different code before the browser can understand it. I use tools
+constantly: Vim, Git, Apache, browser DevTools, test runners. What I
+avoid is making a build pipeline a permanent prerequisite for running my
+source code.</p>
+<h2 id="try-from-a-cdn-then-vendor-what-sticks">Try from a CDN, then
+vendor what sticks</h2>
+<p>Native modules import relative paths cleanly out of the box. When you
+want a named module specifier instead of hardcoded paths scattered
+across twenty files, the browser gives you <strong>import
+maps</strong>:</p>
+<pre class="html"><code>&lt;script type=&quot;importmap&quot;&gt;
+{
+  &quot;imports&quot;: {
+    &quot;marked&quot;: &quot;./vendor/marked-15.0.0.esm.js&quot;
+  }
+}
+&lt;/script&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { marked } from &quot;marked&quot;;
+&lt;/script&gt;</code></pre>
+<p>When I'm experimenting with an external browser-ready module, my
+workflow is simple: <strong>first pull it in from a CDN</strong> to see
+if it's worth keeping. If I'm still using it once the feature settles
+down, <strong>I vendor a pinned local copy</strong> into
+<code>./vendor/</code> and update the one line in the import map.</p>
+<p>Why bother vendoring? Because a remote CDN URL is a live runtime
+dependency. CDNs go down, change URL schemes, get bought, or become
+supply-chain targets. A pinned file sitting right inside your repo means
+your app still works five years from now without asking permission from
+a third-party server. (And remember: copying a library into
+<code>./vendor/</code> doesn't make it "zero-dependency"; you still own
+keeping track of security updates for it. You've just eliminated the
+toolchain and network fragility around loading it.)</p>
+<h2 id="plain-javascript-vim-and-optional-type-checks">Plain JavaScript,
+Vim, and optional type checks</h2>
+<p>Static type checking catches bugs on large teams and makes big
+refactors safer. What drives me crazy is turning a type checker into a
+mandatory compile step for code that is 95 percent plain JavaScript.</p>
+<p>Personally, I live in Vim rather than a heavyweight IDE, so I write
+plain JavaScript day to day. I still try to write clean JSDoc comments
+to document function shapes and contracts for the next human reading the
+file, even if I'm not staring at IDE hover tooltips all afternoon.</p>
+<p>If you <em>are</em> on a team that wants TypeScript's type checking
+without giving up directly runnable JavaScript, there's a pragmatic
+middle ground: annotate public boundaries with JSDoc, add
+<code>// @ts-check</code>, and run
+<code>tsc --noEmit --allowJs --checkJs</code> in CI:</p>
+<pre class="js"><code>// @ts-check
+
+/**
+ * @typedef {{ capacity: number, count: number, warnAt: number }} CounterState
+ */
+
+/**
+ * @param {CounterState} state
+ * @param {number} delta
+ * @returns {CounterState}
+ */
+export function stepCount(state, delta) {
+  const next = Math.max(0, Math.min(state.count + delta, state.capacity));
+  return { ...state, count: next };
+}</code></pre>
+<p>The checker validates your types; the browser ignores the comments
+and runs the exact file you saved. It's wordier than TypeScript, but you
+keep the safety check without putting a transpiler between your source
+and the browser.</p>
+<h2 id="development-vs-production-delivery">Development vs. production
+delivery</h2>
+<p>Keeping development no-build doesn't forbid you from running a build
+step for production when measurements justify it.</p>
+<p>For small-to-medium apps, HTTP/2 or HTTP/3 with gzip or Brotli
+compression and sane cache headers is often plenty fast as-is. If you
+end up with hundreds of tiny modules creating a measurable request
+waterfall on slow connections, bundle or preload them. If you want
+content-hashed asset filenames for aggressive long-term caching,
+generate them at deploy time. Several of my own projects ship a
+single-file built artifact for distribution while keeping day-to-day
+development completely build-free.</p>
+<p>Two operational rules apply either way:</p>
+<ol type="1">
+<li><strong>Test what you deploy</strong>, not just your local source
+tree.</li>
+<li><strong>Never set indefinite <code>immutable</code> caching on
+unversioned URLs</strong>, and be ruthless about testing Service Worker
+updates so users don't get stuck mixing old and new modules across a
+release.</li>
+</ol>
+<h2 id="budget-for-verification">Budget for verification</h2>
+<p>A compilation pipeline and a verification pipeline are separate
+choices. If you can dispense with the former, spend the saved effort on
+the latter: fast unit tests for pure domain modules, real browser tests
+that exercise clicks and keyboard navigation, accessibility checks, and
+performance traces. A framework's test ecosystem or compile-time checks
+may also be worth adopting, depending on the project.</p>
+<p>Some of those test tools will live in <code>devDependencies</code>
+with their own configs. That's fine. They run in your verification
+pipeline, not inside your user's browser, and they never stop someone
+from cloning the repo, serving the folder, and reading the exact code
+that executes.</p>
+</article>
+<nav class="pager" aria-label="Chapters"><a rel="prev" href="04-the-browser-is-the-platform.html">← Chapter 4: The Browser Is the Platform</a><a rel="next" href="06-dependencies-must-earn-their-keep.html">Chapter 6: Dependencies Must Earn Their Keep →</a></nav>
+</main>
+<footer>
+  <p>© 2026 Christopher Robison. Text: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.
+  Code: <a href="https://github.com/chrisrobison/the-accidental-stack/blob/main/LICENSE-MIT.txt">MIT</a>. <a href="https://github.com/chrisrobison/the-accidental-stack">Source on GitHub</a>.</p>
+</footer>
+</body>
+</html>

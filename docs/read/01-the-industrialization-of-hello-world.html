@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 1: The Industrialization of Hello World · The Accidental Stack</title>
+  <meta name="description" content="How Software Got Complicated and What We Can Do About It">
+  <meta property="og:title" content="Chapter 1: The Industrialization of Hello World · The Accidental Stack">
+  <meta property="og:description" content="How Software Got Complicated and What We Can Do About It">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../">The Accidental Stack</a> <a href="./">Contents</a></header>
+<main>
+<article>
+<p class="kicker">Part I: How We Lost Our Way</p><h1>Chapter 1: The Industrialization of Hello World</h1>
+<p>The project that finally broke my patience with modern web stacks was
+a virtual Ouija board.</p>
+<p>I built it as a fun way to experiment with AI integrations. The
+backend ran on Node (in hindsight, it probably should have been Python)
+and prompted an LLM to play the role of a spirit, replying in short
+phrases suited to the era it had lived in. If you weren't talking to
+anyone yet, or if you asked to reach someone else, it invented a spirit
+on the spot (name, backstory, birth and death dates) and stayed in
+character while a virtual planchette slid across the screen to spell out
+the answers. It also saved each spirit's profile and conversation
+history to JSON files on disk, so you could summon a spirit you'd spoken
+with before and pick up right where you left off. Midway through
+tinkering, I realized I could run a small model directly in the browser
+with WebLLM, so I built a client-side path for that too.</p>
+<p>Everything worked great the last time I played with it.</p>
+<p>Six or eight months later, I came back to the repo. Nothing had
+changed in my code, and yet the whole thing was broken. Packages had
+been deprecated out from under it. The version of Node it expected
+wasn't installed anymore. The plain JSON files full of spirits and old
+conversations were still sitting there untouched, completely readable.
+It was the surrounding machinery that had collapsed. Getting a small,
+working project back to the point where it would even start took far
+longer than it had any right to.</p>
+<p>It had rotted in less than a year just sitting on disk.</p>
+<p>That stuck with me because I know software doesn't have to age like
+milk. I have code I wrote in 2010 that is still running in production
+sixteen years later. I still have Clonesoft, a pet-cloning application I
+built in 2004, and every bit of it still works except the Flash process
+visualization, which died when the proprietary plugin around it did. I
+even have the control center and signup apps I wrote for Slip.Net back
+in 1997. Nearly thirty years on, getting them running in a modern
+environment took only minor tweaks where Perl's database access had
+moved on.</p>
+<p>Code from 1997 survived three decades. A playful Ouija board built on
+the modern JavaScript toolchain couldn't survive eight months.</p>
+<p>Something in how we assemble software has gone sideways.</p>
+<h2 id="what-a-starting-point-actually-looks-like">What a starting point
+actually looks like</h2>
+<p>A web application can still start with an HTML file.</p>
+<p>That sounds almost embarrassingly plain next to a modern project
+initializer: the CLI wizard, the spinning progress bars, several hundred
+nested directories, a generated config file, and a polite warning that
+fourteen transitive packages have moderate-to-high security advisories
+before you've written a single line of your own code.</p>
+<p>Still, here is a working application:</p>
+<pre class="html"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;Hello&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;button id=&quot;hello&quot;&gt;Say hello&lt;/button&gt;
+  &lt;p id=&quot;message&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+  &lt;script type=&quot;module&quot;&gt;
+    document.querySelector(&#39;#hello&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+      document.querySelector(&#39;#message&#39;).textContent = &#39;Hello, world!&#39;;
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>It has an interface, user interaction, state in the DOM, and an
+accessible live region. It won't win any design awards, and as soon as
+it grows you'll want separate modules, component boundaries, tests, a
+local HTTP server, and maybe (once measurements justify it) a production
+bundler.</p>
+<p>None of that is required to say hello. Better yet, come back to this
+file in eight months or eight years, and it will still run without
+asking you which version of Node you have installed.</p>
+<h2 id="how-an-accidental-stack-accumulated">How an accidental stack
+accumulated</h2>
+<p>The modern frontend toolchain didn't appear out of thin air. For a
+long stretch of the web's history, it solved painful problems.</p>
+<p>Browsers disagreed wildly on basic DOM and CSS behavior. JavaScript
+had no native module system, so organizing a large codebase meant
+concatenating files in fragile global order. CSS had no proper layout
+engine for application UIs and no native encapsulation. If you wanted to
+use JavaScript syntax unsupported by the browsers you had to serve,
+transpilation was often the practical answer.</p>
+<p>Frameworks and build tools filled those holes and let teams build
+ambitious apps the raw browser couldn't comfortably support.</p>
+<p>Then the platform quietly caught up.</p>
+<p>JavaScript got standard ES modules. Browsers shipped Custom Elements
+and Shadow DOM. CSS grew Grid, Flexbox, custom properties, and container
+queries. Fetch, IndexedDB, Web Workers, WebSocket, Web Audio, and WebGL
+matured into standard, dependable APIs. Even running an LLM in the
+browser became possible.</p>
+<p>The surrounding toolchain didn't automatically shrink as those gaps
+closed. Why would it? Millions of production apps, hiring pipelines,
+tutorials, libraries, and SaaS businesses were already built around it.
+Engineering has enormous inertia. A tool might have acquired new
+responsibilities in the meantime, or a team might still support older
+browsers. Equally, an old workaround may now be present solely because
+the starter template was copied from the last project.</p>
+<p>That's the accumulated stack I want us to examine. The historical
+question is what a layer gave us when we adopted it. The engineering
+question is what it gives us today. Chapter 4 puts some of the most
+familiar examples side by side.</p>
+<h2 id="the-four-bills-every-abstraction-sends-you">The four bills every
+abstraction sends you</h2>
+<p>Whenever you drop a library, framework, or build tool into a project,
+it may save you time on day one. Count that win. Then count the four
+bills that arrive alongside it:</p>
+<p><strong>Acquisition cost.</strong> Installing it, wiring up its
+config, reconciling peer dependencies, and getting your editor, CI, and
+deployment pipeline to agree on how it runs.</p>
+<p><strong>Cognitive cost.</strong> Everything a developer has to learn
+and keep in working memory just to use the tool correctly, and how much
+of that knowledge evaporates the day the tool falls out of fashion.</p>
+<p><strong>Operational cost.</strong> Bandwidth, memory, CPU, build
+minutes, and runtime failure modes. Every extra layer between your code
+and the browser is one more place a deploy can stall or a bug can
+hide.</p>
+<p><strong>Ownership cost.</strong> What happens eight months or five
+years down the road. Upgrades, breaking releases, security patches,
+abandoned maintainers, Node version drift, and the eventual cost of
+ripping it out.</p>
+<p>Ownership cost is the one that ambushed my Ouija board. On day one,
+pulling in a pile of packages felt effortless. Eight months later, the
+bill came due all at once.</p>
+<h2 id="the-hundred-megabyte-hello-world">The hundred-megabyte Hello
+World</h2>
+<p>You've probably run a generator for a brand-new web project and
+watched it pull down a hundred megabytes of <code>node_modules</code>
+just to print a welcome screen.</p>
+<p>My own first React version of the Chapter 11 app started out over
+100MB. Even after trimming it to the essentials, its
+<code>node_modules</code> was still 38MB.</p>
+<p>A massive <code>node_modules</code> directory doesn't automatically
+mean a massive browser bundle. Dev tooling stays on your machine, and a
+good bundler can tree-shake a lot of dead code before anything hits the
+wire. Those are separate numbers and worth keeping straight.</p>
+<p>Disk space matters less anyway. Storage is cheap. What isn't cheap is
+the living ecosystem sitting inside that folder: hundreds of transitive
+packages with their own release schedules, breaking changes,
+deprecations, and runtime assumptions. You now own the care and feeding
+of a miniature operating system just to edit a webpage.</p>
+<p>If your application needs what that system provides, pay the price.
+If it's only there because every starter template ships with it, you're
+carrying dead weight.</p>
+<h2 id="keep-your-source-close-to-the-browser">Keep your source close to
+the browser</h2>
+<p>The thing I missed most during my framework-heavy years, without even
+realizing it until I got it back, was <em>observability</em>.</p>
+<p>When you write browser-native code, the file in your editor is the
+file the browser runs. When something misbehaves, you open DevTools,
+look at the DOM, set a breakpoint in the exact module you wrote, inspect
+the network request, and trace a DOM event. There's no transpiled output
+to mentally reverse-engineer, no framework scheduler hiding why a render
+fired twice, no source map that drifted out of sync with the line
+numbers.</p>
+<p>Source maps and framework devtools close much of that gap, and on a
+complicated application they can be a big advantage. In a simple
+browser-native app, the ordinary browser tools are enough to trace the
+code you wrote.</p>
+<p>You can still optimize for production later: minify, compress,
+fingerprint assets, or bundle when measurements show a request waterfall
+problem. Just keep delivery optimizations separate from whether your
+source code can run while you're working on it.</p>
+<h2 id="a-better-first-question">A better first question</h2>
+<p>Before your next project starts, try running a quick thought
+experiment. Strip away every tool the industry assumes you're supposed
+to install, and write down what the application itself has to do.</p>
+<p>Look at what the browser already gives you for those requirements.
+Mark the gaps in front of you, not the hypothetical ones you might hit
+if the app grows tenfold next year. Pick tools that close those gaps,
+and leave the rest in the registry.</p>
+<p>You might still end up reaching for a framework or a bundler. If you
+do, at least you'll know why it's there and what it's worth to you when
+you open the repo again next year.</p>
+</article>
+<nav class="pager" aria-label="Chapters"><a rel="prev" href="00-introduction.html">← Introduction: The Weight We Forgot We Were Carrying</a><a rel="next" href="02-the-complexity-budget.html">Chapter 2: The Complexity Budget →</a></nav>
+</main>
+<footer>
+  <p>© 2026 Christopher Robison. Text: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.
+  Code: <a href="https://github.com/chrisrobison/the-accidental-stack/blob/main/LICENSE-MIT.txt">MIT</a>. <a href="https://github.com/chrisrobison/the-accidental-stack">Source on GitHub</a>.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 10: Software That Outlives Its Tools · The Accidental Stack</title>
+  <meta name="description" content="How Software Got Complicated and What We Can Do About It">
+  <meta property="og:title" content="Chapter 10: Software That Outlives Its Tools · The Accidental Stack">
+  <meta property="og:description" content="How Software Got Complicated and What We Can Do About It">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../">The Accidental Stack</a> <a href="./">Contents</a></header>
+<main>
+<article>
+<p class="kicker">Part III: Composing Software</p><h1>Chapter 10: Software That Outlives Its Tools</h1>
+<p>Work in software long enough and you end up doing digital
+archeology.</p>
+<p>You pull down a project that solved a simple, well-understood problem
+and then spend two days trying to resurrect the dead civilization of
+runtimes, package managers, and build plugins required just to see it
+run.</p>
+<p>Think back to the three examples from Chapter 1:</p>
+<ul>
+<li>The <strong>Slip.Net</strong> control center and signup apps from
+<strong>1997</strong> (nearly thirty years old) needed only small fixes
+where Perl's database access changed.</li>
+<li><strong>Clonesoft</strong> from <strong>2004</strong> still works
+great more than two decades later. The only exception is the Flash
+process visualization: Adobe killed Flash while the browser kept
+supporting standard HTML and HTTP.</li>
+<li>My <strong>virtual Ouija board</strong> rotted in less than eight
+months when its Node version and npm packages drifted, while the plain
+JSON files holding every spirit's profile and conversation history sat
+right there on disk, completely readable and intact.</li>
+</ul>
+<p>Look closely at what survived and what died in every single one of
+those cases. Standards and plain data lasted decades. Proprietary
+plugins and fast-churning toolchains collapsed underneath working
+logic.</p>
+<p>You can't freeze the world around your software. Operating systems
+tighten security, APIs retire, hardware moves on. You <em>can</em>
+design so your work survives the tools you used to build it.</p>
+<h2 id="standards-outlast-products">Standards outlast products</h2>
+<p>A single vendor's library or runtime lives on that vendor's roadmap.
+When priorities shift, Flash gets retired, or a framework drops a major
+version and rewrites its mental model, everyone downstream pays the
+bill.</p>
+<p>Web standards move slowly, sometimes frustratingly slowly, and that
+slowness is a superpower. URLs, HTTP, semantic HTML, CSS, ES modules,
+JSON, and standard DOM events don't belong to one company. Dozens of
+implementations and billions of pages depend on them continuing to work.
+Building your boundaries out of standards doesn't guarantee immortality,
+yet it shifts the odds dramatically in your favor.</p>
+<h2 id="keep-the-data-readable-after-the-app-is-gone">Keep the data
+readable after the app is gone</h2>
+<p>Ask one brutal question about anything you build: <strong>if this
+application disappears tomorrow, what happens to the user's
+work?</strong></p>
+<p>For creative tools and business systems alike, the data almost always
+matters longer than the UI wrapped around it. Documents, timelines,
+music, customer records, and financial ledgers shouldn't be trapped
+inside an undocumented binary blob or a framework's private serialized
+store.</p>
+<p>That's why I love human-readable text formats wherever they fit:
+JSON, plain text, declarative timeline specs (which we'll look at in Qew
+Studio in Chapter 12). Binary formats obviously win for images, audio,
+video, and high-volume datasets. Wherever humans create, inspect,
+version-control, or migrate work, keep the canonical representation
+clean, documented, and independent of today's editor.</p>
+<p>For database-backed systems, treat <strong>clean data export</strong>
+as a first-class feature, not an afterthought. A documented schema and
+portable JSON or CSV export respect the people trusting your software
+with their work.</p>
+<h2 id="what-we-lost-when-open-protocols-shrank">What we lost when open
+protocols shrank</h2>
+<p>If you used the web in the 1990s and 2000s, you remember how normal
+it was for different tools to interoperate across boundaries: RSS feeds,
+Usenet, IRC, XMPP, open email, websites linking freely without walled
+gardens.</p>
+<p>None of those protocols were utopias; spam, moderation, and rough UX
+caused headaches. Still, they gave users something rare: the ability to
+pick a different client without abandoning their data or their
+network.</p>
+<p>Application architecture faces the same trade-off on a smaller scale.
+Adopting a slick, all-encompassing framework or proprietary cloud
+platform can feel effortless on day one, right up until you realize
+every component, route, query, and test is written in its private
+dialect. Sometimes that convenience is a great bargain. Just never sign
+away portability by accident.</p>
+<h2 id="build-for-the-engineer-five-years-from-now">Build for the
+engineer five years from now</h2>
+<p>Picture a stranger cloning your repo on a quiet Tuesday afternoon.
+After two years, your future self is basically that stranger.</p>
+<p>Can they figure out how to run it in five minutes? Can they tell
+which interfaces are public contracts and which files are internal
+helpers? If a vendored dependency needs an update or replacement, is its
+exact version visible? Can they run the test suite locally without
+begging for credentials to a retired staging server?</p>
+<p>You don't need a 400-page wiki (and I say that as someone who has
+written more documentation than is strictly healthy). Leave behind a few
+small artifacts:</p>
+<ul>
+<li>A concise README with exact local setup and run commands.</li>
+<li>Pinned, verifiable references (or vendored copies) for external
+dependencies.</li>
+<li>Documented data formats, schemas, and migration scripts.</li>
+<li>Fast tests covering core business rules without live external
+dependencies.</li>
+<li>A repeatable deployment and rollback procedure.</li>
+<li>Short decision notes explaining <em>why</em> major architectural
+calls were made.</li>
+<li>Clear licensing for both your code and third-party assets.</li>
+</ul>
+<p>None of those require a heavy stack, and every single one pays off
+the day you or someone else has to touch the code years later.</p>
+<h2 id="evolve-internals-freely-protect-public-contracts">Evolve
+internals freely; protect public contracts</h2>
+<p>Longevity depends on knowing <em>where</em> change is cheap and
+<em>where</em> change hurts others.</p>
+<p>Inside a component or behind a service boundary, refactor ruthlessly:
+swap a rendering technique, tune a SQL index, replace a vendored helper
+behind an adapter. At your public boundaries (HTTP APIs, saved file
+formats, published custom element events, database exports), move
+carefully: prefer additive changes, version breaking transitions
+explicitly, and give consumers a clear migration path.</p>
+<h2 id="the-right-to-walk-away">The right to walk away</h2>
+<p>When you evaluate any tool, framework, or platform, the most
+underrated question isn't <em>"How fast can I start using this?"</em>
+It's <strong>"How hard is it to stop using this?"</strong></p>
+<p>Can you export your data cleanly? Can you replace one piece without
+rewriting the rest? Can you self-host if pricing changes? Can you read
+the code that runs in production?</p>
+<p>Everything in Parts I through III comes down to that kind of
+engineering freedom. A framework can be part of a long-lived system when
+its boundaries are clear and the cost of change is understood. Any
+architecture sounds clean until you measure what it weighs and build
+non-trivial applications with it.</p>
+<p>That brings us to Part IV: prove it.</p>
+</article>
+<nav class="pager" aria-label="Chapters"><a rel="prev" href="09-complexity-on-demand.html">← Chapter 9: Complexity on Demand</a><a rel="next" href="11-measuring-the-weight.html">Chapter 11: Measuring the Weight →</a></nav>
+</main>
+<footer>
+  <p>© 2026 Christopher Robison. Text: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.
+  Code: <a href="https://github.com/chrisrobison/the-accidental-stack/blob/main/LICENSE-MIT.txt">MIT</a>. <a href="https://github.com/chrisrobison/the-accidental-stack">Source on GitHub</a>.</p>
+</footer>
+</body>
+</html>

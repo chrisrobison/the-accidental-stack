@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 4: The Browser Is the Platform · The Accidental Stack</title>
+  <meta name="description" content="How Software Got Complicated and What We Can Do About It">
+  <meta property="og:title" content="Chapter 4: The Browser Is the Platform · The Accidental Stack">
+  <meta property="og:description" content="How Software Got Complicated and What We Can Do About It">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../">The Accidental Stack</a> <a href="./">Contents</a></header>
+<main>
+<article>
+<p class="kicker">Part II: The Platform Grew Up</p><h1>Chapter 4: The Browser Is the Platform</h1>
+<p>There wasn't a single eureka moment when the web browser became an
+application platform. It was a slow, steady buildup over years until one
+day I looked around and thought: <em>wait, how much of what I've been
+installing is already here?</em></p>
+<p>Custom Elements and Shadow DOM. HTML <code>&lt;template&gt;</code>
+and <code>&lt;slot&gt;</code>. Constructable Stylesheets so components
+can share styles cleanly. Native ES modules and dynamic
+<code>import()</code>. <code>Proxy</code> and <code>Reflect</code>.
+<code>CustomEvent</code> and <code>EventTarget</code> for built-in
+pub/sub. Service Workers, Fetch, Promises, and
+<code>async</code>/<code>await</code>. IndexedDB. CSS Grid, container
+queries, and the View Transition API.</p>
+<p>Stack those together on top of a runtime that already handles
+networking, TLS, text shaping, layout, media decoding, accessibility
+trees, and hardware-accelerated compositing, and something odd stands
+out about modern web development: the browser is an enormously capable
+cross-platform runtime, yet we rarely assess it as a development
+platform in its own right.</p>
+<p>Building directly on the browser still means using abstractions,
+large standardized ones your users already have installed.</p>
+<h2 id="give-the-tools-their-due">Give the tools their due</h2>
+<p>To understand why a team might reconsider its stack, it helps to
+remember why those tools were so welcome in the first place.</p>
+<p><strong>jQuery, 2006.</strong> A simple operation on a page could
+require different code for different browser engines. jQuery gave us a
+concise selector-based API, event handling, DOM manipulation and AJAX
+behind a common interface. The <a
+href="https://blog.jquery.com/2006/10/09/jquery-102/">jQuery team's 2006
+release notes</a> make cross-browser fixes a priority, because they were
+a priority for working developers. Today, selectors, class manipulation,
+events and network requests have standardized interfaces across modern
+browser engines. For ordinary DOM work, the original reason to install a
+compatibility layer is often gone. For a site built around jQuery
+plugins, its familiar chaining API and existing integrations may still
+justify the dependency. In fact, <a
+href="https://blog.jquery.com/2026/01/17/jquery-4-0-0/">jQuery 4.0's
+release in 2026</a> illustrates a library itself adapting as old browser
+workarounds cease to be needed.</p>
+<p><strong>Module loaders and bundlers.</strong> As pages became
+applications, managing dependencies through a list of script tags became
+painful. RequireJS introduced a practical module-loading system that
+also addressed dependency order and asynchronous loading. Its <a
+href="https://requirejs.org/docs/why.html">original design rationale</a>
+explains why developers wanted both discrete source files and efficient
+production delivery. Browser-native ES modules now resolve dependencies
+directly, and import maps let a page map named imports to URLs. A
+bundler remains useful for tree shaking, asset hashing, package
+resolution and optimizing delivery; it no longer has to be the price of
+entry for writing modules.</p>
+<p><strong>Bootstrap, 2011.</strong> The CSS framework gave teams a
+ready-made visual language, reusable controls and consistent page
+structure. Its second release added responsive support and its third
+made mobile-first responsiveness the default, as the <a
+href="https://getbootstrap.com/docs/4.0/about/history/">project's
+history</a> recounts. Today, Flexbox, Grid, container queries and custom
+properties can solve many layout and theming problems directly. A layout
+engine doesn't provide a design system, though. If you need a
+well-tested set of UI patterns and a shared visual language, Bootstrap
+or a similar library can still save substantial effort.</p>
+<p><strong>Transpilers and polyfills.</strong> Writing JavaScript for
+different generations of browsers once meant choosing between the
+language features you wanted and the syntax your customers' browsers
+understood. Babel gave teams a way to use newer syntax while targeting
+older engines; polyfills supplied missing APIs where a faithful
+implementation was possible. The <a href="https://babeljs.io/docs">Babel
+documentation</a> distinguishes those two jobs. As arrow functions,
+classes, promises, and asynchronous functions became interoperable,
+projects targeting supported browsers could use them directly.
+Transpilation remains useful for older targets, JSX, TypeScript and
+other source transformations. A polyfill remains useful for a capability
+missing in a supported browser. The important change is that you can
+make that decision for your target list instead of assuming every line
+of JavaScript needs translating.</p>
+<p><strong>CSS preprocessors.</strong> Sass and LESS brought structure
+to stylesheets when CSS lacked convenient variable declaration and
+nesting. Sass's <a
+href="https://sass-lang.com/documentation/variables/">variables</a> and
+<a href="https://sass-lang.com/documentation/at-rules/mixin/">mixins</a>
+helped reduce duplication and made large design systems easier to
+maintain. Native custom properties, modern CSS selectors, nesting and
+calculations can now cover many common uses without a preprocessor.
+Native custom properties also participate in the cascade and can change
+at runtime. They are not the same as Sass's compile-time variables,
+mixins or loops; those tools remain valuable if you need to generate
+rules or share sophisticated compile-time logic.</p>
+<p><strong>AngularJS and its contemporaries.</strong> In the early
+2010s, keeping application data and a complex DOM synchronized required
+a lot of bookkeeping. AngularJS made synchronization declarative through
+directives and model binding. Its <a
+href="https://docs.angularjs.org/guide/databinding">data-binding
+guide</a> describes a model that stays in step with its view. Modern
+HTML forms, events, property setters, and <code>Proxy</code> can make
+narrow synchronization tasks straightforward; a couple of listeners may
+be all a small screen needs. But <code>Proxy</code> only intercepts
+operations. It gives you no automatic rendering scheduler, dependency
+tracking or lifecycle management. A team with intricate forms and shared
+reactive state may prefer a framework's tested model.</p>
+<p><strong>React, 2013.</strong> React took a different approach:
+describe views as a function of data, compose them from components, and
+let the runtime handle the updates. <a
+href="https://legacy.reactjs.org/blog/2013/06/05/why-react.html">Pete
+Hunt's original explanation</a> described many of the advantages that
+still make React attractive. The native browser now has a standard
+component boundary in Custom Elements, its own lifecycle callbacks,
+templates and style encapsulation through Shadow DOM. Those are useful
+foundations for UI reuse across stacks, though they stop short of
+React's declarative rendering, hooks and ecosystem. That abstraction
+earns its keep across many interacting views. A component that updates a
+few DOM nodes may not need it.</p>
+<p>Notice the pattern. A library often solved several different problems
+at once. As the platform solves some of those problems directly, it
+changes the bargain. It doesn't make the whole library obsolete. The
+interesting work is identifying which benefits still matter to your
+application.</p>
+<h2 id="a-timeline-of-capabilities-not-obituaries">A timeline of
+capabilities, not obituaries</h2>
+<p>Here is a representative set of milestones. Dates for native features
+mark broad cross-browser interoperability as reported by the linked
+compatibility sources, not the day a specification was first written. An
+individual project's adoption date depends on its browser support policy
+and audience.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Milestone</th>
+<th>What changed for developers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2006</td>
+<td><a
+href="https://blog.jquery.com/2006/10/09/jquery-102/">jQuery</a></td>
+<td>Cross-browser DOM and AJAX work became much easier.</td>
+</tr>
+<tr>
+<td>2011</td>
+<td><a
+href="https://getbootstrap.com/docs/4.0/about/history/">Bootstrap</a></td>
+<td>Shared UI conventions and layout utilities became readily
+available.</td>
+</tr>
+<tr>
+<td>2013</td>
+<td><a href="https://react.dev/versions">React's public release</a></td>
+<td>Composable declarative views offered a new way to manage UI
+state.</td>
+</tr>
+<tr>
+<td>2015</td>
+<td><a
+href="https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector">CSS
+selectors through the DOM API</a></td>
+<td>A familiar selection task no longer needed a library in modern
+browsers.</td>
+</tr>
+<tr>
+<td>2017</td>
+<td><a
+href="https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch">Fetch</a>
+and <a
+href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid">CSS
+Grid</a></td>
+<td>Standard HTTP requests and two-dimensional layouts became
+interoperable.</td>
+</tr>
+<tr>
+<td>2018</td>
+<td><a
+href="https://web-platform-dx.github.io/web-features-explorer/features/js-modules/">Native
+ES modules</a></td>
+<td>Modules worked across the major engines without a custom
+loader.</td>
+</tr>
+<tr>
+<td>2020</td>
+<td><a
+href="https://developer.mozilla.org/en-US/docs/Web/API/Window/customElements">Custom
+Elements registry</a></td>
+<td>Standard, autonomous custom elements became a realistic
+cross-browser baseline.</td>
+</tr>
+<tr>
+<td>2023</td>
+<td><a
+href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap">Import
+maps</a> and <a
+href="https://web.dev/blog/baseline-digest-aug-2025">container
+queries</a></td>
+<td>Browsers gained more control over named module resolution and
+component-relative layouts.</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is where the age of your architectural assumptions starts to
+matter. A sensible default in 2013 wasn't necessarily sensible in 2020,
+and a newly interoperable feature isn't instantly safe for every
+customer. Check <a href="https://web.dev/baseline">Web Platform
+Baseline</a>, the individual feature's compatibility data, and your own
+users' devices. Baseline distinguishes the point at which the core
+browsers support a feature from the later point at which it is widely
+available.</p>
+<h2 id="compare-the-job-not-the-syntax">Compare the job, not the
+syntax</h2>
+<p>A small example shows why jQuery was so attractive, and why the
+native option is now worth considering. Given the same button and
+output:</p>
+<pre class="html"><code>&lt;button id=&quot;hello&quot;&gt;Say hello&lt;/button&gt;
+&lt;p id=&quot;message&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;</code></pre>
+<p>The jQuery implementation, using its familiar contemporary event API
+after the elements exist:</p>
+<pre class="js"><code>$(&quot;#hello&quot;).on(&quot;click&quot;, () =&gt; {
+  $(&quot;#message&quot;).text(&quot;Hello, world!&quot;);
+});</code></pre>
+<p>The native implementation, also run after the markup is
+available:</p>
+<pre class="js"><code>document.querySelector(&quot;#hello&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+  document.querySelector(&quot;#message&quot;).textContent = &quot;Hello, world!&quot;;
+});</code></pre>
+<p>Both update the same live region with text. The second is a few
+characters longer and needs no jQuery runtime. That's an easy decision
+on a new page with just one button. On an existing page that already
+runs a dozen jQuery plugins, rewriting the first example may buy you
+nothing at all.</p>
+<p>Or consider the once-common need to make one part of an application
+import another. Given a module that formats a booking label, a RequireJS
+consumer might use:</p>
+<pre class="js"><code>require([&quot;format-booking&quot;], function (formatBooking) {
+  document.querySelector(&quot;#booking&quot;).textContent =
+    formatBooking(&quot;Mabuhay Gardens&quot;);
+});</code></pre>
+<p>With an ES module exporting the same function as its default export,
+a script loaded with <code>type="module"</code> can express the same
+dependency directly:</p>
+<pre class="js"><code>import formatBooking from &quot;./format-booking.js&quot;;
+
+document.querySelector(&quot;#booking&quot;).textContent =
+  formatBooking(&quot;Mabuhay Gardens&quot;);</code></pre>
+<p>Both do the same small job. Neither is a reason to migrate a working
+AMD app.</p>
+<p>When evaluating a project, I like to ask what the native approach
+misses. If it takes six extra lines to do the same job, that's one kind
+of trade. If it requires reinventing a reactive renderer, an accessible
+component suite or a module optimizer, that's quite another. The
+comparison has to include the behaviors the framework provides.</p>
+<h2 id="start-with-html-that-already-works">Start with HTML that already
+works</h2>
+<p>HTML carries behavior out of the box. A <code>&lt;button&gt;</code>
+already knows how to receive focus, fire on Space and Enter, and
+announce itself to a screen reader. A <code>&lt;form&gt;</code> already
+handles submission, native constraint validation, and
+<code>FormData</code>. A <code>&lt;dialog&gt;</code> already handles
+top-layer stacking and Escape dismissal.</p>
+<p>Watch how often modern frontend stacks throw all of that away by
+rendering clickable <code>&lt;div&gt;</code> elements and then
+installing three packages to rebuild keyboard focus, ARIA roles, and
+form state from scratch.</p>
+<p>Start with the native element and ask what's missing:</p>
+<pre class="html"><code>&lt;form action=&quot;/search&quot; method=&quot;get&quot; role=&quot;search&quot;&gt;
+  &lt;label for=&quot;query&quot;&gt;Search events&lt;/label&gt;
+  &lt;input id=&quot;query&quot; name=&quot;q&quot; type=&quot;search&quot; required&gt;
+  &lt;button&gt;Search&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<p>If the server responds to <code>/search</code>, that's already a
+working feature before a single byte of JavaScript runs. Add a small
+script to intercept submission and update results inline, and you get a
+smooth client experience with a dependable fallback underneath. Not
+every app can work without JavaScript (a WebGL game or timeline editor
+obviously needs it), yet starting from HTML semantics saves you from
+reinventing browser mechanics you already own.</p>
+<h2 id="css-grew-up">CSS grew up</h2>
+<p>I still remember when putting three boxes in a row on a webpage felt
+like negotiating a treaty between four browser engines using floats,
+negative margins, and <code>clearfix</code> hacks.</p>
+<p>That world is gone. CSS Grid and Flexbox handle full application
+layouts natively. Custom properties give you live design tokens without
+a preprocessor. <strong>Container queries</strong> let a component adapt
+to the space it sits in instead of guessing from the viewport width:</p>
+<pre class="css"><code>.card-slot {
+  container-type: inline-size;
+}
+
+.event-card {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@container (min-width: 28rem) {
+  .event-card {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}</code></pre>
+<p>The <strong>View Transition API</strong> can animate changes within a
+document using <code>document.startViewTransition()</code>. Where
+cross-document transitions are supported, same-origin navigations can
+opt in through CSS <code>@view-transition</code> without introducing a
+client-side router just for animation. Keep navigation functional when
+the effect is unsupported, and respect reduced-motion preferences.</p>
+<p>CSS still requires discipline. Naming, cascade boundaries, and shared
+tokens matter. The difference is that the language itself now gives you
+the tools to manage them without a compilation pipeline.</p>
+<h2 id="javascript-became-a-complete-application-language">JavaScript
+became a complete application language</h2>
+<p>For years, developers reached for libraries just to survive
+JavaScript's rough edges. Look at what's now baked straight into the
+language and runtime:</p>
+<ul>
+<li><strong>ES modules and dynamic <code>import()</code></strong> give
+you explicit dependency graphs and on-demand lazy loading with zero
+bundler required to execute them.</li>
+<li><strong>Promises and <code>async</code>/<code>await</code></strong>
+turned asynchronous code from nested callback pyramids into readable
+linear logic without a utility library.</li>
+<li><strong><code>Proxy</code> and <code>Reflect</code></strong> let you
+intercept property reads and writes cleanly at the language level, which
+is the exact foundation you need if you ever want lightweight reactive
+state without adopting a full framework.</li>
+<li><strong><code>EventTarget</code> and
+<code>CustomEvent</code></strong> give every browser tab a built-in
+publish/subscribe mechanism.</li>
+</ul>
+<p>All of these are standard and broadly available, and they eliminate
+whole categories of glue code that used to be automatic installs.</p>
+<h2 id="native-components-all-the-way-down">Native components, all the
+way down</h2>
+<p>Web Components aren't a single API; they're four pieces that fit
+together cleanly:</p>
+<ul>
+<li><strong>Custom Elements</strong> let you register new HTML tags
+backed by standard JavaScript classes.</li>
+<li><strong>Shadow DOM</strong> encapsulates internal markup and styles
+so a component doesn't accidentally break the rest of the page or vice
+versa.</li>
+<li><strong><code>&lt;template&gt;</code> and
+<code>&lt;slot&gt;</code></strong> give you inert reusable markup and
+clean projection for caller-supplied content.</li>
+<li><strong>Constructable Stylesheets</strong>
+(<code>new CSSStyleSheet()</code> paired with
+<code>shadowRoot.adoptedStyleSheets</code>) let dozens or hundreds of
+component instances share a single parsed stylesheet in memory instead
+of duplicating <code>&lt;style&gt;</code> tags across every shadow
+root.</li>
+</ul>
+<p>What makes Custom Elements powerful is the boundary they create. A
+well-designed element speaks pure DOM to the outside world: attributes
+for simple config, properties and methods for rich data, custom events
+for notifications, slots for content, and CSS custom properties or
+<code>::part()</code> for intentional styling.</p>
+<p>That means a component can live inside plain HTML, inside a React
+page, inside a server-rendered PHP view, or next to components written
+five years later because everybody agrees on the DOM.</p>
+<p>Web Components don't hand you an opinionated reactive templating
+engine or a global state store. That can be an advantage if you're
+choosing focused pieces for a small application, or a reason to adopt a
+library or framework if coordinating rendering and state is a major part
+of the job.</p>
+<h2 id="the-rest-of-the-workbench">The rest of the workbench</h2>
+<p>Before installing a package for a new requirement, check what the
+browser already ships:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Native capability to check first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP requests &amp; cancellation</td>
+<td><code>fetch</code>, <code>Request</code>, <code>Response</code>,
+<code>AbortController</code></td>
+</tr>
+<tr>
+<td>Live server updates</td>
+<td><code>WebSocket</code>, <code>EventSource</code> (Server-Sent
+Events)</td>
+</tr>
+<tr>
+<td>Structured local storage</td>
+<td><code>IndexedDB</code></td>
+</tr>
+<tr>
+<td>Simple preferences</td>
+<td><code>localStorage</code> / <code>sessionStorage</code></td>
+</tr>
+<tr>
+<td>Offline caching &amp; interception</td>
+<td>Service Workers, Cache API</td>
+</tr>
+<tr>
+<td>Background computation</td>
+<td>Web Workers</td>
+</tr>
+<tr>
+<td>Cross-tab / context messaging</td>
+<td><code>BroadcastChannel</code>, <code>postMessage</code></td>
+</tr>
+<tr>
+<td>Property interception &amp; metaprogramming</td>
+<td><code>Proxy</code>, <code>Reflect</code> (building blocks for
+reactivity)</td>
+</tr>
+<tr>
+<td>In-page pub/sub</td>
+<td><code>EventTarget</code>, <code>CustomEvent</code></td>
+</tr>
+<tr>
+<td>UI transitions</td>
+<td>View Transition API</td>
+</tr>
+<tr>
+<td>2D/3D graphics</td>
+<td>Canvas 2D, SVG, WebGL, WebGPU</td>
+</tr>
+<tr>
+<td>Audio &amp; video</td>
+<td><code>&lt;audio&gt;</code>, <code>&lt;video&gt;</code>, Web Audio
+API</td>
+</tr>
+<tr>
+<td>Binary data &amp; streaming</td>
+<td><code>ArrayBuffer</code>, Typed Arrays, Streams API</td>
+</tr>
+<tr>
+<td>Routing &amp; URLs</td>
+<td><code>&lt;a&gt;</code>, <code>URL</code>, <code>URLPattern</code>,
+History API</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are primitives, not finished business logic. <code>fetch</code>
+won't decide your auth strategy or retry policy for an idempotent
+payment. <code>IndexedDB</code> won't design your schema, and its raw
+callback API is verbose enough that a tiny wrapper is often money well
+spent. Knowing what the browser already provides simply stops you from
+installing a 200-kilobyte abstraction when a 30-line wrapper around a
+native API does the job.</p>
+<h2 id="the-browser-is-still-your-platform-even-inside-a-framework">The
+browser is still your platform, even inside a framework</h2>
+<p>A React application is still a web application. So is a Vue
+application. Nothing requires you to stop using the technology your team
+already knows just because the browser has picked up new
+capabilities.</p>
+<p>The container query example above works in a framework's component
+stylesheet as well as it does in a plain HTML page. If all you need is a
+card that rearranges itself as its available space changes, native CSS
+may remove the need for a resize listener, a state variable, and a
+JavaScript layout helper. The framework can continue doing the work it
+does well.</p>
+<p>Here are a few other places where the question comes up in everyday
+feature development:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Within an existing React or Vue project</th>
+<th>Native capability to consider</th>
+<th>When the established tool may still help</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Responsive card or panel layout</td>
+<td>Grid, Flexbox, container queries</td>
+<td>Shared design-system layout patterns and support for older
+browsers</td>
+</tr>
+<tr>
+<td>Ordinary form inputs and basic validation</td>
+<td>Semantic HTML, constraint validation, <code>FormData</code></td>
+<td>Complex cross-field rules, dynamic forms, localized error
+presentation</td>
+</tr>
+<tr>
+<td>Simple HTTP request and cancellation</td>
+<td><code>fetch</code>, <code>AbortController</code></td>
+<td>App-wide caching, deduplication, retry policies, authentication
+integration</td>
+</tr>
+<tr>
+<td>Straightforward modal</td>
+<td><code>&lt;dialog&gt;</code>, <code>showModal()</code></td>
+<td>A vetted design-system component with accessibility and focus
+behavior already integrated</td>
+</tr>
+<tr>
+<td>Theme and spacing values</td>
+<td>CSS custom properties</td>
+<td>Existing token generation, cross-platform design-system
+requirements</td>
+</tr>
+<tr>
+<td>Reusable widget across different applications</td>
+<td>Standard Custom Elements and DOM contracts</td>
+<td>Framework-specific composition, state integration, or rendering that
+adds value</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keep your team's conventions and check behavior on the browsers you
+support. An existing, well-tested dialog component may well beat a
+replacement you'd have to make accessible yourself.</p>
+<p>There's one particularly important boundary: let the framework own
+the DOM it renders. Use its supported lifecycle and element-reference
+mechanisms to invoke an imperative browser API when needed, and clean up
+resources when components disappear. Don't race the framework's renderer
+by manually rearranging nodes it expects to manage.</p>
+<p>The point is to take advantage of the platform underneath the
+framework you already have. You can make those choices one feature at a
+time, without reopening the company's decision to use React or Vue.</p>
+<h2 id="where-the-browser-still-draws-the-line">Where the browser still
+draws the line</h2>
+<p>Calling the browser a platform doesn't mean pretending it's a full
+operating system.</p>
+<p>Browsers enforce strict security boundaries. Access to local files,
+hardware, clipboard, and background execution is deliberately gated
+behind secure contexts, permissions, and user gestures. Mobile browsers
+aggressively suspend background tabs and can evict local storage under
+disk pressure. Newer APIs (like the View Transition API or WebGPU) roll
+out at different speeds across engines, so you still need a clear
+browser support policy and sensible fallbacks.</p>
+<p>Those constraints are mostly features of a sandbox that lets users
+visit untrusted URLs safely. If your app needs deep filesystem access,
+persistent background daemons, or tight OS integration, build a native
+app or reach for something like React Native, as I did on that crypto
+finance contract.</p>
+<p>For the software that belongs on the web, it is worth knowing what
+the platform can do before choosing what to put on top of it. In the
+next chapter, let's look at one consequence of that maturity:
+development with source code that runs directly on the browser.</p>
+</article>
+<nav class="pager" aria-label="Chapters"><a rel="prev" href="03-the-architecture-arrived-before-the-problem.html">← Chapter 3: The Architecture Arrived Before the Problem</a><a rel="next" href="05-source-code-should-run.html">Chapter 5: Source Code Should Run →</a></nav>
+</main>
+<footer>
+  <p>© 2026 Christopher Robison. Text: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.
+  Code: <a href="https://github.com/chrisrobison/the-accidental-stack/blob/main/LICENSE-MIT.txt">MIT</a>. <a href="https://github.com/chrisrobison/the-accidental-stack">Source on GitHub</a>.</p>
+</footer>
+</body>
+</html>

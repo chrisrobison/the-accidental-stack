@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 7: Small Pieces, Loosely Coupled · The Accidental Stack</title>
+  <meta name="description" content="How Software Got Complicated and What We Can Do About It">
+  <meta property="og:title" content="Chapter 7: Small Pieces, Loosely Coupled · The Accidental Stack">
+  <meta property="og:description" content="How Software Got Complicated and What We Can Do About It">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../">The Accidental Stack</a> <a href="./">Contents</a></header>
+<main>
+<article>
+<p class="kicker">Part III: Composing Software</p><h1>Chapter 7: Small Pieces, Loosely Coupled</h1>
+<p>Everybody in software claims to love modularity. The hard part is
+drawing the boundaries in the right places.</p>
+<p>Splitting a ten-thousand-line app into a hundred files doesn't
+automatically make it modular. If forty of those files mutate the same
+shared state object, depend on mysterious initialization order, and
+can't be tested without booting the entire application, you haven't
+built a modular system. You've just spread a monolith across more
+folders.</p>
+<p>A component earns its boundary when it has one recognizable job, a
+clear public contract, and enough independence that you can understand
+it or rip it out and replace it without rewriting the neighbors around
+it. That is equally true of a native custom element, a React component,
+or a server-rendered template.</p>
+<h2 id="separate-the-domain-from-the-dom">Separate the domain from the
+DOM</h2>
+<p>Take a live-venue schedule showing a sound engineer's upcoming shows.
+A <code>&lt;show-list&gt;</code> component might accept a list of show
+summaries, render them cleanly, and emit an event when the user picks
+one. It shouldn't know or care whether picking a show opens an editor,
+loads a stage plot, or triggers a print sheet.</p>
+<p>Notice the line being drawn there: the <em>component</em> renders
+shows and reports user intent. It does <strong>not</strong> own the
+authoritative show data, the pricing rules, or the conflict checks.</p>
+<p>One of the fastest ways a component-based app turns ugly is stuffing
+everything into UI components simply because components are convenient
+buckets. Business rules, <code>fetch</code> calls, caching, state
+coordination, and formatting all pile into the same element class until
+you find yourself instantiating a DOM node just to calculate a
+settlement total.</p>
+<p>Keep durable domain logic in plain JavaScript modules instead:</p>
+<pre class="text"><code>domain/
+  bookings.js
+  settlements.js
+services/
+  booking-api.js
+components/
+  show-card.js
+  show-list.js
+  booking-editor.js
+app.js
+index.html</code></pre>
+<p>The folder names don't matter; the <strong>direction of
+dependency</strong> does. <code>settlements.js</code> must never import
+<code>booking-editor.js</code>. The UI calls into domain and service
+modules, never the other way around. That way your business rules run in
+Node tests in milliseconds, and when you later build a compact mobile
+view for door staff alongside an office dashboard, both interfaces share
+the exact same rules underneath.</p>
+<h2 id="design-the-outside-first">Design the outside first</h2>
+<p>Before writing a single line of Shadow DOM rendering, design how the
+rest of the page will talk to your element.</p>
+<p>Suppose you need a compact interactive summary card for an upcoming
+event:</p>
+<pre class="html"><code>&lt;event-summary event-id=&quot;ev-412&quot; heading=&quot;Late Night Jazz&quot;
+               doors=&quot;20:00&quot; capacity=&quot;250&quot;&gt;&lt;/event-summary&gt;</code></pre>
+<p>Keep the public surface simple: attributes for basic declarative
+config, properties for structured objects when strings aren't enough,
+and a standard <code>CustomEvent</code> when the user acts on it:</p>
+<pre class="js"><code>export class EventSummary extends HTMLElement {
+  static observedAttributes = [&#39;heading&#39;, &#39;doors&#39;, &#39;capacity&#39;];
+
+  constructor() {
+    super();
+    const root = this.attachShadow({ mode: &#39;open&#39; });
+
+    this.titleEl = document.createElement(&#39;strong&#39;);
+    this.metaEl = document.createElement(&#39;p&#39;);
+    const button = document.createElement(&#39;button&#39;);
+    button.type = &#39;button&#39;;
+    button.textContent = &#39;Open show&#39;;
+
+    button.addEventListener(&#39;click&#39;, () =&gt; {
+      this.dispatchEvent(new CustomEvent(&#39;event-select&#39;, {
+        bubbles: true,
+        composed: true,
+        detail: { id: this.getAttribute(&#39;event-id&#39;) }
+      }));
+    });
+
+    root.append(this.titleEl, this.metaEl, button);
+  }
+
+  connectedCallback() {
+    this.render();
+  }
+
+  attributeChangedCallback() {
+    this.render();
+  }
+
+  render() {
+    const doors = this.getAttribute(&#39;doors&#39;) ?? &#39;TBA&#39;;
+    const capacity = this.getAttribute(&#39;capacity&#39;) ?? &#39;—&#39;;
+    this.titleEl.textContent = this.getAttribute(&#39;heading&#39;) ?? &#39;Untitled event&#39;;
+    this.metaEl.textContent = `Doors ${doors} · Capacity ${capacity}`;
+  }
+}
+
+customElements.define(&#39;event-summary&#39;, EventSummary);</code></pre>
+<p>A few small details here do heavy lifting:</p>
+<ul>
+<li>Untrusted strings go into <code>textContent</code>, never
+interpolated into <code>innerHTML</code>.</li>
+<li>Interaction relies on a native
+<code>&lt;button type="button"&gt;</code>, so keyboard focus and
+activation work out of the box.</li>
+<li>Callers listen for <code>event-select</code> without reaching into
+the shadow tree or knowing anything about the internal markup.</li>
+</ul>
+<p>If you later swap the internal rendering to a
+<code>&lt;template&gt;</code>, add Constructable Stylesheets, or even
+pull in a tiny rendering helper inside that one component, nothing
+outside <code>&lt;event-summary&gt;</code> breaks because the DOM
+contract stayed stable.</p>
+<h2 id="what-a-component-contract-should-answer">What a component
+contract should answer</h2>
+<p>Whenever a component is more than a one-off helper, spell out the
+following, even if it's just a short comment block at the top of the
+file:</p>
+<ol type="1">
+<li><strong>Inputs:</strong> What attributes, properties, or slots does
+it accept?</li>
+<li><strong>Outputs:</strong> What events does it emit, and what shape
+is <code>event.detail</code>?</li>
+<li><strong>State ownership:</strong> Which state is private to the
+component (like an expanded toggle or search draft) versus owned by a
+parent or server?</li>
+<li><strong>Lifecycle:</strong> What listeners, timers, or subscriptions
+does it spin up in <code>connectedCallback()</code>, and does
+<code>disconnectedCallback()</code> cleanly tear every one of them down
+if the element is moved or removed?</li>
+<li><strong>Failure behavior:</strong> What does it show if required
+data is missing or an upstream request fails?</li>
+</ol>
+<p>When a component starts accumulating twenty-five optional attributes
+to handle every corner case on the site, stop. At that point, you're
+building an undocumented mini-framework instead of a component.</p>
+<h2 id="composition-beats-kitchen-sink-components">Composition beats
+kitchen-sink components</h2>
+<p>Resist the urge to build one universal
+<code>&lt;super-dashboard&gt;</code> element configured by a 300-line
+JSON schema. Small, focused elements composed in plain HTML are
+dramatically easier to read, test, and rearrange:</p>
+<pre class="html"><code>&lt;venue-dashboard&gt;
+  &lt;date-range-filter&gt;&lt;/date-range-filter&gt;
+  &lt;door-counter capacity=&quot;250&quot;&gt;&lt;/door-counter&gt;
+  &lt;upcoming-events&gt;&lt;/upcoming-events&gt;
+  &lt;settlement-alerts&gt;&lt;/settlement-alerts&gt;
+&lt;/venue-dashboard&gt;</code></pre>
+<p>Just reading those six lines tells a new engineer the shape of the
+screen. You can drop a new widget in or pull an old one out without
+surgery on its siblings, <em>provided</em> those siblings aren't
+hard-wired straight into each other's internals.</p>
+<p>For immediate parent-child wiring, properties and normal DOM events
+work fine. Once half a dozen independent widgets on a page all need to
+stay in sync without knowing each other exist, you need a cleaner way
+for them to talk.</p>
+<p>Funny enough, the best answer I ever found for that problem came out
+of my garage.</p>
+</article>
+<nav class="pager" aria-label="Chapters"><a rel="prev" href="06-dependencies-must-earn-their-keep.html">← Chapter 6: Dependencies Must Earn Their Keep</a><a rel="next" href="08-what-a-car-taught-me-about-web-applications.html">Chapter 8: What a Car Taught Me About Web Applications →</a></nav>
+</main>
+<footer>
+  <p>© 2026 Christopher Robison. Text: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.
+  Code: <a href="https://github.com/chrisrobison/the-accidental-stack/blob/main/LICENSE-MIT.txt">MIT</a>. <a href="https://github.com/chrisrobison/the-accidental-stack">Source on GitHub</a>.</p>
+</footer>
+</body>
+</html>

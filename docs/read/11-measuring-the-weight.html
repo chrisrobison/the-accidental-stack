@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 11: Measuring the Weight · The Accidental Stack</title>
+  <meta name="description" content="How Software Got Complicated and What We Can Do About It">
+  <meta property="og:title" content="Chapter 11: Measuring the Weight · The Accidental Stack">
+  <meta property="og:description" content="How Software Got Complicated and What We Can Do About It">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../">The Accidental Stack</a> <a href="./">Contents</a></header>
+<main>
+<article>
+<p class="kicker">Part IV: Prove It</p><h1>Chapter 11: Measuring the Weight</h1>
+<p>Question the usual stack long enough and someone will rightly ask for
+numbers.</p>
+<p>I welcome that question, though I distrust most framework benchmarks.
+It is ridiculously easy to rig a comparison so your favorite approach
+looks unbeatable: pick a toy task that flatters your tool, omit
+real-world edge cases, tune your own code carefully, and compare it
+against a bloated starter template nobody would ship in production.</p>
+<p>A tiny Hello World doesn't prove much. What matters is what an
+architecture costs across real work: setup, source code, shipped bytes,
+browser performance, and maintenance.</p>
+<h2 id="a-fair-head-to-head-venue-bookings-manager">A fair head-to-head:
+Venue Bookings Manager</h2>
+<p>To measure something concrete instead of waving hands, I built the
+same small, realistic application twice: once in <strong>browser-native
+HTML, CSS, and ES modules</strong>, and once in <strong>React +
+Vite</strong>.</p>
+<p>Both apps talk to the exact same local JSON API server and implement
+the exact same specification:</p>
+<ul>
+<li>Fetch and render a table of venue bookings
+(<code>GET /api/bookings</code>).</li>
+<li>Live search (debounced 200ms) and status filtering
+(<code>all</code>, <code>inquiry</code>, <code>confirmed</code>,
+<code>cancelled</code>).</li>
+<li>Stale-response protection using <code>AbortController</code> and a
+request sequence counter so slow earlier responses never overwrite newer
+queries.</li>
+<li>Live summary counts (<code>Showing</code>, <code>Confirmed</code>,
+<code>Inquiries</code>, <code>Cancelled</code>).</li>
+<li>Inline edit panel with client- and server-side validation
+(<code>PATCH /api/bookings/:id</code>), disabled submit state while
+saving, clear loading/error/empty banners, and keyboard focus
+management.</li>
+<li>Identical visual styling (<code>styles.css</code>), identical pure
+validation and summary logic (<code>domain.js</code>), and identical
+HTTP client code (<code>api.js</code>).</li>
+</ul>
+<p>Crucially, the React version is <strong>lean and idiomatic</strong>:
+just <code>react</code>, <code>react-dom</code>, <code>vite</code>, and
+<code>@vitejs/plugin-react</code>. No router, no state library, no
+CSS-in-JS, no component kit. And we measure React's <strong>minified,
+tree-shaken production build</strong> (<code>vite build</code>), never
+dev mode.</p>
+<h2 id="the-numbers">The numbers</h2>
+<p>Both versions were measured on Linux x64 with Node
+<code>v22.23.5</code>, React <code>19.3.1</code>, and Vite
+<code>7.3.8</code>. Shared domain unit tests and live HTTP API tests
+(<code>node --test</code>) passed 5/5 checks, and both
+<code>native/</code> and <code>react/dist/</code> served cleanly from
+the same HTTP server. Compressed sizes use gzip level 9 per deployed
+file.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Browser-Native</th>
+<th style="text-align: right;">React 19 + Vite 7</th>
+<th style="text-align: right;">Ratio / Delta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clean <code>npm install</code> time</td>
+<td style="text-align: right;">0 ms</td>
+<td style="text-align: right;">12,344 ms (~12.3 s)</td>
+<td style="text-align: right;">N/A</td>
+</tr>
+<tr>
+<td>Installed packages (<code>package-lock.json</code>)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">115</td>
+<td style="text-align: right;">+115 packages</td>
+</tr>
+<tr>
+<td><code>node_modules</code> disk footprint</td>
+<td style="text-align: right;">0 B (0 files)</td>
+<td style="text-align: right;">38.7 MB (2,273 files)</td>
+<td style="text-align: right;">+38.7 MB</td>
+</tr>
+<tr>
+<td>Production build time (<code>vite build</code>)</td>
+<td style="text-align: right;">0 ms</td>
+<td style="text-align: right;">2,289 ms (~2.3 s)</td>
+<td style="text-align: right;">N/A</td>
+</tr>
+<tr>
+<td>First-party source files</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8 <em>(incl. config/entry)</em></td>
+<td style="text-align: right;">+3 files</td>
+</tr>
+<tr>
+<td>First-party source lines</td>
+<td style="text-align: right;">457</td>
+<td style="text-align: right;">434</td>
+<td style="text-align: right;"><strong>-23 lines (React)</strong></td>
+</tr>
+<tr>
+<td>First-party source bytes</td>
+<td style="text-align: right;">13,837 B</td>
+<td style="text-align: right;">13,804 B</td>
+<td style="text-align: right;">~equal</td>
+</tr>
+<tr>
+<td>Deployed files</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3 <em>(bundled + hashed)</em></td>
+<td style="text-align: right;"><strong>-2 requests (React)</strong></td>
+</tr>
+<tr>
+<td>Deployed total (raw)</td>
+<td style="text-align: right;">13,837 B</td>
+<td style="text-align: right;">231,359 B</td>
+<td style="text-align: right;">16.7× larger</td>
+</tr>
+<tr>
+<td>Deployed total (gzip-9)</td>
+<td style="text-align: right;">4,702 B</td>
+<td style="text-align: right;">72,400 B</td>
+<td style="text-align: right;">15.4× larger</td>
+</tr>
+<tr>
+<td>Deployed JS only (raw)</td>
+<td style="text-align: right;">8,437 B</td>
+<td style="text-align: right;">229,037 B</td>
+<td style="text-align: right;">27.1× larger</td>
+</tr>
+<tr>
+<td>Deployed JS only (gzip-9)</td>
+<td style="text-align: right;">2,843 B</td>
+<td style="text-align: right;">71,307 B</td>
+<td style="text-align: right;">25.1× larger</td>
+</tr>
+</tbody>
+</table></div>
+<p>Look at the breakdown file by file:</p>
+<ul>
+<li><strong>Browser-native deployed files (raw / gzip-9):</strong>
+<code>index.html</code> (3,066 / 953 B), <code>styles.css</code> (2,334
+/ 906 B), <code>app.js</code> (6,249 / 1,802 B), <code>domain.js</code>
+(1,289 / 594 B), <code>api.js</code> (899 / 447 B). Notice that this is
+<strong>unminified source code</strong> served straight off disk, and it
+is still under 4.7 KB gzipped in total.</li>
+<li><strong>React + Vite deployed files (raw / gzip-9):</strong>
+<code>index.html</code> (388 / 273 B),
+<code>assets/index-DnYkROXQ.css</code> (1,934 / 820 B),
+<code>assets/index-CAQUZaZk.js</code> (229,037 / 71,307 B).</li>
+</ul>
+<p>Even with no extra runtime libraries (no router, no Redux, no date
+library, no UI kit), this React + Vite implementation used <strong>115
+development/install packages, 38.7 MB across 2,273 files on disk, and
+about 25× more gzipped JavaScript</strong> in the deployed artifact.
+Those are measurements of these two implementations and configurations,
+not fixed costs for every React or browser-native application.</p>
+<h2 id="publish-the-inconvenient-parts-too">Publish the inconvenient
+parts too</h2>
+<p>If you only stare at the bottom rows of that table, it looks like a
+blowout. Look closer at the middle rows, because they tell a much more
+interesting and honest story.</p>
+<p><strong>1. React took slightly <em>less</em> first-party code to
+write.</strong> 434 lines versus 457 lines, and virtually identical
+source bytes (13,804 B vs. 13,837 B). Why? Because JSX let us declare
+the table, badges, empty state, and controlled form directly from state.
+In the browser-native <code>app.js</code>, we had to write explicit
+imperative helpers (<code>renderBanner</code>,
+<code>renderSummary</code>, <code>renderTable</code>,
+<code>renderEditor</code>, <code>populateEditor</code>) and remember to
+call the right ones after every state transition.</p>
+<p>For a single screen like this, manual DOM rendering is completely
+manageable: just 230 lines of clear, readable JavaScript. Stretch that
+screen into a deeply interactive editor with twenty interdependent
+panels and live cross-filtering, and React's declarative rendering may
+save enough engineering effort to justify those 71 kilobytes. We haven't
+measured such an editor here.</p>
+<p><strong>2. Vite gave us fewer files and content-hashed caching for
+free.</strong> The React build produced 3 files
+(<code>index.html</code>, one hashed CSS file, one hashed JS bundle).
+You can serve <code>assets/index-*.js</code> with
+<code>Cache-Control: public, max-age=31536000, immutable</code> safely
+on day one. The browser-native version serves 5 unbundled files at
+static URLs. They are fast over HTTP/2, but if you want aggressive
+immutable caching without stale-file bugs, you still need a versioning
+or deploy-manifest step.</p>
+<p><strong>3. These numbers don't measure everything.</strong> Setup,
+disk, build, and transfer weight are objective and reproducible, which
+is why they're easy to publish cleanly. They do <em>not</em> measure
+cold-start browser paint latency on a low-end phone, runtime frame drops
+under 5,000 rows, or how fast an unfamiliar developer adds a new feature
+six months later. The measurement script also regenerates the npm
+lockfile during a clean install; a future run can resolve different
+package versions or take a different amount of time. The recorded
+versions and results are a snapshot, not a promise that the same totals
+will hold indefinitely.</p>
+<h2 id="how-to-measure-the-rest-on-your-own-apps">How to measure the
+rest on your own apps</h2>
+<p>Before you argue over architecture inside your own team, measure
+across six distinct categories and never collapse them into one fake
+score:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>What to measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Setup</strong></td>
+<td>Clean-checkout install time, disk footprint, required
+runtime/tooling versions</td>
+</tr>
+<tr>
+<td><strong>Artifact</strong></td>
+<td>Deployed file count, compressed JS and total transfer bytes,
+cacheability</td>
+</tr>
+<tr>
+<td><strong>Runtime</strong></td>
+<td>Cold vs. warm load in DevTools, network waterfall, interaction
+latency under realistic data</td>
+</tr>
+<tr>
+<td><strong>Correctness</strong></td>
+<td>Shared acceptance tests, keyboard navigation, and behavior under
+broken networks or out-of-order responses</td>
+</tr>
+<tr>
+<td><strong>Maintenance</strong></td>
+<td>Time and friction for a second engineer to add a new requirement
+(e.g., adding a cancellation reason across filter, editor, API, and
+summary)</td>
+</tr>
+<tr>
+<td><strong>Longevity</strong></td>
+<td>Open the repo again in a year. Does it still run on today's machine
+without an afternoon of dependency surgery?</td>
+</tr>
+</tbody>
+</table></div>
+<p>That last row rarely shows up in synthetic benchmarks, yet it's the
+one that bites hardest in real life. Look back at our table:
+<code>native/</code> has <strong>0 packages</strong> that can deprecate,
+break on a Node upgrade, or trigger a transitive security audit next
+year. <code>react/</code> has <strong>115</strong>, before you've even
+installed a router or a form library.</p>
+<p>For this screen, we know exactly what we traded: the native version
+shipped less code without a required build, while React used slightly
+fewer source lines and Vite produced a conveniently cacheable artifact.
+What we don't know is the long-term cost of maintaining either approach
+in your organization. If your established React component library or
+developer experience saves enough time, that runtime may be a bargain.
+Measuring both sides honestly lets you make that call on evidence
+instead of guessing.</p>
+</article>
+<nav class="pager" aria-label="Chapters"><a rel="prev" href="10-software-that-outlives-its-tools.html">← Chapter 10: Software That Outlives Its Tools</a><a rel="next" href="12-from-ideas-to-real-applications.html">Chapter 12: From Ideas to Real Applications →</a></nav>
+</main>
+<footer>
+  <p>© 2026 Christopher Robison. Text: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.
+  Code: <a href="https://github.com/chrisrobison/the-accidental-stack/blob/main/LICENSE-MIT.txt">MIT</a>. <a href="https://github.com/chrisrobison/the-accidental-stack">Source on GitHub</a>.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 14: Making Complexity Intentional · The Accidental Stack</title>
+  <meta name="description" content="How Software Got Complicated and What We Can Do About It">
+  <meta property="og:title" content="Chapter 14: Making Complexity Intentional · The Accidental Stack">
+  <meta property="og:description" content="How Software Got Complicated and What We Can Do About It">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../">The Accidental Stack</a> <a href="./">Contents</a></header>
+<main>
+<article>
+<p class="kicker">Part IV: Prove It</p><h1>Chapter 14: Making Complexity Intentional</h1>
+<p>When I walked away from the default modern stack, I expected to miss
+things.</p>
+<p>What I found instead was that I could build a component bus, a WebGL
+game engine, a declarative broadcast and media studio, and a venue
+platform with less friction and a much more direct connection to the
+code I wrote. I had a great time building them. I didn't need to
+persuade myself that I was using the right architecture; I could see for
+myself what worked and what didn't.</p>
+<p>That experience is the reason I wrote this book. Yours may be
+different. The useful part is running the experiment rather than
+accepting an answer because everyone else has already accepted it.</p>
+<h2 id="ten-principles">Ten principles</h2>
+<ol type="1">
+<li><strong>Evaluate the platform you have today.</strong> Check what
+HTML, CSS, JavaScript, and native Web APIs already provide, within the
+support requirements of your users.</li>
+<li><strong>Understand how the stack got here.</strong> Ask what problem
+each layer originally solved and what problem it solves for you
+now.</li>
+<li><strong>Choose the right kind of complexity.</strong> Count the
+benefits and costs of every dependency, including collaboration,
+correctness, accessibility, maintenance and deployment.</li>
+<li><strong>Keep source runnable whenever practical.</strong> Prefer a
+short feedback loop and a clear path from authored code to runtime
+behavior. Use compilation and optimization when they provide a
+worthwhile return.</li>
+<li><strong>Match tooling to the app and the team.</strong> A small
+public form and a deeply interactive collaborative editor may call for
+very different stacks. Familiar conventions can be as valuable as
+technical capabilities.</li>
+<li><strong>Compose small pieces around explicit contracts.</strong>
+Keep domain logic independent of the UI and preserve stable interfaces
+between parts.</li>
+<li><strong>Never economize on fundamentals.</strong> Use proven tools
+where correctness, security, data integrity and accessibility depend on
+them. A short dependency list is a poor substitute for quality.</li>
+<li><strong>Make reversible choices, and name when to revisit
+them.</strong> Plan ahead for critical foundations; add or remove
+optional layers where the evidence supports doing so.</li>
+<li><strong>Measure honestly.</strong> Compare install weight, shipped
+bytes, real browser traces, developer experience and maintenance.
+Publish the inconvenient results too.</li>
+<li><strong>Protect your right to change direction.</strong> Keep data
+readable, isolate external tools where it makes sense, and document how
+to run the system.</li>
+</ol>
+<p>These principles can lead to a browser-native application or to an
+application built with a framework. Either can be an intentional
+stack.</p>
+<h2 id="the-one-project-challenge">The one-project challenge</h2>
+<p>If you've spent the last decade building exclusively inside
+frameworks, try one small experiment.</p>
+<p>Pick a real project, perhaps an internal tool, personal utility or
+small dashboard, and take an inventory of its requirements. If it is
+small enough to do so safely, start with an <code>index.html</code>, a
+stylesheet and a couple of ES modules on a plain HTTP server. Discover
+what the browser already gives you. Keep a running note of the gaps.</p>
+<p>When you encounter friction, ask whether the platform has an API you
+haven't explored yet, whether a focused library can help, or whether a
+framework would simplify the whole set of requirements. If the last
+option makes sense, try it. For an existing application, one
+independently testable feature or component is an equally useful
+experiment; there's no reason to rewrite the application to prove a
+point.</p>
+<p>If you don't control the stack at work, take the smaller version of
+the challenge from Chapter 3. Keep the framework and the team's
+standards in place. Pick one feature where a native capability might
+replace extra code or a proposed dependency. Implement it, verify it
+against the established requirements, and put it through a normal code
+review. If the first attempt is less clear or less reliable, keep the
+established approach. If it succeeds, you have something other engineers
+can try without asking for permission to rewrite the application.</p>
+<p>When you're done, look back at these questions:</p>
+<ul>
+<li>Which problems were already solved by the browser?</li>
+<li>Which capabilities did my usual tools provide that I missed?</li>
+<li>What did each approach cost in development time, verification,
+debugging and delivery?</li>
+<li>Would another engineer be able to run, understand and modify this
+system after I've moved on?</li>
+<li>What would have to change for me to choose a different
+architecture?</li>
+</ul>
+<p>Maybe you'll conclude your usual framework is worth every kilobyte.
+Great, now you know why. Or you might discover that some of the tooling
+you thought was essential doesn't solve any problem this particular
+application has.</p>
+<p>We inherited a stack made up of decades of reasonable decisions. We
+have the opportunity to make the next decision deliberately.</p>
+<p>Open your editor and build something. The web grew up. We get to
+build like it.</p>
+</article>
+<nav class="pager" aria-label="Chapters"><a rel="prev" href="13-ai-and-the-end-of-one-size-fits-all-software.html">← Chapter 13: AI and the End of One-Size-Fits-All Software</a><a rel="next" href="15-notes-and-further-reading.html">Notes and Further Reading →</a></nav>
+</main>
+<footer>
+  <p>© 2026 Christopher Robison. Text: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.
+  Code: <a href="https://github.com/chrisrobison/the-accidental-stack/blob/main/LICENSE-MIT.txt">MIT</a>. <a href="https://github.com/chrisrobison/the-accidental-stack">Source on GitHub</a>.</p>
+</footer>
+</body>
+</html>

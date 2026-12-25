@@ -1,0 +1,31 @@
+:root { color-scheme: light dark; --bg: #fbfaf7; --fg: #1d1c1a; --muted: #6b675f; --line: #dedad1; --accent: #0f6b4f; --code: #f0ede6; }
+@media (prefers-color-scheme: dark) { :root { --bg: #151614; --fg: #e8e6e1; --muted: #a29e95; --line: #34352f; --accent: #6fd0ab; --code: #20221e; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 1.125rem/1.65 Charter, "Bitstream Charter", Georgia, serif; overflow-wrap: break-word; }
+header.site, main, footer { max-width: 42rem; margin: 0 auto; padding: 0 1.25rem; }
+header.site { display: flex; justify-content: space-between; gap: 1rem; padding-top: 1.25rem; font-size: 1rem; }
+main { padding-top: 2.5rem; padding-bottom: 3rem; }
+h1, h2, h3 { line-height: 1.2; margin: 2em 0 0.6em; text-wrap: balance; }
+h1 { font-size: 2.1rem; margin-top: 0; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.1rem; }
+a { color: var(--accent); text-underline-offset: 0.15em; }
+.kicker, .byline, .note, footer { color: var(--muted); font-size: 0.95rem; }
+.kicker { margin: 0 0 0.4rem; }
+.subtitle { font-size: 1.35rem; font-style: italic; line-height: 1.4; margin: 0 0 0.5rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2rem 0 0.75rem; padding: 0; list-style: none; }
+.actions a { display: block; padding: 0.55rem 1rem; border: 1px solid var(--accent); border-radius: 0.3rem; text-decoration: none; }
+.actions li:first-child a { background: var(--accent); color: var(--bg); }
+ul.plain, main.contents ul, section.toc ul { list-style: none; padding: 0; }
+code { font: 0.85em ui-monospace, Menlo, Consolas, monospace; background: var(--code); padding: 0.1em 0.3em; border-radius: 0.2rem; }
+pre { background: var(--code); padding: 1rem; overflow-x: auto; font-size: 0.9rem; line-height: 1.5; border-radius: 0.3rem; }
+pre code { padding: 0; background: none; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { border-bottom: 1px solid var(--line); padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; }
+blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--line); }
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.25rem; font-size: 1rem; }
+.pager [rel="next"] { margin-left: auto; text-align: right; }
+footer { border-top: 1px solid var(--line); padding-top: 1rem; padding-bottom: 2rem; }
+.art { display: block; width: min(100%, 22rem); height: auto; margin: 0 auto 2rem; mix-blend-mode: multiply; filter: brightness(1.035); }
+@media (prefers-color-scheme: dark) { .art { mix-blend-mode: normal; background: #fff; border-radius: 0.5rem; padding: 0.75rem; } }

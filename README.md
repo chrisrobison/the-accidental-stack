@@ -13,6 +13,14 @@ Modern web stacks accumulated one reasonable solution at a time. Now that the br
 - [`STYLE_GUIDE.md`](./STYLE_GUIDE.md): Editorial voice guide and chapter ownership map.
 - [`benchmark/`](./benchmark/): Reproducible Chapter 11 head-to-head comparison (**Venue Bookings Manager** built once in browser-native HTML/CSS/ESM and once in React 19 + Vite 7).
 
+## Website, EPUB and PDF
+
+The site in [`docs/`](./docs/) is plain HTML and CSS. The chapter pages, EPUB and PDF are generated from `chapters/`, so after editing a chapter, rebuild and commit the result (needs Python 3, pandoc and Google Chrome):
+
+```bash
+python3 scripts/build-site.py
+```
+
 ## Running the Chapter 11 Benchmark & Tests
 
 Requires Node.js 22+.
