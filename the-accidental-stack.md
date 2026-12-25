@@ -3,6 +3,8 @@
 
 **Christopher Robison**
 
+Copyright © 2026 Christopher Robison. The text of this book is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The code samples are licensed under the [MIT License](https://opensource.org/license/mit).
+
 ---
 
 ## Contents

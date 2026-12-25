@@ -31,3 +31,7 @@ node server.mjs ./native 8080
 # or (after building benchmark/react):
 node server.mjs ./react/dist 8080
 ```
+
+## License
+
+The book text is licensed under [CC BY-NC-SA 4.0](./LICENSE-CC-BY-NC-SA-4.0.txt). The benchmark and the code samples in the book are licensed under the [MIT License](./LICENSE-MIT.txt). See [LICENSE.md](./LICENSE.md) for details.
