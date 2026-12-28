@@ -53,7 +53,7 @@ Every application comes with problems you can't dodge: the messy reality of the 
 
 Everything around it (abstractions, runtime libraries, build pipelines, config files, deployment glue) is *incidental complexity*. Some of it pays for itself many times over. A solid database or a well-scoped library can swallow whole categories of misery so you don't have to.
 
-The mistake is treating incidental complexity as free. Every dependency is a long-term maintenance agreement. Every abstraction is another layer to peel back when it leaks Every build step is one more translation between what you wrote and what broke in the browser.
+The mistake is treating incidental complexity as free. Every dependency is a long-term maintenance agreement. Every abstraction is another layer to peel back when it leaks. Every build step is one more translation between what you wrote and what broke in the browser.
 
 Throughout this book, I treat complexity as a finite budget. Spend it on the problem, on reliability, on security, on usability. When you spend it on tooling or abstraction, demand a clear return.
 

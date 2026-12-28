@@ -89,16 +89,16 @@
     }
   },
   "react": {
-    "installMs": 12344,
-    "buildMs": 2289,
+    "installMs": 11660,
+    "buildMs": 2229,
     "installedPackages": 115,
-    "nodeModulesBytes": 38672304,
+    "nodeModulesBytes": 38673518,
     "nodeModulesFiles": 2273,
     "source": {
       "count": 8,
-      "rawBytes": 13804,
-      "gzipBytes": 4821,
-      "lines": 434,
+      "rawBytes": 13839,
+      "gzipBytes": 4816,
+      "lines": 437,
       "details": [
         {
           "file": "package.json",
@@ -120,9 +120,9 @@
         },
         {
           "file": "src/App.jsx",
-          "rawBytes": 8264,
-          "gzipBytes": 2164,
-          "lines": 244
+          "rawBytes": 8299,
+          "gzipBytes": 2159,
+          "lines": 247
         },
         {
           "file": "src/api.js",
@@ -152,14 +152,14 @@
     },
     "deployed": {
       "count": 3,
-      "rawBytes": 231359,
-      "gzipBytes": 72400,
+      "rawBytes": 231368,
+      "gzipBytes": 72396,
       "lines": 26,
       "details": [
         {
-          "file": "assets/index-CAQUZaZk.js",
-          "rawBytes": 229037,
-          "gzipBytes": 71307,
+          "file": "assets/index-BlAihWqb.js",
+          "rawBytes": 229046,
+          "gzipBytes": 71305,
           "lines": 10
         },
         {
@@ -171,7 +171,7 @@
         {
           "file": "index.html",
           "rawBytes": 388,
-          "gzipBytes": 273,
+          "gzipBytes": 271,
           "lines": 14
         }
       ]

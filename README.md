@@ -4,13 +4,15 @@
 
 **Christopher Robison**
 
+**[Read online](https://chrisrobison.github.io/the-accidental-stack/)** · **[Download PDF](https://chrisrobison.github.io/the-accidental-stack/downloads/the-accidental-stack.pdf)** · **[Download EPUB](https://chrisrobison.github.io/the-accidental-stack/downloads/the-accidental-stack.epub)**
+
 Modern web stacks accumulated one reasonable solution at a time. Now that the browser has grown into a capable application platform, some of those original solutions should be re-examined. This book takes a practical, historically grounded look at what web tooling brought us, what browsers now provide natively, and how to choose an architecture deliberately. Frameworks and build tools may be the right choice; the goal is to understand the trade before making it.
 
 ## Repository Layout
 
 - [`the-accidental-stack.md`](./the-accidental-stack.md): Complete assembled manuscript.
 - [`chapters/`](./chapters/): Individual Markdown files for the Introduction, Chapters 1–14, Notes and Further Reading, Colophon, and About the Author.
-- [`STYLE_GUIDE.md`](./STYLE_GUIDE.md): Editorial voice guide and chapter ownership map.
+- [`docs/`](./docs/): Static HTML/CSS website, PDF, and EPUB published to GitHub Pages.
 - [`benchmark/`](./benchmark/): Reproducible Chapter 11 head-to-head comparison (**Venue Bookings Manager** built once in browser-native HTML/CSS/ESM and once in React 19 + Vite 7).
 
 ## Website, EPUB and PDF

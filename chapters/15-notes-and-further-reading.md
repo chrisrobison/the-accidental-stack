@@ -13,9 +13,9 @@
 
 ## Browser platform and web standards
 
-- MDN, [JavaScript modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) and [Import maps](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap) (Chapters 4–5).
+- MDN, [JavaScript modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) and [Import maps](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap) (Chapters 4–5).
 - MDN, [Web Components](https://developer.mozilla.org/en-US/docs/Web/API/Web_components) and [Constructable Stylesheets (`adoptedStyleSheets`)](https://developer.mozilla.org/en-US/docs/Web/API/Document/adoptedStyleSheets) (Chapters 4–5, 7).
-- MDN, [CSS Container Queries](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries) and [View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) (Chapter 4).
+- MDN, [CSS Container Queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries) and [View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) (Chapter 4).
 - MDN, [`Proxy`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) and [`Reflect`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Reflect) (Chapter 4).
 - MDN, [`EventTarget`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget) and [`AbortController`](https://developer.mozilla.org/en-US/docs/Web/API/AbortController) (Chapters 4, 6, 8).
 - MDN, [`Element.innerHTML`](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML) security considerations (Chapters 7, 9).

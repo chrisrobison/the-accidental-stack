@@ -5,8 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chapter 6: Dependencies Must Earn Their Keep · The Accidental Stack</title>
   <meta name="description" content="How Software Got Complicated and What We Can Do About It">
+  <meta property="og:type" content="article">
   <meta property="og:title" content="Chapter 6: Dependencies Must Earn Their Keep · The Accidental Stack">
   <meta property="og:description" content="How Software Got Complicated and What We Can Do About It">
+  <meta property="og:url" content="https://chrisrobison.github.io/the-accidental-stack/read/06-dependencies-must-earn-their-keep.html">
+  <meta property="og:image" content="https://chrisrobison.github.io/the-accidental-stack/images/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chapter 6: Dependencies Must Earn Their Keep · The Accidental Stack">
+  <meta name="twitter:description" content="How Software Got Complicated and What We Can Do About It">
+  <meta name="twitter:image" content="https://chrisrobison.github.io/the-accidental-stack/images/cover.png">
+  <link rel="canonical" href="https://chrisrobison.github.io/the-accidental-stack/read/06-dependencies-must-earn-their-keep.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f6b4f'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23fbfaf7'%3EA%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -81,35 +90,35 @@ solve the whole problem.</p>
 third-party code, evaluate it with clear eyes:</p>
 <div class="table"><table>
 <thead>
-<tr>
+<tr class="header">
 <th>Question</th>
 <th>What you're checking</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><strong>What exact job does it do?</strong></td>
 <td>Are we using 80% of this package, or 3%?</td>
 </tr>
-<tr>
+<tr class="even">
 <td><strong>Is there proof it works?</strong></td>
 <td>Tests, production track record, edge-case handling, not just GitHub
 stars.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><strong>What else rides in with it?</strong></td>
 <td>Transitive packages, build requirements, bundle size, runtime
 assumptions.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><strong>Can we contain it?</strong></td>
 <td>Can we wrap the slice we use behind a small local adapter?</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><strong>Who maintains it, and how?</strong></td>
 <td>License, release stability, security response, bus factor.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><strong>How hard is the exit?</strong></td>
 <td>If it's abandoned next year, how many files do we have to touch to
 replace it?</td>

@@ -29,23 +29,23 @@ Both versions were measured on Linux x64 with Node `v22.23.5`, React `19.3.1`, a
 
 | Metric | Browser-Native | React 19 + Vite 7 | Ratio / Delta |
 |---|---:|---:|---:|
-| Clean `npm install` time | 0 ms | 12,344 ms (~12.3 s) | N/A |
+| Clean `npm install` time | 0 ms | 11,660 ms (~11.7 s) | N/A |
 | Installed packages (`package-lock.json`) | 0 | 115 | +115 packages |
 | `node_modules` disk footprint | 0 B (0 files) | 38.7 MB (2,273 files) | +38.7 MB |
-| Production build time (`vite build`) | 0 ms | 2,289 ms (~2.3 s) | N/A |
+| Production build time (`vite build`) | 0 ms | 2,229 ms (~2.2 s) | N/A |
 | First-party source files | 5 | 8 *(incl. config/entry)* | +3 files |
-| First-party source lines | 457 | 434 | **-23 lines (React)** |
-| First-party source bytes | 13,837 B | 13,804 B | ~equal |
+| First-party source lines | 457 | 437 | **-20 lines (React)** |
+| First-party source bytes | 13,837 B | 13,839 B | ~equal |
 | Deployed files | 5 | 3 *(bundled + hashed)* | **-2 requests (React)** |
-| Deployed total (raw) | 13,837 B | 231,359 B | 16.7× larger |
-| Deployed total (gzip-9) | 4,702 B | 72,400 B | 15.4× larger |
-| Deployed JS only (raw) | 8,437 B | 229,037 B | 27.1× larger |
-| Deployed JS only (gzip-9) | 2,843 B | 71,307 B | 25.1× larger |
+| Deployed total (raw) | 13,837 B | 231,368 B | 16.7× larger |
+| Deployed total (gzip-9) | 4,702 B | 72,396 B | 15.4× larger |
+| Deployed JS only (raw) | 8,437 B | 229,046 B | 27.1× larger |
+| Deployed JS only (gzip-9) | 2,843 B | 71,305 B | 25.1× larger |
 
 Look at the breakdown file by file:
 
-- **Browser-native deployed files (raw / gzip-9):** `index.html` (3,066 / 953 B), `styles.css` (2,334 / 906 B), `app.js` (6,249 / 1,802 B), `domain.js` (1,289 / 594 B), `api.js` (899 / 447 B). Notice that this is **unminified source code** served straight off disk, and it is still under 4.7 KB gzipped in total.
-- **React + Vite deployed files (raw / gzip-9):** `index.html` (388 / 273 B), `assets/index-DnYkROXQ.css` (1,934 / 820 B), `assets/index-CAQUZaZk.js` (229,037 / 71,307 B).
+- **Browser-native deployed files (raw / gzip-9):** `index.html` (3,066 / 953 B), `styles.css` (2,334 / 906 B), `app.js` (6,249 / 1,802 B), `domain.js` (1,289 / 594 B), `api.js` (899 / 447 B). Notice that this is **unminified source code** served straight off disk, and it is still about 4.7 KB gzipped in total.
+- **React + Vite deployed files (raw / gzip-9):** `index.html` (388 / 271 B), `assets/index-DnYkROXQ.css` (1,934 / 820 B), `assets/index-BlAihWqb.js` (229,046 / 71,305 B).
 
 Even with no extra runtime libraries (no router, no Redux, no date library, no UI kit), this React + Vite implementation used **115 development/install packages, 38.7 MB across 2,273 files on disk, and about 25× more gzipped JavaScript** in the deployed artifact. Those are measurements of these two implementations and configurations, not fixed costs for every React or browser-native application.
 
@@ -54,7 +54,7 @@ Even with no extra runtime libraries (no router, no Redux, no date library, no U
 If you only stare at the bottom rows of that table, it looks like a blowout. Look closer at the middle rows, because they tell a much more interesting and honest story.
 
 **1. React took slightly *less* first-party code to write.**
-434 lines versus 457 lines, and virtually identical source bytes (13,804 B vs. 13,837 B). Why? Because JSX let us declare the table, badges, empty state, and controlled form directly from state. In the browser-native `app.js`, we had to write explicit imperative helpers (`renderBanner`, `renderSummary`, `renderTable`, `renderEditor`, `populateEditor`) and remember to call the right ones after every state transition.
+437 lines versus 457 lines, and virtually identical source bytes (13,839 B vs. 13,837 B). Why? Because JSX let us declare the table, badges, empty state, and controlled form directly from state. In the browser-native `app.js`, we had to write explicit imperative helpers (`renderBanner`, `renderSummary`, `renderTable`, `renderEditor`, `populateEditor`) and remember to call the right ones after every state transition.
 
 For a single screen like this, manual DOM rendering is completely manageable: just 230 lines of clear, readable JavaScript. Stretch that screen into a deeply interactive editor with twenty interdependent panels and live cross-filtering, and React's declarative rendering may save enough engineering effort to justify those 71 kilobytes. We haven't measured such an editor here.
 

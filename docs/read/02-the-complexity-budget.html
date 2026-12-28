@@ -5,8 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chapter 2: The Complexity Budget · The Accidental Stack</title>
   <meta name="description" content="How Software Got Complicated and What We Can Do About It">
+  <meta property="og:type" content="article">
   <meta property="og:title" content="Chapter 2: The Complexity Budget · The Accidental Stack">
   <meta property="og:description" content="How Software Got Complicated and What We Can Do About It">
+  <meta property="og:url" content="https://chrisrobison.github.io/the-accidental-stack/read/02-the-complexity-budget.html">
+  <meta property="og:image" content="https://chrisrobison.github.io/the-accidental-stack/images/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chapter 2: The Complexity Budget · The Accidental Stack">
+  <meta name="twitter:description" content="How Software Got Complicated and What We Can Do About It">
+  <meta name="twitter:image" content="https://chrisrobison.github.io/the-accidental-stack/images/cover.png">
+  <link rel="canonical" href="https://chrisrobison.github.io/the-accidental-stack/read/02-the-complexity-budget.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f6b4f'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23fbfaf7'%3EA%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -87,30 +96,30 @@ wrote?</p>
 dimensions:</p>
 <div class="table"><table>
 <thead>
-<tr>
+<tr class="header">
 <th>Dimension</th>
 <th>Question to ask</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><strong>Domain</strong></td>
 <td>How many real-world rules and edge cases must the software
 model?</td>
 </tr>
-<tr>
+<tr class="even">
 <td><strong>Code</strong></td>
 <td>How hard is it to trace a feature from input to outcome?</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><strong>Tooling</strong></td>
 <td>How much machinery is required just to edit, test, and run it?</td>
 </tr>
-<tr>
+<tr class="even">
 <td><strong>Operations</strong></td>
 <td>How hard is it to deploy, monitor, debug, and roll back?</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><strong>Organization</strong></td>
 <td>How much coordination and specialized knowledge does this
 architecture demand?</td>

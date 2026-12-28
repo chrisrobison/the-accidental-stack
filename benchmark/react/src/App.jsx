@@ -44,6 +44,10 @@ export default function App() {
     return () => controller.abort();
   }, [debouncedQuery, status, reloadToken]);
 
+  useEffect(() => {
+    if (selectedId) titleInputRef.current?.focus();
+  }, [selectedId]);
+
   const selectBooking = useCallback((booking) => {
     setSelectedId(booking.id);
     setFormErrors([]);
@@ -53,7 +57,6 @@ export default function App() {
       capacity: String(booking.capacity),
       status: booking.status
     });
-    queueMicrotask(() => titleInputRef.current?.focus());
   }, []);
 
   async function handleSubmit(event) {
