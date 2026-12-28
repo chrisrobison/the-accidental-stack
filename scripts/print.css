@@ -2,7 +2,7 @@
 @page :first { margin: 0; @bottom-center { content: none; } }
 .cover { break-after: page; }
 .cover img { display: block; width: 6in; height: 8.99in; object-fit: contain; }
-body { font: 10.5pt/1.45 Charter, Georgia, serif; margin: 0; }
+body { font: 10.5pt/1.45 Charter, "Bitstream Charter", Georgia, serif; margin: 0; }
 header { text-align: center; padding-top: 2in; break-after: page; }
 .subtitle { font-style: italic; }
 nav#TOC { break-after: page; }
@@ -18,3 +18,4 @@ pre code { font-size: 1em; }
 table { border-collapse: collapse; width: 100%; font-size: 8.5pt; }
 th, td { border: 0.5pt solid #999; padding: 0.25em 0.4em; vertical-align: top; }
 tr { break-inside: avoid; }
+#colophon + p img, section#colophon img { display: block; width: 2.6in; height: auto; margin: 0.2in auto 0.25in; filter: brightness(1.035); }

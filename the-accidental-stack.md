@@ -86,7 +86,7 @@ Every application comes with problems you can't dodge: the messy reality of the 
 
 Everything around it (abstractions, runtime libraries, build pipelines, config files, deployment glue) is *incidental complexity*. Some of it pays for itself many times over. A solid database or a well-scoped library can swallow whole categories of misery so you don't have to.
 
-The mistake is treating incidental complexity as free. Every dependency is a long-term maintenance agreement. Every abstraction is another layer to peel back when it leaks Every build step is one more translation between what you wrote and what broke in the browser.
+The mistake is treating incidental complexity as free. Every dependency is a long-term maintenance agreement. Every abstraction is another layer to peel back when it leaks. Every build step is one more translation between what you wrote and what broke in the browser.
 
 Throughout this book, I treat complexity as a finite budget. Spend it on the problem, on reliability, on security, on usability. When you spend it on tooling or abstraction, demand a clear return.
 
@@ -471,9 +471,9 @@ Here is a representative set of milestones. Dates for native features mark broad
 | Year | Milestone | What changed for developers |
 |---|---|---|
 | 2006 | [jQuery](https://blog.jquery.com/2006/10/09/jquery-102/) | Cross-browser DOM and AJAX work became much easier. |
+| 2009 | [CSS selectors through the DOM API (`querySelector`)](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector) | Major browsers shipped native CSS selector querying, with practical adoption growing as IE6 and IE7 retired. |
 | 2011 | [Bootstrap](https://getbootstrap.com/docs/4.0/about/history/) | Shared UI conventions and layout utilities became readily available. |
 | 2013 | [React's public release](https://react.dev/versions) | Composable declarative views offered a new way to manage UI state. |
-| 2015 | [CSS selectors through the DOM API](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector) | A familiar selection task no longer needed a library in modern browsers. |
 | 2017 | [Fetch](https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch) and [CSS Grid](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid) | Standard HTTP requests and two-dimensional layouts became interoperable. |
 | 2018 | [Native ES modules](https://web-platform-dx.github.io/web-features-explorer/features/js-modules/) | Modules worked across the major engines without a custom loader. |
 | 2020 | [Custom Elements registry](https://developer.mozilla.org/en-US/docs/Web/API/Window/customElements) | Standard, autonomous custom elements became a realistic cross-browser baseline. |
@@ -1456,23 +1456,23 @@ Both versions were measured on Linux x64 with Node `v22.23.5`, React `19.3.1`, a
 
 | Metric | Browser-Native | React 19 + Vite 7 | Ratio / Delta |
 |---|---:|---:|---:|
-| Clean `npm install` time | 0 ms | 12,344 ms (~12.3 s) | N/A |
+| Clean `npm install` time | 0 ms | 11,660 ms (~11.7 s) | N/A |
 | Installed packages (`package-lock.json`) | 0 | 115 | +115 packages |
 | `node_modules` disk footprint | 0 B (0 files) | 38.7 MB (2,273 files) | +38.7 MB |
-| Production build time (`vite build`) | 0 ms | 2,289 ms (~2.3 s) | N/A |
+| Production build time (`vite build`) | 0 ms | 2,229 ms (~2.2 s) | N/A |
 | First-party source files | 5 | 8 *(incl. config/entry)* | +3 files |
-| First-party source lines | 457 | 434 | **-23 lines (React)** |
-| First-party source bytes | 13,837 B | 13,804 B | ~equal |
+| First-party source lines | 457 | 437 | **-20 lines (React)** |
+| First-party source bytes | 13,837 B | 13,839 B | ~equal |
 | Deployed files | 5 | 3 *(bundled + hashed)* | **-2 requests (React)** |
-| Deployed total (raw) | 13,837 B | 231,359 B | 16.7× larger |
-| Deployed total (gzip-9) | 4,702 B | 72,400 B | 15.4× larger |
-| Deployed JS only (raw) | 8,437 B | 229,037 B | 27.1× larger |
-| Deployed JS only (gzip-9) | 2,843 B | 71,307 B | 25.1× larger |
+| Deployed total (raw) | 13,837 B | 231,368 B | 16.7× larger |
+| Deployed total (gzip-9) | 4,702 B | 72,396 B | 15.4× larger |
+| Deployed JS only (raw) | 8,437 B | 229,046 B | 27.1× larger |
+| Deployed JS only (gzip-9) | 2,843 B | 71,305 B | 25.1× larger |
 
 Look at the breakdown file by file:
 
-- **Browser-native deployed files (raw / gzip-9):** `index.html` (3,066 / 953 B), `styles.css` (2,334 / 906 B), `app.js` (6,249 / 1,802 B), `domain.js` (1,289 / 594 B), `api.js` (899 / 447 B). Notice that this is **unminified source code** served straight off disk, and it is still under 4.7 KB gzipped in total.
-- **React + Vite deployed files (raw / gzip-9):** `index.html` (388 / 273 B), `assets/index-DnYkROXQ.css` (1,934 / 820 B), `assets/index-CAQUZaZk.js` (229,037 / 71,307 B).
+- **Browser-native deployed files (raw / gzip-9):** `index.html` (3,066 / 953 B), `styles.css` (2,334 / 906 B), `app.js` (6,249 / 1,802 B), `domain.js` (1,289 / 594 B), `api.js` (899 / 447 B). Notice that this is **unminified source code** served straight off disk, and it is still about 4.7 KB gzipped in total.
+- **React + Vite deployed files (raw / gzip-9):** `index.html` (388 / 271 B), `assets/index-DnYkROXQ.css` (1,934 / 820 B), `assets/index-BlAihWqb.js` (229,046 / 71,305 B).
 
 Even with no extra runtime libraries (no router, no Redux, no date library, no UI kit), this React + Vite implementation used **115 development/install packages, 38.7 MB across 2,273 files on disk, and about 25× more gzipped JavaScript** in the deployed artifact. Those are measurements of these two implementations and configurations, not fixed costs for every React or browser-native application.
 
@@ -1481,7 +1481,7 @@ Even with no extra runtime libraries (no router, no Redux, no date library, no U
 If you only stare at the bottom rows of that table, it looks like a blowout. Look closer at the middle rows, because they tell a much more interesting and honest story.
 
 **1. React took slightly *less* first-party code to write.**
-434 lines versus 457 lines, and virtually identical source bytes (13,804 B vs. 13,837 B). Why? Because JSX let us declare the table, badges, empty state, and controlled form directly from state. In the browser-native `app.js`, we had to write explicit imperative helpers (`renderBanner`, `renderSummary`, `renderTable`, `renderEditor`, `populateEditor`) and remember to call the right ones after every state transition.
+437 lines versus 457 lines, and virtually identical source bytes (13,839 B vs. 13,837 B). Why? Because JSX let us declare the table, badges, empty state, and controlled form directly from state. In the browser-native `app.js`, we had to write explicit imperative helpers (`renderBanner`, `renderSummary`, `renderTable`, `renderEditor`, `populateEditor`) and remember to call the right ones after every state transition.
 
 For a single screen like this, manual DOM rendering is completely manageable: just 230 lines of clear, readable JavaScript. Stretch that screen into a deeply interactive editor with twenty interdependent panels and live cross-filtering, and React's declarative rendering may save enough engineering effort to justify those 71 kilobytes. We haven't measured such an editor here.
 
@@ -1731,9 +1731,9 @@ Open your editor and build something. The web grew up. We get to build like it.
 
 ## Browser platform and web standards
 
-- MDN, [JavaScript modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) and [Import maps](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap) (Chapters 4–5).
+- MDN, [JavaScript modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) and [Import maps](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap) (Chapters 4–5).
 - MDN, [Web Components](https://developer.mozilla.org/en-US/docs/Web/API/Web_components) and [Constructable Stylesheets (`adoptedStyleSheets`)](https://developer.mozilla.org/en-US/docs/Web/API/Document/adoptedStyleSheets) (Chapters 4–5, 7).
-- MDN, [CSS Container Queries](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries) and [View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) (Chapter 4).
+- MDN, [CSS Container Queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries) and [View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) (Chapter 4).
 - MDN, [`Proxy`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) and [`Reflect`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Reflect) (Chapter 4).
 - MDN, [`EventTarget`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget) and [`AbortController`](https://developer.mozilla.org/en-US/docs/Web/API/AbortController) (Chapters 4, 6, 8).
 - MDN, [`Element.innerHTML`](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML) security considerations (Chapters 7, 9).

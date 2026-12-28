@@ -105,6 +105,9 @@ test('shared API server lists, filters, updates, and validates bookings', async 
     const htmlRes = await fetch(`${base}/`);
     assert.equal(htmlRes.status, 200);
     assert.match(await htmlRes.text(), /Venue Bookings/);
+
+    const traversalRes = await fetch(`${base}/..%2fserver.mjs`);
+    assert.equal(traversalRes.status, 403);
   } finally {
     await new Promise((r) => server.close(r));
   }

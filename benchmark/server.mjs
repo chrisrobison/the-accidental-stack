@@ -98,9 +98,18 @@ export function createAppServer({ staticDir }) {
     }
 
     // Serve static files safely within staticDir
-    const relPath = url.pathname === '/' ? 'index.html' : url.pathname.replace(/^\/+/, '');
-    const fullPath = path.resolve(staticDir, relPath);
-    if (!fullPath.startsWith(path.resolve(staticDir))) {
+    const baseDir = path.resolve(staticDir);
+    let decodedPath;
+    try {
+      decodedPath = decodeURIComponent(url.pathname);
+    } catch {
+      res.writeHead(400);
+      res.end('Bad request');
+      return;
+    }
+    const relPath = decodedPath === '/' ? 'index.html' : decodedPath.replace(/^\/+/, '');
+    const fullPath = path.resolve(baseDir, relPath);
+    if (fullPath !== baseDir && !fullPath.startsWith(baseDir + path.sep)) {
       res.writeHead(403);
       res.end('Forbidden');
       return;

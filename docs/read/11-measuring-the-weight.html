@@ -5,8 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chapter 11: Measuring the Weight · The Accidental Stack</title>
   <meta name="description" content="How Software Got Complicated and What We Can Do About It">
+  <meta property="og:type" content="article">
   <meta property="og:title" content="Chapter 11: Measuring the Weight · The Accidental Stack">
   <meta property="og:description" content="How Software Got Complicated and What We Can Do About It">
+  <meta property="og:url" content="https://chrisrobison.github.io/the-accidental-stack/read/11-measuring-the-weight.html">
+  <meta property="og:image" content="https://chrisrobison.github.io/the-accidental-stack/images/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chapter 11: Measuring the Weight · The Accidental Stack">
+  <meta name="twitter:description" content="How Software Got Complicated and What We Can Do About It">
+  <meta name="twitter:image" content="https://chrisrobison.github.io/the-accidental-stack/images/cover.png">
+  <link rel="canonical" href="https://chrisrobison.github.io/the-accidental-stack/read/11-measuring-the-weight.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f6b4f'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23fbfaf7'%3EA%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -67,7 +76,7 @@ the same HTTP server. Compressed sizes use gzip level 9 per deployed
 file.</p>
 <div class="table"><table>
 <thead>
-<tr>
+<tr class="header">
 <th>Metric</th>
 <th style="text-align: right;">Browser-Native</th>
 <th style="text-align: right;">React 19 + Vite 7</th>
@@ -75,76 +84,76 @@ file.</p>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>Clean <code>npm install</code> time</td>
 <td style="text-align: right;">0 ms</td>
-<td style="text-align: right;">12,344 ms (~12.3 s)</td>
+<td style="text-align: right;">11,660 ms (~11.7 s)</td>
 <td style="text-align: right;">N/A</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Installed packages (<code>package-lock.json</code>)</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">115</td>
 <td style="text-align: right;">+115 packages</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>node_modules</code> disk footprint</td>
 <td style="text-align: right;">0 B (0 files)</td>
 <td style="text-align: right;">38.7 MB (2,273 files)</td>
 <td style="text-align: right;">+38.7 MB</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Production build time (<code>vite build</code>)</td>
 <td style="text-align: right;">0 ms</td>
-<td style="text-align: right;">2,289 ms (~2.3 s)</td>
+<td style="text-align: right;">2,229 ms (~2.2 s)</td>
 <td style="text-align: right;">N/A</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>First-party source files</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">8 <em>(incl. config/entry)</em></td>
 <td style="text-align: right;">+3 files</td>
 </tr>
-<tr>
+<tr class="even">
 <td>First-party source lines</td>
 <td style="text-align: right;">457</td>
-<td style="text-align: right;">434</td>
-<td style="text-align: right;"><strong>-23 lines (React)</strong></td>
+<td style="text-align: right;">437</td>
+<td style="text-align: right;"><strong>-20 lines (React)</strong></td>
 </tr>
-<tr>
+<tr class="odd">
 <td>First-party source bytes</td>
 <td style="text-align: right;">13,837 B</td>
-<td style="text-align: right;">13,804 B</td>
+<td style="text-align: right;">13,839 B</td>
 <td style="text-align: right;">~equal</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Deployed files</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">3 <em>(bundled + hashed)</em></td>
 <td style="text-align: right;"><strong>-2 requests (React)</strong></td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Deployed total (raw)</td>
 <td style="text-align: right;">13,837 B</td>
-<td style="text-align: right;">231,359 B</td>
+<td style="text-align: right;">231,368 B</td>
 <td style="text-align: right;">16.7× larger</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Deployed total (gzip-9)</td>
 <td style="text-align: right;">4,702 B</td>
-<td style="text-align: right;">72,400 B</td>
+<td style="text-align: right;">72,396 B</td>
 <td style="text-align: right;">15.4× larger</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Deployed JS only (raw)</td>
 <td style="text-align: right;">8,437 B</td>
-<td style="text-align: right;">229,037 B</td>
+<td style="text-align: right;">229,046 B</td>
 <td style="text-align: right;">27.1× larger</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Deployed JS only (gzip-9)</td>
 <td style="text-align: right;">2,843 B</td>
-<td style="text-align: right;">71,307 B</td>
+<td style="text-align: right;">71,305 B</td>
 <td style="text-align: right;">25.1× larger</td>
 </tr>
 </tbody>
@@ -156,11 +165,11 @@ file.</p>
 / 906 B), <code>app.js</code> (6,249 / 1,802 B), <code>domain.js</code>
 (1,289 / 594 B), <code>api.js</code> (899 / 447 B). Notice that this is
 <strong>unminified source code</strong> served straight off disk, and it
-is still under 4.7 KB gzipped in total.</li>
+is still about 4.7 KB gzipped in total.</li>
 <li><strong>React + Vite deployed files (raw / gzip-9):</strong>
-<code>index.html</code> (388 / 273 B),
+<code>index.html</code> (388 / 271 B),
 <code>assets/index-DnYkROXQ.css</code> (1,934 / 820 B),
-<code>assets/index-CAQUZaZk.js</code> (229,037 / 71,307 B).</li>
+<code>assets/index-BlAihWqb.js</code> (229,046 / 71,305 B).</li>
 </ul>
 <p>Even with no extra runtime libraries (no router, no Redux, no date
 library, no UI kit), this React + Vite implementation used <strong>115
@@ -174,8 +183,8 @@ parts too</h2>
 blowout. Look closer at the middle rows, because they tell a much more
 interesting and honest story.</p>
 <p><strong>1. React took slightly <em>less</em> first-party code to
-write.</strong> 434 lines versus 457 lines, and virtually identical
-source bytes (13,804 B vs. 13,837 B). Why? Because JSX let us declare
+write.</strong> 437 lines versus 457 lines, and virtually identical
+source bytes (13,839 B vs. 13,837 B). Why? Because JSX let us declare
 the table, badges, empty state, and controlled form directly from state.
 In the browser-native <code>app.js</code>, we had to write explicit
 imperative helpers (<code>renderBanner</code>,
@@ -214,39 +223,39 @@ across six distinct categories and never collapse them into one fake
 score:</p>
 <div class="table"><table>
 <thead>
-<tr>
+<tr class="header">
 <th>Category</th>
 <th>What to measure</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><strong>Setup</strong></td>
 <td>Clean-checkout install time, disk footprint, required
 runtime/tooling versions</td>
 </tr>
-<tr>
+<tr class="even">
 <td><strong>Artifact</strong></td>
 <td>Deployed file count, compressed JS and total transfer bytes,
 cacheability</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><strong>Runtime</strong></td>
 <td>Cold vs. warm load in DevTools, network waterfall, interaction
 latency under realistic data</td>
 </tr>
-<tr>
+<tr class="even">
 <td><strong>Correctness</strong></td>
 <td>Shared acceptance tests, keyboard navigation, and behavior under
 broken networks or out-of-order responses</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><strong>Maintenance</strong></td>
 <td>Time and friction for a second engineer to add a new requirement
 (e.g., adding a cancellation reason across filter, editor, API, and
 summary)</td>
 </tr>
-<tr>
+<tr class="even">
 <td><strong>Longevity</strong></td>
 <td>Open the repo again in a year. Does it still run on today's machine
 without an afternoon of dependency surgery?</td>
