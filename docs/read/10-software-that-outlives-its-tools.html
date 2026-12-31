@@ -60,10 +60,10 @@ slowness is a superpower. URLs, HTTP, semantic HTML, CSS, ES modules,
 JSON, and standard DOM events don't belong to one company. Dozens of
 implementations and billions of pages depend on them continuing to work.
 Building your boundaries out of standards doesn't guarantee immortality,
-yet it shifts the odds dramatically in your favor.</p>
+yet it shifts the odds strongly in your favor.</p>
 <h2 id="keep-the-data-readable-after-the-app-is-gone">Keep the data
 readable after the app is gone</h2>
-<p>Ask one brutal question about anything you build: <strong>if this
+<p>Ask one blunt question about anything you build: <strong>if this
 application disappears tomorrow, what happens to the user's
 work?</strong></p>
 <p>For creative tools and business systems alike, the data almost always
@@ -72,8 +72,8 @@ music, customer records, and financial ledgers shouldn't be trapped
 inside an undocumented binary blob or a framework's private serialized
 store.</p>
 <p>That's why I love human-readable text formats wherever they fit:
-JSON, plain text, declarative timeline specs (which we'll look at in Qew
-Studio in Chapter 12). Binary formats obviously win for images, audio,
+JSON, plain text, and declarative timeline specs like the one in Qew
+Studio (Chapter 12). Binary formats obviously win for images, audio,
 video, and high-volume datasets. Wherever humans create, inspect,
 version-control, or migrate work, keep the canonical representation
 clean, documented, and independent of today's editor.</p>
@@ -92,11 +92,11 @@ caused headaches. Still, they gave users something rare: the ability to
 pick a different client without abandoning their data or their
 network.</p>
 <p>Application architecture faces the same trade-off on a smaller scale.
-Adopting a slick, all-encompassing framework or proprietary cloud
-platform can feel effortless on day one, right up until you realize
-every component, route, query, and test is written in its private
-dialect. Sometimes that convenience is a great bargain. Just never sign
-away portability by accident.</p>
+Adopting an all-encompassing framework or proprietary cloud platform can
+feel effortless on day one, right up until you realize every component,
+route, query, and test is written in its private dialect. Sometimes that
+convenience is worth the lock-in. Just never sign away portability by
+accident.</p>
 <h2 id="build-for-the-engineer-five-years-from-now">Build for the
 engineer five years from now</h2>
 <p>Picture a stranger cloning your repo on a quiet Tuesday afternoon.
@@ -111,7 +111,7 @@ written more documentation than is strictly healthy). Leave behind a few
 small artifacts:</p>
 <ul>
 <li>A concise README with exact local setup and run commands.</li>
-<li>Pinned, verifiable references (or vendored copies) for external
+<li>Pinned, verifiable references or vendored copies for external
 dependencies.</li>
 <li>Documented data formats, schemas, and migration scripts.</li>
 <li>Fast tests covering core business rules without live external
@@ -127,24 +127,22 @@ the day you or someone else has to touch the code years later.</p>
 internals freely; protect public contracts</h2>
 <p>Longevity depends on knowing <em>where</em> change is cheap and
 <em>where</em> change hurts others.</p>
-<p>Inside a component or behind a service boundary, refactor ruthlessly:
+<p>Inside a component or behind a service boundary, refactor freely:
 swap a rendering technique, tune a SQL index, replace a vendored helper
-behind an adapter. At your public boundaries (HTTP APIs, saved file
-formats, published custom element events, database exports), move
-carefully: prefer additive changes, version breaking transitions
-explicitly, and give consumers a clear migration path.</p>
+behind an adapter. At your public boundaries, move carefully: keep HTTP
+APIs, saved file formats, published custom element events, and database
+exports additive where you can, version breaking transitions explicitly,
+and give consumers a clear migration path.</p>
 <h2 id="the-right-to-walk-away">The right to walk away</h2>
-<p>When you evaluate any tool, framework, or platform, the most
-underrated question isn't <em>"How fast can I start using this?"</em>
-It's <strong>"How hard is it to stop using this?"</strong></p>
+<p>When you evaluate any tool, framework, or platform, ask <strong>"How
+hard is it to stop using this?"</strong> right alongside <em>"How fast
+can I start?"</em></p>
 <p>Can you export your data cleanly? Can you replace one piece without
 rewriting the rest? Can you self-host if pricing changes? Can you read
 the code that runs in production?</p>
 <p>Everything in Parts I through III comes down to that kind of
-engineering freedom. A framework can be part of a long-lived system when
-its boundaries are clear and the cost of change is understood. Any
-architecture sounds clean until you measure what it weighs and build
-non-trivial applications with it.</p>
+engineering freedom. Still, any architecture sounds clean on paper until
+you measure what it weighs and build real applications with it.</p>
 <p>That brings us to Part IV: prove it.</p>
 </article>
 <nav class="pager" aria-label="Chapters"><a rel="prev" href="09-complexity-on-demand.html">← Chapter 9: Complexity on Demand</a><a rel="next" href="11-measuring-the-weight.html">Chapter 11: Measuring the Weight →</a></nav>

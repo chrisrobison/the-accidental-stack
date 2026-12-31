@@ -65,15 +65,13 @@ Three habits keep a bus clean:
 
 1. **Name topics after concrete domain facts, never vague verbs.** Topics named `update`, `change`, `ready`, or `data` turn your trace log into a séance. Use specific, scoped names like `booking.saved`, `booking.cancelled`, `filters.date-range.changed`, or `door.count.updated`.
 2. **Document every topic contract in one place.** Write down who publishes it, the exact payload shape, and whether it announces a fact that already happened (`booking.saved`) or requests an action (`booking.save.requested`).
-3. **Add a development tracer early.** A five-line wrapper in `publish()` that logs topic, timestamp, and caller in dev mode saves hours of blind hunting and immediately exposes accidental feedback loops where Component A triggers Component B, which re-publishes right back to Component A. (Just keep sensitive payloads out of production logs.)
+3. **Add a development tracer early.** A five-line wrapper in `publish()` that logs topic, timestamp, and caller in dev mode saves hours of blind hunting and immediately exposes accidental feedback loops where Component A triggers Component B, which re-publishes right back to Component A. Keep sensitive payloads out of production logs.
 
 ### Events are notifications, not a database
 
 A common trap with pub/sub UIs is assuming every component was already mounted when the last message went by. What happens when a user switches tabs and mounts a fresh `<booking-detail>` element *after* `booking.saved` already fired?
 
-Events tell you something *changed*; they are not your system of record.
-
-A clean pattern is keeping authoritative state in a backend or a dedicated client state service, and using the bus for invalidation and snapshots. When a new component connects, it asks the service for its current snapshot (or receives it via property, or reads a retained topic if your bus supports retained messages), and then subscribes to future updates.
+Events tell you something *changed*; they are not your system of record. Keep authoritative state in a backend or a dedicated client state service, and use the bus for invalidation and snapshots. When a new component connects, it asks the service for its current snapshot (or receives it via property, or reads a retained topic if your bus supports retained messages), and then subscribes to future updates.
 
 And never rely on a fire-and-forget bus event to guarantee a critical side effect like charging a credit card or finalizing a settlement. The service owning that operation enforces the business guarantees with the backend; the bus just tells the rest of the UI once the result is confirmed.
 
@@ -81,7 +79,7 @@ And never rely on a fire-and-forget bus event to guarantee a critical side effec
 
 Web Components get mounted, moved, and detached from the DOM all the time. If `connectedCallback()` subscribes to a topic and `disconnectedCallback()` forgets to unsubscribe, you've just created a memory leak and ghost handlers firing on dead elements.
 
-`AbortController` makes cleanup dead simple:
+`AbortController` makes cleanup straightforward:
 
 ```js
 connectedCallback() {
@@ -104,8 +102,6 @@ One `abort()` tears down every listener wired to that signal. Just remember that
 
 ### Know when *not* to use the bus
 
-A bus isn't the right hammer for every nail. A framework's built-in state and communication conventions may be more useful when most of the application already works within that framework.
-
-If function A needs an immediate return value from function B, call function B. If a parent component wants to pass a title or theme to its direct child, use an attribute or property. If a button needs to notify its immediate parent form, a normal bubbling DOM event is clearer and more standard.
+A bus isn't the right hammer for every nail. If function A needs an immediate return value from function B, call function B. If a parent component wants to pass a title or theme to its direct child, use an attribute or property. If a button needs to notify its immediate parent form, a normal bubbling DOM event is clearer and more standard.
 
 Reach for a shared bus when multiple independent parts of the screen care about the same domain events and shouldn't be wired directly to each other. Just like the CAN bus under my dashboard, it shines when you want a system that keeps working and stays open to new capabilities long after the original parts were bolted in.

@@ -2,23 +2,23 @@
 
 I have a weakness for making machines that make things. I've designed and built 3D printers (both FDM and SLA), put together a laser cutter and engraver, and built a delta rig with a swappable toolhead that can take an extruder, a Dremel, or whatever else the job calls for.
 
-That puts me in a slightly awkward spot when I criticize software engineers for building elaborate machinery. I get the appeal completely. Building machinery is fun.
+That puts me in a slightly awkward spot when I criticize software engineers for building elaborate contraptions. I get the appeal completely. Building machines is fun.
 
-The difference is whether the machine is the point. Designing a delta rig with interchangeable toolheads is a great engineering project in its own right. Designing one because you needed to replace a single cracked plastic knob is a different conversation.
+It comes down to whether the machine is the point. Designing a delta rig with interchangeable toolheads is a great engineering project on its own. Designing one because you needed to replace a single cracked plastic knob is a different conversation.
 
-In software, we blur that line constantly. We need a clear way to tell when our tooling is serving the work and when it has quietly become the work.
+In software, we blur that line constantly. You need a way to tell when tooling is serving the work and when it has turned into the work.
 
 ### Two kinds of complexity
 
 Every software problem brings unavoidable difficulty with it. A food-ordering platform has to track menus, store hours, modifiers, delivery zones, payment failures, and restaurants that run out of ingredients mid-rush. A media editor has to coordinate timelines, assets, and frame-accurate rendering. You can't install a smarter JavaScript library and make those rules disappear. That's *essential complexity*. It exists because the real world is messy.
 
-Everything else you bring to the table (frameworks, transpilers, package managers, orchestration scripts, deployment pipelines, and the rules required to keep them talking to each other) is *incidental complexity*.
+Everything else you bring to the table is *incidental complexity*: frameworks, transpilers, package managers, orchestration scripts, deployment pipelines, and the glue required to keep them talking to each other.
 
-Back at the original Food.com in 1998, we ran the food-ordering app on WebObjects. The ordering domain had plenty of essential complexity on its own, yet a huge chunk of our energy went into fighting the environment around it: getting a growing team of developers onboarded into preconfigured workspaces with all the right tools and services wired up, while still making each developer's workspace easy to reach and share in-house. Because of the way WebObjects served applications, the incidental machinery around development constantly got in the way of doing the development.
+Back at the original Food.com in 1998, we ran the food-ordering app on WebObjects. The ordering domain had plenty of essential complexity on its own, yet a huge chunk of our energy went into fighting the environment around it: getting a growing team of developers onboarded into preconfigured workspaces with all the right tools and services wired up, while still making each developer's workspace easy to reach and share in-house. Because of the way WebObjects served applications, the incidental setup around development constantly got in the way of doing the development.
 
 Incidental complexity isn't automatically bad. A good database carries an enormous amount of internal complexity so your application doesn't have to invent crash recovery or transaction isolation. A solid framework can save you from a worse mess elsewhere.
 
-The distinction that matters is between a **complexity bargain** and a **complexity transfer**:
+The useful split is between a **complexity bargain** and a **complexity transfer**:
 
 - A **complexity bargain** costs less than the problem it eliminates. On a recent contract building a crypto finance app, I chose React Native without hesitation. The app had to ship on both iOS and Android, and maintaining two separate native codebases and keeping their features in lockstep would have been far heavier than taking on React Native. That was a good trade.
 - A **complexity transfer** moves the hard part into a different layer without making the whole system easier to understand, run, or change. You didn't shrink the problem; you just hid it behind more config.
@@ -37,7 +37,7 @@ To smoke out hidden costs, I look at complexity across five dimensions:
 |---|---|
 | **Domain** | How many real-world rules and edge cases must the software model? |
 | **Code** | How hard is it to trace a feature from input to outcome? |
-| **Tooling** | How much machinery is required just to edit, test, and run it? |
+| **Tooling** | How much setup is required just to edit, test, and run it? |
 | **Operations** | How hard is it to deploy, monitor, debug, and roll back? |
 | **Organization** | How much coordination and specialized knowledge does this architecture demand? |
 

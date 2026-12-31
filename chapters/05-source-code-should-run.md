@@ -182,7 +182,7 @@ With a few lines in `styles.css` for page typography and spacing, you have an en
 
 ### Serving it locally (no magic dev server required)
 
-Native ES modules enforce standard CORS and MIME-type rules, so you'll generally serve modular apps over HTTP rather than double-clicking `index.html` off the filesystem.
+Native ES modules enforce standard CORS and MIME-type rules, so you'll generally serve modular apps over HTTP instead of double-clicking `index.html` off the filesystem.
 
 That still requires zero frontend build tooling. I keep **Apache** running locally on my machine: save a file in Vim, refresh the browser, done. If you don't run Apache, nginx, Caddy, or a one-liner like `python3 -m http.server 8080 --bind 127.0.0.1` works just as well.
 
@@ -190,7 +190,7 @@ A static HTTP server sending files off disk is fundamentally different from a co
 
 ### Try from a CDN, then vendor what sticks
 
-Native modules import relative paths cleanly out of the box. When you want a named module specifier instead of hardcoded paths scattered across twenty files, the browser gives you **import maps**:
+Native modules import relative paths cleanly without any setup. When you want a named module specifier instead of hardcoded paths scattered across twenty files, the browser gives you **import maps**:
 
 ```html
 <script type="importmap">
@@ -207,13 +207,13 @@ Native modules import relative paths cleanly out of the box. When you want a nam
 
 When I'm experimenting with an external browser-ready module, my workflow is simple: **first pull it in from a CDN** to see if it's worth keeping. If I'm still using it once the feature settles down, **I vendor a pinned local copy** into `./vendor/` and update the one line in the import map.
 
-Why bother vendoring? Because a remote CDN URL is a live runtime dependency. CDNs go down, change URL schemes, get bought, or become supply-chain targets. A pinned file sitting right inside your repo means your app still works five years from now without asking permission from a third-party server. (And remember: copying a library into `./vendor/` doesn't make it "zero-dependency"; you still own keeping track of security updates for it. You've just eliminated the toolchain and network fragility around loading it.)
+Why bother vendoring? Because a remote CDN URL is a live runtime dependency. CDNs go down, change URL schemes, get bought, or become supply-chain targets. A pinned file sitting right inside your repo means your app still works five years from now without asking permission from a third-party server. Copying a library into `./vendor/` doesn't make it "zero-dependency," of course; you still own keeping track of security updates for it. You've simply eliminated the toolchain and network fragility around loading it.
 
 ### Plain JavaScript, Vim, and optional type checks
 
 Static type checking catches bugs on large teams and makes big refactors safer. What drives me crazy is turning a type checker into a mandatory compile step for code that is 95 percent plain JavaScript.
 
-Personally, I live in Vim rather than a heavyweight IDE, so I write plain JavaScript day to day. I still try to write clean JSDoc comments to document function shapes and contracts for the next human reading the file, even if I'm not staring at IDE hover tooltips all afternoon.
+Personally, I live in Vim instead of a heavyweight IDE, so I write plain JavaScript day to day. I still write JSDoc comments to document function shapes and contracts for the next human reading the file, even if I'm not staring at IDE hover tooltips all afternoon.
 
 If you *are* on a team that wants TypeScript's type checking without giving up directly runnable JavaScript, there's a pragmatic middle ground: annotate public boundaries with JSDoc, add `// @ts-check`, and run `tsc --noEmit --allowJs --checkJs` in CI:
 
@@ -241,14 +241,14 @@ The checker validates your types; the browser ignores the comments and runs the 
 
 Keeping development no-build doesn't forbid you from running a build step for production when measurements justify it.
 
-For small-to-medium apps, HTTP/2 or HTTP/3 with gzip or Brotli compression and sane cache headers is often plenty fast as-is. If you end up with hundreds of tiny modules creating a measurable request waterfall on slow connections, bundle or preload them. If you want content-hashed asset filenames for aggressive long-term caching, generate them at deploy time. Several of my own projects ship a single-file built artifact for distribution while keeping day-to-day development completely build-free.
+For small-to-medium apps, HTTP/2 or HTTP/3 with gzip or Brotli compression and sane cache headers is often plenty fast as-is. If you end up with hundreds of tiny modules creating a measurable request waterfall on slow connections, bundle or preload them. If you want content-hashed asset filenames for long-term caching, generate them at deploy time. Several of my own projects ship a single-file built artifact for distribution while keeping day-to-day development completely build-free.
 
 Two operational rules apply either way:
 1. **Test what you deploy**, not just your local source tree.
-2. **Never set indefinite `immutable` caching on unversioned URLs**, and be ruthless about testing Service Worker updates so users don't get stuck mixing old and new modules across a release.
+2. **Never set indefinite `immutable` caching on unversioned URLs**, and test Service Worker updates carefully so users don't get stuck mixing old and new modules across a release.
 
 ### Budget for verification
 
-A compilation pipeline and a verification pipeline are separate choices. If you can dispense with the former, spend the saved effort on the latter: fast unit tests for pure domain modules, real browser tests that exercise clicks and keyboard navigation, accessibility checks, and performance traces. A framework's test ecosystem or compile-time checks may also be worth adopting, depending on the project.
+A compilation pipeline and a verification pipeline are separate choices. If you dispense with the first, spend the saved effort on the second: fast unit tests for pure domain modules, real browser tests that exercise clicks and keyboard navigation, and performance traces.
 
 Some of those test tools will live in `devDependencies` with their own configs. That's fine. They run in your verification pipeline, not inside your user's browser, and they never stop someone from cloning the repo, serving the folder, and reading the exact code that executes.

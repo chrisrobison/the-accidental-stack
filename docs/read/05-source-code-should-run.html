@@ -205,8 +205,8 @@ underneath. No bundler. No transpiler. No <code>package.json</code>.</p>
 <h2 id="serving-it-locally-no-magic-dev-server-required">Serving it
 locally (no magic dev server required)</h2>
 <p>Native ES modules enforce standard CORS and MIME-type rules, so
-you'll generally serve modular apps over HTTP rather than
-double-clicking <code>index.html</code> off the filesystem.</p>
+you'll generally serve modular apps over HTTP instead of double-clicking
+<code>index.html</code> off the filesystem.</p>
 <p>That still requires zero frontend build tooling. I keep
 <strong>Apache</strong> running locally on my machine: save a file in
 Vim, refresh the browser, done. If you don't run Apache, nginx, Caddy,
@@ -221,8 +221,8 @@ avoid is making a build pipeline a permanent prerequisite for running my
 source code.</p>
 <h2 id="try-from-a-cdn-then-vendor-what-sticks">Try from a CDN, then
 vendor what sticks</h2>
-<p>Native modules import relative paths cleanly out of the box. When you
-want a named module specifier instead of hardcoded paths scattered
+<p>Native modules import relative paths cleanly without any setup. When
+you want a named module specifier instead of hardcoded paths scattered
 across twenty files, the browser gives you <strong>import
 maps</strong>:</p>
 <pre class="html"><code>&lt;script type=&quot;importmap&quot;&gt;
@@ -244,19 +244,19 @@ down, <strong>I vendor a pinned local copy</strong> into
 dependency. CDNs go down, change URL schemes, get bought, or become
 supply-chain targets. A pinned file sitting right inside your repo means
 your app still works five years from now without asking permission from
-a third-party server. (And remember: copying a library into
-<code>./vendor/</code> doesn't make it "zero-dependency"; you still own
-keeping track of security updates for it. You've just eliminated the
-toolchain and network fragility around loading it.)</p>
+a third-party server. Copying a library into <code>./vendor/</code>
+doesn't make it "zero-dependency," of course; you still own keeping
+track of security updates for it. You've simply eliminated the toolchain
+and network fragility around loading it.</p>
 <h2 id="plain-javascript-vim-and-optional-type-checks">Plain JavaScript,
 Vim, and optional type checks</h2>
 <p>Static type checking catches bugs on large teams and makes big
 refactors safer. What drives me crazy is turning a type checker into a
 mandatory compile step for code that is 95 percent plain JavaScript.</p>
-<p>Personally, I live in Vim rather than a heavyweight IDE, so I write
-plain JavaScript day to day. I still try to write clean JSDoc comments
-to document function shapes and contracts for the next human reading the
-file, even if I'm not staring at IDE hover tooltips all afternoon.</p>
+<p>Personally, I live in Vim instead of a heavyweight IDE, so I write
+plain JavaScript day to day. I still write JSDoc comments to document
+function shapes and contracts for the next human reading the file, even
+if I'm not staring at IDE hover tooltips all afternoon.</p>
 <p>If you <em>are</em> on a team that wants TypeScript's type checking
 without giving up directly runnable JavaScript, there's a pragmatic
 middle ground: annotate public boundaries with JSDoc, add
@@ -289,26 +289,23 @@ step for production when measurements justify it.</p>
 compression and sane cache headers is often plenty fast as-is. If you
 end up with hundreds of tiny modules creating a measurable request
 waterfall on slow connections, bundle or preload them. If you want
-content-hashed asset filenames for aggressive long-term caching,
-generate them at deploy time. Several of my own projects ship a
-single-file built artifact for distribution while keeping day-to-day
-development completely build-free.</p>
+content-hashed asset filenames for long-term caching, generate them at
+deploy time. Several of my own projects ship a single-file built
+artifact for distribution while keeping day-to-day development
+completely build-free.</p>
 <p>Two operational rules apply either way:</p>
 <ol type="1">
 <li><strong>Test what you deploy</strong>, not just your local source
 tree.</li>
 <li><strong>Never set indefinite <code>immutable</code> caching on
-unversioned URLs</strong>, and be ruthless about testing Service Worker
-updates so users don't get stuck mixing old and new modules across a
-release.</li>
+unversioned URLs</strong>, and test Service Worker updates carefully so
+users don't get stuck mixing old and new modules across a release.</li>
 </ol>
 <h2 id="budget-for-verification">Budget for verification</h2>
 <p>A compilation pipeline and a verification pipeline are separate
-choices. If you can dispense with the former, spend the saved effort on
-the latter: fast unit tests for pure domain modules, real browser tests
-that exercise clicks and keyboard navigation, accessibility checks, and
-performance traces. A framework's test ecosystem or compile-time checks
-may also be worth adopting, depending on the project.</p>
+choices. If you dispense with the first, spend the saved effort on the
+second: fast unit tests for pure domain modules, real browser tests that
+exercise clicks and keyboard navigation, and performance traces.</p>
 <p>Some of those test tools will live in <code>devDependencies</code>
 with their own configs. That's fine. They run in your verification
 pipeline, not inside your user's browser, and they never stop someone

@@ -23,19 +23,18 @@
 <main>
 <article>
 <p class="kicker">Part III: Composing Software</p><h1>Chapter 7: Small Pieces, Loosely Coupled</h1>
-<p>Everybody in software claims to love modularity. The hard part is
-drawing the boundaries in the right places.</p>
-<p>Splitting a ten-thousand-line app into a hundred files doesn't
-automatically make it modular. If forty of those files mutate the same
-shared state object, depend on mysterious initialization order, and
-can't be tested without booting the entire application, you haven't
-built a modular system. You've just spread a monolith across more
+<p>Everybody in software claims to love modularity, yet drawing
+boundaries in the right places is where projects go wrong.</p>
+<p>Splitting a ten-thousand-line app into a hundred files doesn't make
+it modular. If forty of those files mutate the same shared state object,
+depend on mysterious initialization order, and can't be tested without
+booting the whole app, you've only spread a monolith across more
 folders.</p>
 <p>A component earns its boundary when it has one recognizable job, a
 clear public contract, and enough independence that you can understand
 it or rip it out and replace it without rewriting the neighbors around
-it. That is equally true of a native custom element, a React component,
-or a server-rendered template.</p>
+it. That holds for a native custom element, a React component, or a
+server-rendered template.</p>
 <h2 id="separate-the-domain-from-the-dom">Separate the domain from the
 DOM</h2>
 <p>Take a live-venue schedule showing a sound engineer's upcoming shows.
@@ -43,9 +42,9 @@ A <code>&lt;show-list&gt;</code> component might accept a list of show
 summaries, render them cleanly, and emit an event when the user picks
 one. It shouldn't know or care whether picking a show opens an editor,
 loads a stage plot, or triggers a print sheet.</p>
-<p>Notice the line being drawn there: the <em>component</em> renders
-shows and reports user intent. It does <strong>not</strong> own the
-authoritative show data, the pricing rules, or the conflict checks.</p>
+<p>Here the <em>component</em> renders shows and reports user intent; it
+does <strong>not</strong> own the authoritative show data, the pricing
+rules, or the conflict checks.</p>
 <p>One of the fastest ways a component-based app turns ugly is stuffing
 everything into UI components simply because components are convenient
 buckets. Business rules, <code>fetch</code> calls, caching, state
@@ -122,13 +121,13 @@ and a standard <code>CustomEvent</code> when the user acts on it:</p>
 }
 
 customElements.define(&#39;event-summary&#39;, EventSummary);</code></pre>
-<p>A few small details here do heavy lifting:</p>
+<p>Three small details matter here:</p>
 <ul>
 <li>Untrusted strings go into <code>textContent</code>, never
 interpolated into <code>innerHTML</code>.</li>
 <li>Interaction relies on a native
 <code>&lt;button type="button"&gt;</code>, so keyboard focus and
-activation work out of the box.</li>
+activation work by default.</li>
 <li>Callers listen for <code>event-select</code> without reaching into
 the shadow tree or knowing anything about the internal markup.</li>
 </ul>
@@ -164,8 +163,8 @@ building an undocumented mini-framework instead of a component.</p>
 kitchen-sink components</h2>
 <p>Resist the urge to build one universal
 <code>&lt;super-dashboard&gt;</code> element configured by a 300-line
-JSON schema. Small, focused elements composed in plain HTML are
-dramatically easier to read, test, and rearrange:</p>
+JSON schema. Small, focused elements composed in plain HTML are much
+easier to read, test, and rearrange:</p>
 <pre class="html"><code>&lt;venue-dashboard&gt;
   &lt;date-range-filter&gt;&lt;/date-range-filter&gt;
   &lt;door-counter capacity=&quot;250&quot;&gt;&lt;/door-counter&gt;

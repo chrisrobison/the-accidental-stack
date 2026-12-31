@@ -18,15 +18,15 @@ You can't freeze the world around your software. Operating systems tighten secur
 
 A single vendor's library or runtime lives on that vendor's roadmap. When priorities shift, Flash gets retired, or a framework drops a major version and rewrites its mental model, everyone downstream pays the bill.
 
-Web standards move slowly, sometimes frustratingly slowly, and that slowness is a superpower. URLs, HTTP, semantic HTML, CSS, ES modules, JSON, and standard DOM events don't belong to one company. Dozens of implementations and billions of pages depend on them continuing to work. Building your boundaries out of standards doesn't guarantee immortality, yet it shifts the odds dramatically in your favor.
+Web standards move slowly, sometimes frustratingly slowly, and that slowness is a superpower. URLs, HTTP, semantic HTML, CSS, ES modules, JSON, and standard DOM events don't belong to one company. Dozens of implementations and billions of pages depend on them continuing to work. Building your boundaries out of standards doesn't guarantee immortality, yet it shifts the odds strongly in your favor.
 
 ### Keep the data readable after the app is gone
 
-Ask one brutal question about anything you build: **if this application disappears tomorrow, what happens to the user's work?**
+Ask one blunt question about anything you build: **if this application disappears tomorrow, what happens to the user's work?**
 
 For creative tools and business systems alike, the data almost always matters longer than the UI wrapped around it. Documents, timelines, music, customer records, and financial ledgers shouldn't be trapped inside an undocumented binary blob or a framework's private serialized store.
 
-That's why I love human-readable text formats wherever they fit: JSON, plain text, declarative timeline specs (which we'll look at in Qew Studio in Chapter 12). Binary formats obviously win for images, audio, video, and high-volume datasets. Wherever humans create, inspect, version-control, or migrate work, keep the canonical representation clean, documented, and independent of today's editor.
+That's why I love human-readable text formats wherever they fit: JSON, plain text, and declarative timeline specs like the one in Qew Studio (Chapter 12). Binary formats obviously win for images, audio, video, and high-volume datasets. Wherever humans create, inspect, version-control, or migrate work, keep the canonical representation clean, documented, and independent of today's editor.
 
 For database-backed systems, treat **clean data export** as a first-class feature, not an afterthought. A documented schema and portable JSON or CSV export respect the people trusting your software with their work.
 
@@ -36,7 +36,7 @@ If you used the web in the 1990s and 2000s, you remember how normal it was for d
 
 None of those protocols were utopias; spam, moderation, and rough UX caused headaches. Still, they gave users something rare: the ability to pick a different client without abandoning their data or their network.
 
-Application architecture faces the same trade-off on a smaller scale. Adopting a slick, all-encompassing framework or proprietary cloud platform can feel effortless on day one, right up until you realize every component, route, query, and test is written in its private dialect. Sometimes that convenience is a great bargain. Just never sign away portability by accident.
+Application architecture faces the same trade-off on a smaller scale. Adopting an all-encompassing framework or proprietary cloud platform can feel effortless on day one, right up until you realize every component, route, query, and test is written in its private dialect. Sometimes that convenience is worth the lock-in. Just never sign away portability by accident.
 
 ### Build for the engineer five years from now
 
@@ -47,7 +47,7 @@ Can they figure out how to run it in five minutes? Can they tell which interface
 You don't need a 400-page wiki (and I say that as someone who has written more documentation than is strictly healthy). Leave behind a few small artifacts:
 
 - A concise README with exact local setup and run commands.
-- Pinned, verifiable references (or vendored copies) for external dependencies.
+- Pinned, verifiable references or vendored copies for external dependencies.
 - Documented data formats, schemas, and migration scripts.
 - Fast tests covering core business rules without live external dependencies.
 - A repeatable deployment and rollback procedure.
@@ -60,14 +60,14 @@ None of those require a heavy stack, and every single one pays off the day you o
 
 Longevity depends on knowing *where* change is cheap and *where* change hurts others.
 
-Inside a component or behind a service boundary, refactor ruthlessly: swap a rendering technique, tune a SQL index, replace a vendored helper behind an adapter. At your public boundaries (HTTP APIs, saved file formats, published custom element events, database exports), move carefully: prefer additive changes, version breaking transitions explicitly, and give consumers a clear migration path.
+Inside a component or behind a service boundary, refactor freely: swap a rendering technique, tune a SQL index, replace a vendored helper behind an adapter. At your public boundaries, move carefully: keep HTTP APIs, saved file formats, published custom element events, and database exports additive where you can, version breaking transitions explicitly, and give consumers a clear migration path.
 
 ### The right to walk away
 
-When you evaluate any tool, framework, or platform, the most underrated question isn't *"How fast can I start using this?"* It's **"How hard is it to stop using this?"**
+When you evaluate any tool, framework, or platform, ask **"How hard is it to stop using this?"** right alongside *"How fast can I start?"*
 
 Can you export your data cleanly? Can you replace one piece without rewriting the rest? Can you self-host if pricing changes? Can you read the code that runs in production?
 
-Everything in Parts I through III comes down to that kind of engineering freedom. A framework can be part of a long-lived system when its boundaries are clear and the cost of change is understood. Any architecture sounds clean until you measure what it weighs and build non-trivial applications with it.
+Everything in Parts I through III comes down to that kind of engineering freedom. Still, any architecture sounds clean on paper until you measure what it weighs and build real applications with it.
 
 That brings us to Part IV: prove it.

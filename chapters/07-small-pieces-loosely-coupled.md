@@ -2,17 +2,17 @@
 
 ## Chapter 7: Small Pieces, Loosely Coupled
 
-Everybody in software claims to love modularity. The hard part is drawing the boundaries in the right places.
+Everybody in software claims to love modularity, yet drawing boundaries in the right places is where projects go wrong.
 
-Splitting a ten-thousand-line app into a hundred files doesn't automatically make it modular. If forty of those files mutate the same shared state object, depend on mysterious initialization order, and can't be tested without booting the entire application, you haven't built a modular system. You've just spread a monolith across more folders.
+Splitting a ten-thousand-line app into a hundred files doesn't make it modular. If forty of those files mutate the same shared state object, depend on mysterious initialization order, and can't be tested without booting the whole app, you've only spread a monolith across more folders.
 
-A component earns its boundary when it has one recognizable job, a clear public contract, and enough independence that you can understand it or rip it out and replace it without rewriting the neighbors around it. That is equally true of a native custom element, a React component, or a server-rendered template.
+A component earns its boundary when it has one recognizable job, a clear public contract, and enough independence that you can understand it or rip it out and replace it without rewriting the neighbors around it. That holds for a native custom element, a React component, or a server-rendered template.
 
 ### Separate the domain from the DOM
 
 Take a live-venue schedule showing a sound engineer's upcoming shows. A `<show-list>` component might accept a list of show summaries, render them cleanly, and emit an event when the user picks one. It shouldn't know or care whether picking a show opens an editor, loads a stage plot, or triggers a print sheet.
 
-Notice the line being drawn there: the *component* renders shows and reports user intent. It does **not** own the authoritative show data, the pricing rules, or the conflict checks.
+Here the *component* renders shows and reports user intent; it does **not** own the authoritative show data, the pricing rules, or the conflict checks.
 
 One of the fastest ways a component-based app turns ugly is stuffing everything into UI components simply because components are convenient buckets. Business rules, `fetch` calls, caching, state coordination, and formatting all pile into the same element class until you find yourself instantiating a DOM node just to calculate a settlement total.
 
@@ -91,9 +91,9 @@ export class EventSummary extends HTMLElement {
 customElements.define('event-summary', EventSummary);
 ```
 
-A few small details here do heavy lifting:
+Three small details matter here:
 - Untrusted strings go into `textContent`, never interpolated into `innerHTML`.
-- Interaction relies on a native `<button type="button">`, so keyboard focus and activation work out of the box.
+- Interaction relies on a native `<button type="button">`, so keyboard focus and activation work by default.
 - Callers listen for `event-select` without reaching into the shadow tree or knowing anything about the internal markup.
 
 If you later swap the internal rendering to a `<template>`, add Constructable Stylesheets, or even pull in a tiny rendering helper inside that one component, nothing outside `<event-summary>` breaks because the DOM contract stayed stable.
@@ -112,7 +112,7 @@ When a component starts accumulating twenty-five optional attributes to handle e
 
 ### Composition beats kitchen-sink components
 
-Resist the urge to build one universal `<super-dashboard>` element configured by a 300-line JSON schema. Small, focused elements composed in plain HTML are dramatically easier to read, test, and rearrange:
+Resist the urge to build one universal `<super-dashboard>` element configured by a 300-line JSON schema. Small, focused elements composed in plain HTML are much easier to read, test, and rearrange:
 
 ```html
 <venue-dashboard>

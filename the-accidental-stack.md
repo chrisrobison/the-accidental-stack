@@ -44,29 +44,25 @@ I have a confession to make: I used to be pretty good at installing software so 
 
 There were package managers to manage, packages to configure, configuration files to configure the packages, and occasionally another package whose entire purpose was to make the configuration of the other packages less unpleasant. At some point, I would be permitted to write the application.
 
-I was accustomed to all of this. Most of us were. It was normal to have a complicated build toolchain. It was simply how modern software development worked.
+I was accustomed to all of this. Most of us were. Having a complicated build toolchain was just how modern software development worked.
 
-And then I stopped.
-
-Not because I was new to web development, or because I hadn't taken the time to learn the current tools. I've been working in software since the 1990s. I've built applications using React, React Native, Angular (both generations of it), Vue, and a collection of frameworks whose names are probably now more useful for winning pub trivia than finding employment. I've built software for startups and large organizations, and I've managed the teams responsible for building it. I've worked on everything from online securities trading to pet cloning to advertising systems serving more than a billion impressions a day.
+Then I stopped, not because I was new to web development or hadn't bothered to learn the current tools. I've been working in software since the 1990s. I've built applications using React, React Native, Angular (both generations of it), Vue, and a collection of frameworks whose names are probably now more useful for winning pub trivia than finding employment. I've built software for startups and large organizations, and I've managed the teams responsible for building it. I've worked on everything from online securities trading to pet cloning to advertising systems serving more than a billion impressions a day.
 
 I understand why frameworks exist. I've benefited from them. I am grateful that they existed when I needed them. But I was also feeling frustrated at the state of most modern development stacks. Your development environment shouldn't be more complicated than the app you're building. A small app shouldn't need 38MB of supporting code before you can build it.
 
-So when I decided to build applications directly on the web platform using standard HTML, CSS, JavaScript, native browser APIs, and as few dependencies as possible, something unexpected happened.
-
-I didn't feel as though I had given something up. I felt lighter, like a great weight had been lifted from my shoulders.
+So when I decided to build applications directly on the web platform using standard HTML, CSS, JavaScript, native browser APIs, and as few dependencies as possible, something unexpected happened. I didn't feel as though I had given something up. I felt lighter, like a weight had been lifted off my shoulders.
 
 The experience reminded me of the early web, when the distance between an idea and a working application could be measured in minutes. You wrote a file. You loaded it in a browser. Something happened. If it didn't, you opened the source and found out why.
 
-Except that today's browser is vastly more capable than the ones I started with. We can build encapsulated web components, import native modules, persist structured data locally, run background computation in workers, hold open bidirectional network connections, synthesize audio, render WebGL graphics, and run applications offline. You can do an astonishing amount with the platform itself.
+Except today's browser is far more capable than the ones I started with. We can build encapsulated web components, import native modules, persist structured data locally, run background computation in workers, hold open bidirectional network connections, synthesize audio, render WebGL graphics, and run applications offline. You can build a surprising amount with the platform alone.
 
 The tools we built around the browser tell a different story. They were answers to the browser we had at the time, and many of the answers were excellent. jQuery spared us from writing different code for different browsers. Module loaders let us organize large applications without tangling script tags. AngularJS and React gave us ways to manage a changing interface that had become too complicated to keep synchronized by hand.
 
-The trouble is that the platform changed beneath those tools, and our defaults didn't always change with it.
+Meanwhile, the platform changed beneath those tools, and our defaults didn't keep up.
 
-That's what I mean by *the accidental stack*. Nobody sat down and designed the whole thing. We solved one problem, then another, then a third. Each solution made sense in its own context. Some became less necessary as the native platform matured; others grew into valuable tools in their own right. Their combination became our default, often before anyone asked what the next application required.
+That's what I mean by *the accidental stack*. Nobody sat down and designed the whole thing. We solved one problem, then another, then a third. Each solution made sense in its own context. Some became less necessary as the native platform matured; others grew into valuable tools on their own terms. Their combination became our default, often before anyone asked what the next application required.
 
-I began to wonder what we'd choose if we were making those decisions afresh, with the browser we have today rather than the browser we remember.
+I began to wonder what we'd choose if we were making those decisions fresh, with the browser we have today instead of the browser we remember.
 
 ### Keep your frameworks if you chose them
 
@@ -74,21 +70,15 @@ I have no interest in replacing one mandatory way of building software with anot
 
 Frameworks buy a lot: a shared vocabulary across teams, tested ecosystems, familiar onboarding paths, declarative rendering for complicated interfaces. There are projects I would still happily build with one. Good engineers also occasionally write a seventy-line JavaScript file and go home early because the problem is solved.
 
-The point is knowing *why* a tool is in the repo. If you finish this book, take a fresh look at the native platform, and decide React is exactly what your next project needs, I'd consider that a successful outcome.
+What matters is knowing *why* a tool is in the repo. If you finish this book, take a fresh look at the native platform, and decide React is exactly what your next project needs, I'd consider that a good outcome.
 
 What bothers me is the absence of a decision. A new project starts, and before anyone has written down what the software needs to do, we've already installed a framework, a dependency graph, a dev server, a compiler pipeline, and a handful of scripts to keep them from fighting. The architecture arrives before the problem.
 
-This book is about putting that decision back in the engineer's hands.
-
 ### Spending the complexity budget
 
-Every application comes with problems you can't dodge: the messy reality of the business, the users, the timing, the edge cases. That's *essential complexity*. It's the whole reason you're writing code.
+Every application brings unavoidable difficulty from the business, the users, and the edge cases you're paid to solve. Everything you stack around that work, from abstractions and runtime libraries to build pipelines, config files, and deployment glue, is complexity you *chose* to add. Some of it pays for itself many times over. A solid database or a well-scoped library can swallow whole categories of misery so you don't have to.
 
-Everything around it (abstractions, runtime libraries, build pipelines, config files, deployment glue) is *incidental complexity*. Some of it pays for itself many times over. A solid database or a well-scoped library can swallow whole categories of misery so you don't have to.
-
-The mistake is treating incidental complexity as free. Every dependency is a long-term maintenance agreement. Every abstraction is another layer to peel back when it leaks. Every build step is one more translation between what you wrote and what broke in the browser.
-
-Throughout this book, I treat complexity as a finite budget. Spend it on the problem, on reliability, on security, on usability. When you spend it on tooling or abstraction, demand a clear return.
+Treating that added complexity as free is where teams get burned. Every dependency is a long-term maintenance agreement, every abstraction is another layer to peel back when it leaks, and every build step puts a translation between what you wrote and what broke in the browser. Chapter 2 lays out how to budget for complexity the same way you budget for latency or cloud spend.
 
 ### What this book covers
 
@@ -102,13 +92,13 @@ I've also written two companion books, *Learning LARC* and *Building with LARC*,
 
 For most of my career, pulling in a heavyweight library for a narrow job made economic sense. Even if you only needed five percent of what it did, installing it was cheaper than paying an engineer for two weeks to write and test a small replacement.
 
-AI-assisted coding shifts that math. Writing a focused, well-tested hundred-line module is dramatically cheaper now; carrying and debugging a sprawling dependency tree is just as expensive as it ever was. At the same time, coding models make it terrifyingly easy to churn out layers of boilerplate architecture faster than anyone on the team can read them. Judgment matters more now, not less. We'll dig into that in Chapter 13.
+AI-assisted coding shifts that math. Writing a focused, well-tested hundred-line module is much cheaper now, while carrying and debugging a big dependency tree is just as expensive as it ever was. At the same time, coding models make it alarmingly easy to churn out layers of boilerplate architecture faster than anyone on the team can read them. We'll get into that in Chapter 13.
 
 ### Making software fun again
 
-At the end of the day, I want building software to feel fun again. That means spending your afternoon on the problem you sat down to solve instead of wrestling with the machinery required to compile a button.
+At the end of the day, I want building software to feel fun again. That means spending your afternoon on the problem you sat down to solve instead of wrestling with the tooling required to compile a button.
 
-You'll probably disagree with some of the calls I make in these pages. Good. Architecture is tradeoffs, and half the point of this book is to give you the ammunition (and the nerve) to ask "do we need this?" the next time someone tells you a stack is just how things are done.
+You'll probably disagree with some of the calls I make in these pages. Good. Architecture is tradeoffs, and half the point of this book is to give you the ammunition, and the nerve, to ask "do we need this?" the next time someone tells you a stack is just how things are done.
 
 The best part of this job is still making something work that didn't exist yesterday. Everything else is supposed to help.
 
@@ -124,21 +114,15 @@ I built it as a fun way to experiment with AI integrations. The backend ran on N
 
 Everything worked great the last time I played with it.
 
-Six or eight months later, I came back to the repo. Nothing had changed in my code, and yet the whole thing was broken. Packages had been deprecated out from under it. The version of Node it expected wasn't installed anymore. The plain JSON files full of spirits and old conversations were still sitting there untouched, completely readable. It was the surrounding machinery that had collapsed. Getting a small, working project back to the point where it would even start took far longer than it had any right to.
-
-It had rotted in less than a year just sitting on disk.
+Six or eight months later, I came back to the repo. Nothing had changed in my code, and yet the whole thing was broken. Packages had been deprecated out from under it. The version of Node it expected wasn't installed anymore. The plain JSON files full of spirits and old conversations were still sitting there untouched, completely readable; it was the surrounding tooling that had collapsed. Getting a small, working project back to the point where it would even start took far longer than it had any right to. It had rotted in less than a year just sitting on disk.
 
 That stuck with me because I know software doesn't have to age like milk. I have code I wrote in 2010 that is still running in production sixteen years later. I still have Clonesoft, a pet-cloning application I built in 2004, and every bit of it still works except the Flash process visualization, which died when the proprietary plugin around it did. I even have the control center and signup apps I wrote for Slip.Net back in 1997. Nearly thirty years on, getting them running in a modern environment took only minor tweaks where Perl's database access had moved on.
 
-Code from 1997 survived three decades. A playful Ouija board built on the modern JavaScript toolchain couldn't survive eight months.
-
-Something in how we assemble software has gone sideways.
+Code from 1997 survived three decades, while a playful Ouija board built on the modern JavaScript toolchain couldn't survive eight months. Something in how we assemble software has gone sideways.
 
 ### What a starting point actually looks like
 
-A web application can still start with an HTML file.
-
-That sounds almost embarrassingly plain next to a modern project initializer: the CLI wizard, the spinning progress bars, several hundred nested directories, a generated config file, and a polite warning that fourteen transitive packages have moderate-to-high security advisories before you've written a single line of your own code.
+A web application can still start with an HTML file. That sounds almost embarrassingly plain next to a modern project initializer: the CLI wizard, the spinning progress bars, several hundred nested directories, a generated config file, and a polite warning that fourteen transitive packages have moderate-to-high security advisories before you've written a single line of your own code.
 
 Still, here is a working application:
 
@@ -161,7 +145,7 @@ Still, here is a working application:
 </html>
 ```
 
-It has an interface, user interaction, state in the DOM, and an accessible live region. It won't win any design awards, and as soon as it grows you'll want separate modules, component boundaries, tests, a local HTTP server, and maybe (once measurements justify it) a production bundler.
+It has an interface, user interaction, state in the DOM, and an accessible live region. It won't win any design awards, and as soon as it grows you'll want separate modules, component boundaries, tests, a local HTTP server, and maybe a production bundler once measurements justify one.
 
 None of that is required to say hello. Better yet, come back to this file in eight months or eight years, and it will still run without asking you which version of Node you have installed.
 
@@ -169,17 +153,13 @@ None of that is required to say hello. Better yet, come back to this file in eig
 
 The modern frontend toolchain didn't appear out of thin air. For a long stretch of the web's history, it solved painful problems.
 
-Browsers disagreed wildly on basic DOM and CSS behavior. JavaScript had no native module system, so organizing a large codebase meant concatenating files in fragile global order. CSS had no proper layout engine for application UIs and no native encapsulation. If you wanted to use JavaScript syntax unsupported by the browsers you had to serve, transpilation was often the practical answer.
+Browsers disagreed constantly on basic DOM and CSS behavior. JavaScript had no native module system, so organizing a large codebase meant concatenating files in fragile global order. CSS had no proper layout engine for application UIs and no native encapsulation. If you wanted to use JavaScript syntax unsupported by the browsers you had to serve, transpilation was often the practical answer.
 
-Frameworks and build tools filled those holes and let teams build ambitious apps the raw browser couldn't comfortably support.
-
-Then the platform quietly caught up.
-
-JavaScript got standard ES modules. Browsers shipped Custom Elements and Shadow DOM. CSS grew Grid, Flexbox, custom properties, and container queries. Fetch, IndexedDB, Web Workers, WebSocket, Web Audio, and WebGL matured into standard, dependable APIs. Even running an LLM in the browser became possible.
+Frameworks and build tools filled those holes and let teams build ambitious apps the raw browser couldn't comfortably support. Over the next decade, though, the platform caught up. JavaScript got standard ES modules. Browsers shipped Custom Elements and Shadow DOM. CSS grew Grid, Flexbox, custom properties, and container queries. Fetch, IndexedDB, Web Workers, WebSocket, Web Audio, and WebGL matured into standard, dependable APIs. Even running an LLM in the browser became possible.
 
 The surrounding toolchain didn't automatically shrink as those gaps closed. Why would it? Millions of production apps, hiring pipelines, tutorials, libraries, and SaaS businesses were already built around it. Engineering has enormous inertia. A tool might have acquired new responsibilities in the meantime, or a team might still support older browsers. Equally, an old workaround may now be present solely because the starter template was copied from the last project.
 
-That's the accumulated stack I want us to examine. The historical question is what a layer gave us when we adopted it. The engineering question is what it gives us today. Chapter 4 puts some of the most familiar examples side by side.
+That's the accumulated stack I want us to examine. The historical question is what a layer gave us when we adopted it; the engineering question is what it gives us today. Chapter 4 puts some of the most familiar examples side by side.
 
 ### The four bills every abstraction sends you
 
@@ -191,9 +171,9 @@ Whenever you drop a library, framework, or build tool into a project, it may sav
 
 **Operational cost.** Bandwidth, memory, CPU, build minutes, and runtime failure modes. Every extra layer between your code and the browser is one more place a deploy can stall or a bug can hide.
 
-**Ownership cost.** What happens eight months or five years down the road. Upgrades, breaking releases, security patches, abandoned maintainers, Node version drift, and the eventual cost of ripping it out.
+**Ownership cost.** What happens eight months or five years down the road: upgrades, breaking releases, security patches, abandoned maintainers, Node version drift, and the eventual cost of ripping it out.
 
-Ownership cost is the one that ambushed my Ouija board. On day one, pulling in a pile of packages felt effortless. Eight months later, the bill came due all at once.
+Ownership cost is what ambushed my Ouija board. On day one, pulling in a pile of packages felt effortless. Eight months later, the bill came due all at once.
 
 ### The hundred-megabyte Hello World
 
@@ -203,7 +183,7 @@ My own first React version of the Chapter 11 app started out over 100MB. Even af
 
 A massive `node_modules` directory doesn't automatically mean a massive browser bundle. Dev tooling stays on your machine, and a good bundler can tree-shake a lot of dead code before anything hits the wire. Those are separate numbers and worth keeping straight.
 
-Disk space matters less anyway. Storage is cheap. What isn't cheap is the living ecosystem sitting inside that folder: hundreds of transitive packages with their own release schedules, breaking changes, deprecations, and runtime assumptions. You now own the care and feeding of a miniature operating system just to edit a webpage.
+Disk space matters less anyway. Storage is cheap. What isn't cheap is the ecosystem sitting inside that folder: hundreds of transitive packages with their own release schedules, breaking changes, deprecations, and runtime assumptions. You now own the care and feeding of a miniature operating system just to edit a webpage.
 
 If your application needs what that system provides, pay the price. If it's only there because every starter template ships with it, you're carrying dead weight.
 
@@ -213,17 +193,15 @@ The thing I missed most during my framework-heavy years, without even realizing 
 
 When you write browser-native code, the file in your editor is the file the browser runs. When something misbehaves, you open DevTools, look at the DOM, set a breakpoint in the exact module you wrote, inspect the network request, and trace a DOM event. There's no transpiled output to mentally reverse-engineer, no framework scheduler hiding why a render fired twice, no source map that drifted out of sync with the line numbers.
 
-Source maps and framework devtools close much of that gap, and on a complicated application they can be a big advantage. In a simple browser-native app, the ordinary browser tools are enough to trace the code you wrote.
+Source maps and framework devtools close much of that gap, and on a complicated application they can be a real help. In a browser-native app, the ordinary browser tools are enough to trace the code you wrote.
 
 You can still optimize for production later: minify, compress, fingerprint assets, or bundle when measurements show a request waterfall problem. Just keep delivery optimizations separate from whether your source code can run while you're working on it.
 
 ### A better first question
 
-Before your next project starts, try running a quick thought experiment. Strip away every tool the industry assumes you're supposed to install, and write down what the application itself has to do.
+Before your next project starts, run a quick thought experiment. Strip away every tool the industry assumes you're supposed to install, and write down what the application itself has to do.
 
-Look at what the browser already gives you for those requirements. Mark the gaps in front of you, not the hypothetical ones you might hit if the app grows tenfold next year. Pick tools that close those gaps, and leave the rest in the registry.
-
-You might still end up reaching for a framework or a bundler. If you do, at least you'll know why it's there and what it's worth to you when you open the repo again next year.
+Look at what the browser already gives you for those requirements. Mark the gaps in front of you, not the hypothetical ones you might hit if the app grows tenfold next year. Pick tools that close those gaps, and leave the rest in the registry until you actually need them.
 
 ---
 
@@ -231,23 +209,23 @@ You might still end up reaching for a framework or a bundler. If you do, at leas
 
 I have a weakness for making machines that make things. I've designed and built 3D printers (both FDM and SLA), put together a laser cutter and engraver, and built a delta rig with a swappable toolhead that can take an extruder, a Dremel, or whatever else the job calls for.
 
-That puts me in a slightly awkward spot when I criticize software engineers for building elaborate machinery. I get the appeal completely. Building machinery is fun.
+That puts me in a slightly awkward spot when I criticize software engineers for building elaborate contraptions. I get the appeal completely. Building machines is fun.
 
-The difference is whether the machine is the point. Designing a delta rig with interchangeable toolheads is a great engineering project in its own right. Designing one because you needed to replace a single cracked plastic knob is a different conversation.
+It comes down to whether the machine is the point. Designing a delta rig with interchangeable toolheads is a great engineering project on its own. Designing one because you needed to replace a single cracked plastic knob is a different conversation.
 
-In software, we blur that line constantly. We need a clear way to tell when our tooling is serving the work and when it has quietly become the work.
+In software, we blur that line constantly. You need a way to tell when tooling is serving the work and when it has turned into the work.
 
 ### Two kinds of complexity
 
 Every software problem brings unavoidable difficulty with it. A food-ordering platform has to track menus, store hours, modifiers, delivery zones, payment failures, and restaurants that run out of ingredients mid-rush. A media editor has to coordinate timelines, assets, and frame-accurate rendering. You can't install a smarter JavaScript library and make those rules disappear. That's *essential complexity*. It exists because the real world is messy.
 
-Everything else you bring to the table (frameworks, transpilers, package managers, orchestration scripts, deployment pipelines, and the rules required to keep them talking to each other) is *incidental complexity*.
+Everything else you bring to the table is *incidental complexity*: frameworks, transpilers, package managers, orchestration scripts, deployment pipelines, and the glue required to keep them talking to each other.
 
-Back at the original Food.com in 1998, we ran the food-ordering app on WebObjects. The ordering domain had plenty of essential complexity on its own, yet a huge chunk of our energy went into fighting the environment around it: getting a growing team of developers onboarded into preconfigured workspaces with all the right tools and services wired up, while still making each developer's workspace easy to reach and share in-house. Because of the way WebObjects served applications, the incidental machinery around development constantly got in the way of doing the development.
+Back at the original Food.com in 1998, we ran the food-ordering app on WebObjects. The ordering domain had plenty of essential complexity on its own, yet a huge chunk of our energy went into fighting the environment around it: getting a growing team of developers onboarded into preconfigured workspaces with all the right tools and services wired up, while still making each developer's workspace easy to reach and share in-house. Because of the way WebObjects served applications, the incidental setup around development constantly got in the way of doing the development.
 
 Incidental complexity isn't automatically bad. A good database carries an enormous amount of internal complexity so your application doesn't have to invent crash recovery or transaction isolation. A solid framework can save you from a worse mess elsewhere.
 
-The distinction that matters is between a **complexity bargain** and a **complexity transfer**:
+The useful split is between a **complexity bargain** and a **complexity transfer**:
 
 - A **complexity bargain** costs less than the problem it eliminates. On a recent contract building a crypto finance app, I chose React Native without hesitation. The app had to ship on both iOS and Android, and maintaining two separate native codebases and keeping their features in lockstep would have been far heavier than taking on React Native. That was a good trade.
 - A **complexity transfer** moves the hard part into a different layer without making the whole system easier to understand, run, or change. You didn't shrink the problem; you just hid it behind more config.
@@ -266,7 +244,7 @@ To smoke out hidden costs, I look at complexity across five dimensions:
 |---|---|
 | **Domain** | How many real-world rules and edge cases must the software model? |
 | **Code** | How hard is it to trace a feature from input to outcome? |
-| **Tooling** | How much machinery is required just to edit, test, and run it? |
+| **Tooling** | How much setup is required just to edit, test, and run it? |
 | **Operations** | How hard is it to deploy, monitor, debug, and roll back? |
 | **Organization** | How much coordination and specialized knowledge does this architecture demand? |
 
@@ -366,43 +344,29 @@ The last thing I want is for simplicity itself to turn into a résumé badge. Th
 
 ### A little architectural subversion
 
-What if you're not the CTO? Most engineers don't get to choose their company's technology stack. You inherited a React or Vue application, a prescribed deployment pipeline, and a design system somebody spent three years building. You're going to be working in that environment on Monday morning, whatever you think of this book.
+What if you're not the CTO? Most engineers don't get to pick their company's technology stack. You inherited a React or Vue application, a prescribed deployment pipeline, and a design system somebody spent three years building. Come Monday morning, you're still working in that repo.
 
-Good. There's plenty you can do on Monday morning.
+You don't need to replace a stack to change how it gets used. Look at the next ticket on your board before reaching for another abstraction. Maybe that component only needs local state instead of wiring into the global store. Maybe a native browser API already handles what a proposed package does, or a sluggish resize listener turns into six lines of CSS. Solve it in a way that fits the codebase you have and put it up for review.
 
-You don't need to replace a stack to change the way it gets used. Take the next feature you're assigned and look at the problem before reaching for another abstraction. Maybe a component only needs a bit of state that can live locally. Maybe an existing browser API can do the job of a proposed dependency. Maybe an ostensible performance problem is six lines of CSS away from disappearing. Solve it in a way that fits the codebase you have, then let your colleagues review the result.
+Keep the first experiment small and reversible: a single form, layout, request handler, or display component already on the backlog, staying inside the team's approved framework, design system, tests, and deploy pipeline. Nobody appreciates a rogue alternative stack tucked into a corner of the repo. Check the boring details like edge cases, browser support, bundle delta, and debugging experience, and write down the tradeoff in the pull request description so the next person understands why you skipped the usual library.
 
-If you're looking for a place to start, I'd try the following:
+A clean PR that deletes a fragile layout helper or avoids adding another dependency persuades engineers faster than any architecture slide deck. If your coworkers like how it reads and holds up in production, fold the pattern into the team's component docs or reference examples so it becomes the easy default next time. And if a shared dependency is mandated by company policy or woven through the whole app, leave it alone; keeping one new feature lean is still a win even when `package.json` stays the same.
 
-1. **Look for a small, reversible win.** Choose a task already on the backlog. A single form, layout, request handler, or display component makes a much better experiment than half the application.
-2. **Work within the existing architecture.** Keep the approved framework, public contracts, design system, tests and deployment process. Write the smallest change you can justify. Don't introduce a private alternative stack in the corner of the repo.
-3. **Compare the behavior.** Will the simpler version satisfy the same requirements, accessibility expectations, browser support and edge cases? Does it improve the code, the bundle or the debugging experience? Measure what matters and include what you lose.
-4. **Make the benefit visible.** A pull request that removes an unnecessary listener, avoids a package upgrade, or replaces a fragile layout helper with straightforward CSS is a better argument than a slide deck about the evils of frameworks. Explain the reason in the review so the next developer knows what happened.
-5. **Make the winning pattern reusable.** If the approach holds up, share it in the team's component library, reference implementation or engineering guidelines through the normal review process. Let it become the easy default for the next person.
-
-I like to think of this as subversive engineering in the most constructive sense. You're challenging a habitual solution by shipping something that works, without demanding that everyone adopt your philosophy first. Review, security, accessibility and team boundaries still apply. Those constraints are part of the problem to solve, not obstacles to sneak around.
-
-If a shared dependency is required by company policy or used in lots of other places, you may not be able to remove it from the application. That's fine. Avoiding an additional layer in a new feature is useful even if the dependency graph doesn't change.
-
-If your coworkers like the result, they'll start asking whether other features could benefit from the same approach. That's how the stack accumulated in the first place: one reasonable decision at a time. It can evolve in the other direction the same way.
-
-You don't have to sell a revolution. A good pull request will do.
+That's how the stack accumulated in the first place, one reasonable pull request at a time, and it can walk back in the other direction the same way.
 
 ### Let the problem dictate the shape
 
-The browser hosts wildly different kinds of software, and forcing all of them into one template is how you end up with absurd architectures.
+The browser hosts very different kinds of software, and forcing all of them into one template is how you end up with absurd architectures.
 
-A documentation site is built around documents, links, headings, and search. HTML already models it natively. A live telemetry console is built around incoming events. A game is a simulation loop. A media editor revolves around a timeline document even though its UI looks like a desktop studio. Back-office admin tools revolve around records, forms, permissions, and transactions.
+A documentation site is built around documents, links, headings, and search; HTML already models it natively. A live telemetry console is built around incoming events. A game is a simulation loop. A media editor revolves around a timeline document even though its UI looks like a desktop studio. Back-office admin tools revolve around records, forms, permissions, and transactions.
 
-When the UI drives the domain model from day one, regardless of the tool you chose, the domain can get twisted around tabs, modals, sidebar cards, and view state. Next quarter, the UI gets redesigned and half the code breaks.
+When the UI drives the domain model from day one, regardless of the tool you chose, the domain gets twisted around tabs, modals, sidebar cards, and view state. Next quarter, the UI gets redesigned and half the code breaks.
 
 Start with the durable concepts instead. In a food-ordering system or a venue-booking app, the backbone is orders, menus, venues, events, payments, and the state transitions between them. Those concepts shouldn't care whether today's interface is server-rendered HTML, a set of native web components, or a mobile app. The UI is just a projection of the domain.
 
 ### Planning vs. guessing
 
-One bad way to read this book is to conclude that you should never plan ahead: just throw an HTML file in a directory, wing everything, and call the resulting mess "progressive complexity."
-
-That will burn you fast.
+One bad way to read this book is to conclude that you should never plan ahead: throw an HTML file in a directory, wing everything, and call the resulting mess "progressive complexity." That will burn you fast.
 
 If you're building a multi-tenant platform where twenty companies share a service, data isolation, authorization, migrations, backups, and failure handling are foundations. You design those upfront, because patching tenant isolation into a live database after a data leak isn't "staying agile." It's negligence.
 
@@ -411,7 +375,7 @@ The filter I use is **reversibility**:
 - **Cheap to change:** button styling, local component structure, whether a list filters client-side or server-side, how a single view updates. Don't burn weeks debating these; pick the simplest thing that works and move.
 - **Expensive to change:** database tenancy boundaries, authoritative data ownership, public API contracts, security models, and deep framework lock-in where a library's types, routing, and state primitives leak into every file. Spend serious engineering time here before writing code.
 
-Notice where heavy frameworks sit on that spectrum. People call them "just a UI layer," yet once a framework's conventions dictate your routing, state, file layout, styling, and testing, pulling it back out is a full rewrite. Treat that commitment with the same gravity you give a database schema.
+Heavy frameworks sit firmly in the second camp. People call them "just a UI layer," yet once a framework's conventions dictate your routing, state, file layout, styling, and testing, pulling it back out is a full rewrite. Treat that commitment with the same weight you give a database schema.
 
 ### A better project kickoff
 
@@ -423,12 +387,10 @@ Next time a project starts, hold off on picking the stack for one afternoon and 
 4. What breaks when the network drops, an upstream service stalls, or a user sends garbage?
 5. Which web standards and existing systems already cover parts of this, given the browsers and devices we support?
 6. What functional or organizational gaps are left?
-7. Which options close those gaps at the lowest total cost? Include the native platform, focused libraries, and a full framework where appropriate.
+7. Which options close those gaps at the lowest total cost: the native platform, focused libraries, or a full framework?
 8. What concrete evidence would make us revisit those choices?
 
-Once those answers are on the table, talk about the stack. You may discover entire layers of the standard setup have nothing left to justify them. Or you may find that a framework the team already knows is the sensible choice. Either result is useful, because you can explain it.
-
-Getting working software in front of real users early teaches you ten times more than an architecture diagram ever will. Unlike a two-year rewrite on an unfinished spec, it ships while the company is still open.
+Once those answers are on the table, talk about the stack. You'll often discover entire layers of the standard setup have nothing left to justify them. Either way, getting working software in front of real users early teaches you ten times more than an architecture diagram ever will. Unlike a two-year rewrite on an unfinished spec, it ships while the company is still open.
 
 ---
 
@@ -440,33 +402,33 @@ There wasn't a single eureka moment when the web browser became an application p
 
 Custom Elements and Shadow DOM. HTML `<template>` and `<slot>`. Constructable Stylesheets so components can share styles cleanly. Native ES modules and dynamic `import()`. `Proxy` and `Reflect`. `CustomEvent` and `EventTarget` for built-in pub/sub. Service Workers, Fetch, Promises, and `async`/`await`. IndexedDB. CSS Grid, container queries, and the View Transition API.
 
-Stack those together on top of a runtime that already handles networking, TLS, text shaping, layout, media decoding, accessibility trees, and hardware-accelerated compositing, and something odd stands out about modern web development: the browser is an enormously capable cross-platform runtime, yet we rarely assess it as a development platform in its own right.
+Stack those together on top of a runtime that already handles networking, TLS, text shaping, layout, media decoding, accessibility trees, and hardware-accelerated compositing, and something odd stands out about modern web development: the browser is an enormously capable cross-platform runtime, yet we rarely evaluate it as a platform before reaching for something on top of it.
 
-Building directly on the browser still means using abstractions, large standardized ones your users already have installed.
+Building directly on the browser still means using abstractions, just large standardized ones your users already have installed.
 
 ### Give the tools their due
 
-To understand why a team might reconsider its stack, it helps to remember why those tools were so welcome in the first place.
+Before questioning any layer of the stack, it helps to remember why we cheered when these tools showed up.
 
-**jQuery, 2006.** A simple operation on a page could require different code for different browser engines. jQuery gave us a concise selector-based API, event handling, DOM manipulation and AJAX behind a common interface. The [jQuery team's 2006 release notes](https://blog.jquery.com/2006/10/09/jquery-102/) make cross-browser fixes a priority, because they were a priority for working developers. Today, selectors, class manipulation, events and network requests have standardized interfaces across modern browser engines. For ordinary DOM work, the original reason to install a compatibility layer is often gone. For a site built around jQuery plugins, its familiar chaining API and existing integrations may still justify the dependency. In fact, [jQuery 4.0's release in 2026](https://blog.jquery.com/2026/01/17/jquery-4-0-0/) illustrates a library itself adapting as old browser workarounds cease to be needed.
+**jQuery, 2006.** If you built web pages in the mid-2000s, a basic DOM tweak meant branching around Internet Explorer quirks and wrestling with `XMLHttpRequest` by hand. jQuery handed us a clean selector API, event handling, DOM manipulation, and AJAX that behaved the same way across engines. Read the [jQuery team's 2006 release notes](https://blog.jquery.com/2006/10/09/jquery-102/) and you'll see how much of the job was papering over browser bugs. Today, selectors, class toggles, events, and `fetch` work consistently across modern browsers, so the original compatibility reason for jQuery is largely gone. Even [jQuery 4.0 in 2026](https://blog.jquery.com/2026/01/17/jquery-4-0-0/) trimmed away old browser workarounds that nobody needs anymore. If an existing site leans on jQuery plugins and its chaining API, leave it alone; on a new page, the browser already does the basic job.
 
-**Module loaders and bundlers.** As pages became applications, managing dependencies through a list of script tags became painful. RequireJS introduced a practical module-loading system that also addressed dependency order and asynchronous loading. Its [original design rationale](https://requirejs.org/docs/why.html) explains why developers wanted both discrete source files and efficient production delivery. Browser-native ES modules now resolve dependencies directly, and import maps let a page map named imports to URLs. A bundler remains useful for tree shaking, asset hashing, package resolution and optimizing delivery; it no longer has to be the price of entry for writing modules.
+**Module loaders and bundlers.** Once web apps outgrew a couple of scripts, keeping a stack of `<script>` tags in the right load order turned into a minefield. RequireJS solved that with a real module format and asynchronous loading; its [original design rationale](https://requirejs.org/docs/why.html) reads like a time capsule of how painful script management used to be. Now native ES modules resolve dependencies directly, and import maps let you map bare specifiers to URLs. Bundlers still earn their place for tree shaking, asset hashing, package resolution, and cutting down network waterfalls, but you no longer need one just to split code into modules.
 
-**Bootstrap, 2011.** The CSS framework gave teams a ready-made visual language, reusable controls and consistent page structure. Its second release added responsive support and its third made mobile-first responsiveness the default, as the [project's history](https://getbootstrap.com/docs/4.0/about/history/) recounts. Today, Flexbox, Grid, container queries and custom properties can solve many layout and theming problems directly. A layout engine doesn't provide a design system, though. If you need a well-tested set of UI patterns and a shared visual language, Bootstrap or a similar library can still save substantial effort.
+**Bootstrap, 2011.** Bootstrap gave backend-heavy teams a clean look, sensible controls, and a grid system overnight, adding responsive layouts in version 2 and going mobile-first in version 3 (as the [project's history](https://getbootstrap.com/docs/4.0/about/history/) notes). Flexbox, Grid, container queries, and custom properties now handle layout and theming straight in CSS. Still, a layout engine isn't a design system: if you need pre-built, tested UI patterns and a shared visual language without hiring a designer, Bootstrap or something like it can still save weeks.
 
-**Transpilers and polyfills.** Writing JavaScript for different generations of browsers once meant choosing between the language features you wanted and the syntax your customers' browsers understood. Babel gave teams a way to use newer syntax while targeting older engines; polyfills supplied missing APIs where a faithful implementation was possible. The [Babel documentation](https://babeljs.io/docs) distinguishes those two jobs. As arrow functions, classes, promises, and asynchronous functions became interoperable, projects targeting supported browsers could use them directly. Transpilation remains useful for older targets, JSX, TypeScript and other source transformations. A polyfill remains useful for a capability missing in a supported browser. The important change is that you can make that decision for your target list instead of assuming every line of JavaScript needs translating.
+**Transpilers and polyfills.** For years, using modern JavaScript syntax meant breaking half your customers' browsers unless you ran everything through a compiler. Babel let teams write newer syntax while shipping ES5 to older engines, while polyfills filled in missing APIs (the [Babel docs](https://babeljs.io/docs) draw that line cleanly). Once arrow functions, classes, promises, and `async`/`await` became standard across engines, compiling plain JavaScript stopped being mandatory. Transpilers still matter for JSX, TypeScript, or legacy browser targets, and polyfills still matter for missing APIs; you just get to decide based on your actual browser list instead of compiling every file out of habit.
 
-**CSS preprocessors.** Sass and LESS brought structure to stylesheets when CSS lacked convenient variable declaration and nesting. Sass's [variables](https://sass-lang.com/documentation/variables/) and [mixins](https://sass-lang.com/documentation/at-rules/mixin/) helped reduce duplication and made large design systems easier to maintain. Native custom properties, modern CSS selectors, nesting and calculations can now cover many common uses without a preprocessor. Native custom properties also participate in the cascade and can change at runtime. They are not the same as Sass's compile-time variables, mixins or loops; those tools remain valuable if you need to generate rules or share sophisticated compile-time logic.
+**CSS preprocessors.** Sass and LESS rescued large stylesheets back when CSS had no variables, no nesting, and endless copy-pasted hex codes. Sass's [variables](https://sass-lang.com/documentation/variables/) and [mixins](https://sass-lang.com/documentation/at-rules/mixin/) brought order to sprawling style systems. Native custom properties, modern selectors, native nesting, and `calc()` now cover most everyday stylesheet work, with the bonus that custom properties live in the cascade and update at runtime. They don't replace Sass's compile-time loops or rule-generating mixins, so reach for a preprocessor if you genuinely generate CSS at build time.
 
-**AngularJS and its contemporaries.** In the early 2010s, keeping application data and a complex DOM synchronized required a lot of bookkeeping. AngularJS made synchronization declarative through directives and model binding. Its [data-binding guide](https://docs.angularjs.org/guide/databinding) describes a model that stays in step with its view. Modern HTML forms, events, property setters, and `Proxy` can make narrow synchronization tasks straightforward; a couple of listeners may be all a small screen needs. But `Proxy` only intercepts operations. It gives you no automatic rendering scheduler, dependency tracking or lifecycle management. A team with intricate forms and shared reactive state may prefer a framework's tested model.
+**AngularJS and its contemporaries.** By the early 2010s, keeping complex forms and live UI views synchronized with application data by hand produced mountains of fragile DOM code. AngularJS tackled that head-on with directives and two-way [data binding](https://docs.angularjs.org/guide/databinding). Today, standard HTML forms, DOM events, setters, and `Proxy` make modest UI updates straightforward without a framework. `Proxy` only intercepts reads and writes, though; it won't give you a rendering scheduler, dependency tracking, or component lifecycle management. On screens with heavy interconnected state, a framework's reactive model still pulls real weight.
 
-**React, 2013.** React took a different approach: describe views as a function of data, compose them from components, and let the runtime handle the updates. [Pete Hunt's original explanation](https://legacy.reactjs.org/blog/2013/06/05/why-react.html) described many of the advantages that still make React attractive. The native browser now has a standard component boundary in Custom Elements, its own lifecycle callbacks, templates and style encapsulation through Shadow DOM. Those are useful foundations for UI reuse across stacks, though they stop short of React's declarative rendering, hooks and ecosystem. That abstraction earns its keep across many interacting views. A component that updates a few DOM nodes may not need it.
+**React, 2013.** React reframed the problem: describe the UI as a function of state, break it into components, and let the runtime reconcile updates. [Pete Hunt's 2013 post](https://legacy.reactjs.org/blog/2013/06/05/why-react.html) laid out why that model clicked, and those reasons still hold up. Meanwhile, browsers shipped Custom Elements, lifecycle callbacks, `<template>`, and Shadow DOM. Those give you portable, encapsulated components across any stack, though they don't give you React's declarative rendering, hooks, or ecosystem. Across dozens of interdependent views, React's model pays for itself; for a component updating a few DOM nodes, it's a lot of overhead.
 
-Notice the pattern. A library often solved several different problems at once. As the platform solves some of those problems directly, it changes the bargain. It doesn't make the whole library obsolete. The interesting work is identifying which benefits still matter to your application.
+Most of these libraries solved several problems at once. When the browser absorbs half of those problems, the old library doesn't become useless; it just changes what you're actually paying for.
 
 ### A timeline of capabilities, not obituaries
 
-Here is a representative set of milestones. Dates for native features mark broad cross-browser interoperability as reported by the linked compatibility sources, not the day a specification was first written. An individual project's adoption date depends on its browser support policy and audience.
+Here is a representative set of milestones. Dates for native features mark broad cross-browser interoperability as reported by the linked compatibility sources, not the day a specification was first drafted. When your own project can adopt a feature depends on your browser support policy and audience.
 
 | Year | Milestone | What changed for developers |
 |---|---|---|
@@ -528,7 +490,7 @@ document.querySelector("#booking").textContent =
 
 Both do the same small job. Neither is a reason to migrate a working AMD app.
 
-When evaluating a project, I like to ask what the native approach misses. If it takes six extra lines to do the same job, that's one kind of trade. If it requires reinventing a reactive renderer, an accessible component suite or a module optimizer, that's quite another. The comparison has to include the behaviors the framework provides.
+When evaluating a project, ask what the native approach misses. If it takes six extra lines to do the same job, that's one kind of trade. If it requires reinventing a reactive renderer, an accessible component suite, or a module optimizer, that's another. Always compare the full behavior you need, not just the hello-world syntax.
 
 ### Start with HTML that already works
 
@@ -546,7 +508,7 @@ Start with the native element and ask what's missing:
 </form>
 ```
 
-If the server responds to `/search`, that's already a working feature before a single byte of JavaScript runs. Add a small script to intercept submission and update results inline, and you get a smooth client experience with a dependable fallback underneath. Not every app can work without JavaScript (a WebGL game or timeline editor obviously needs it), yet starting from HTML semantics saves you from reinventing browser mechanics you already own.
+If the server responds to `/search`, that's already a working feature before a single byte of JavaScript runs. Add a small script to intercept submission and update results inline, and you get a smooth client experience with a dependable fallback underneath. Obviously a WebGL game or timeline editor requires JavaScript, yet starting from HTML semantics still saves you from rebuilding browser mechanics you already own.
 
 ### CSS grew up
 
@@ -574,7 +536,7 @@ That world is gone. CSS Grid and Flexbox handle full application layouts nativel
 
 The **View Transition API** can animate changes within a document using `document.startViewTransition()`. Where cross-document transitions are supported, same-origin navigations can opt in through CSS `@view-transition` without introducing a client-side router just for animation. Keep navigation functional when the effect is unsupported, and respect reduced-motion preferences.
 
-CSS still requires discipline. Naming, cascade boundaries, and shared tokens matter. The difference is that the language itself now gives you the tools to manage them without a compilation pipeline.
+CSS still requires discipline around naming, cascade boundaries, and shared tokens. Now the language itself gives you the tools to manage them without a compilation pipeline.
 
 ### JavaScript became a complete application language
 
@@ -585,11 +547,11 @@ For years, developers reached for libraries just to survive JavaScript's rough e
 - **`Proxy` and `Reflect`** let you intercept property reads and writes cleanly at the language level, which is the exact foundation you need if you ever want lightweight reactive state without adopting a full framework.
 - **`EventTarget` and `CustomEvent`** give every browser tab a built-in publish/subscribe mechanism.
 
-All of these are standard and broadly available, and they eliminate whole categories of glue code that used to be automatic installs.
+All of these are standard and broadly available, eliminating whole categories of glue code that used to be automatic installs.
 
 ### Native components, all the way down
 
-Web Components aren't a single API; they're four pieces that fit together cleanly:
+Web Components are four APIs that fit together cleanly:
 
 - **Custom Elements** let you register new HTML tags backed by standard JavaScript classes.
 - **Shadow DOM** encapsulates internal markup and styles so a component doesn't accidentally break the rest of the page or vice versa.
@@ -627,9 +589,9 @@ These are primitives, not finished business logic. `fetch` won't decide your aut
 
 ### The browser is still your platform, even inside a framework
 
-A React application is still a web application. So is a Vue application. Nothing requires you to stop using the technology your team already knows just because the browser has picked up new capabilities.
+A React or Vue application is still a web application, and you can use modern browser features inside it one ticket at a time.
 
-The container query example above works in a framework's component stylesheet as well as it does in a plain HTML page. If all you need is a card that rearranges itself as its available space changes, native CSS may remove the need for a resize listener, a state variable, and a JavaScript layout helper. The framework can continue doing the work it does well.
+The container query example above works in a framework's component stylesheet as well as it does in a plain HTML page. If all you need is a card that rearranges itself as its available space changes, native CSS can replace a resize listener, a state variable, and a JavaScript layout helper.
 
 Here are a few other places where the question comes up in everyday feature development:
 
@@ -642,21 +604,17 @@ Here are a few other places where the question comes up in everyday feature deve
 | Theme and spacing values | CSS custom properties | Existing token generation, cross-platform design-system requirements |
 | Reusable widget across different applications | Standard Custom Elements and DOM contracts | Framework-specific composition, state integration, or rendering that adds value |
 
-Keep your team's conventions and check behavior on the browsers you support. An existing, well-tested dialog component may well beat a replacement you'd have to make accessible yourself.
-
-There's one particularly important boundary: let the framework own the DOM it renders. Use its supported lifecycle and element-reference mechanisms to invoke an imperative browser API when needed, and clean up resources when components disappear. Don't race the framework's renderer by manually rearranging nodes it expects to manage.
-
-The point is to take advantage of the platform underneath the framework you already have. You can make those choices one feature at a time, without reopening the company's decision to use React or Vue.
+One rule matters when mixing the two: let the framework own the DOM it renders. Use its supported lifecycle hooks and element refs when calling an imperative browser API, and clean up resources on unmount. Don't race the framework's renderer by manually rearranging nodes it expects to manage.
 
 ### Where the browser still draws the line
 
 Calling the browser a platform doesn't mean pretending it's a full operating system.
 
-Browsers enforce strict security boundaries. Access to local files, hardware, clipboard, and background execution is deliberately gated behind secure contexts, permissions, and user gestures. Mobile browsers aggressively suspend background tabs and can evict local storage under disk pressure. Newer APIs (like the View Transition API or WebGPU) roll out at different speeds across engines, so you still need a clear browser support policy and sensible fallbacks.
+Browsers enforce strict security boundaries. Access to local files, hardware, clipboard, and background execution is deliberately gated behind secure contexts, permissions, and user gestures. Mobile browsers suspend background tabs quickly and can evict local storage under disk pressure. Newer APIs such as the View Transition API or WebGPU roll out at different speeds across engines, so you still need a clear browser support policy and sensible fallbacks.
 
 Those constraints are mostly features of a sandbox that lets users visit untrusted URLs safely. If your app needs deep filesystem access, persistent background daemons, or tight OS integration, build a native app or reach for something like React Native, as I did on that crypto finance contract.
 
-For the software that belongs on the web, it is worth knowing what the platform can do before choosing what to put on top of it. In the next chapter, let's look at one consequence of that maturity: development with source code that runs directly on the browser.
+For software that belongs on the web, know what the platform can do before deciding what to layer on top of it. Next, let's look at one direct consequence of that maturity: writing source code that runs straight in the browser.
 
 ---
 
@@ -844,7 +802,7 @@ With a few lines in `styles.css` for page typography and spacing, you have an en
 
 ### Serving it locally (no magic dev server required)
 
-Native ES modules enforce standard CORS and MIME-type rules, so you'll generally serve modular apps over HTTP rather than double-clicking `index.html` off the filesystem.
+Native ES modules enforce standard CORS and MIME-type rules, so you'll generally serve modular apps over HTTP instead of double-clicking `index.html` off the filesystem.
 
 That still requires zero frontend build tooling. I keep **Apache** running locally on my machine: save a file in Vim, refresh the browser, done. If you don't run Apache, nginx, Caddy, or a one-liner like `python3 -m http.server 8080 --bind 127.0.0.1` works just as well.
 
@@ -852,7 +810,7 @@ A static HTTP server sending files off disk is fundamentally different from a co
 
 ### Try from a CDN, then vendor what sticks
 
-Native modules import relative paths cleanly out of the box. When you want a named module specifier instead of hardcoded paths scattered across twenty files, the browser gives you **import maps**:
+Native modules import relative paths cleanly without any setup. When you want a named module specifier instead of hardcoded paths scattered across twenty files, the browser gives you **import maps**:
 
 ```html
 <script type="importmap">
@@ -869,13 +827,13 @@ Native modules import relative paths cleanly out of the box. When you want a nam
 
 When I'm experimenting with an external browser-ready module, my workflow is simple: **first pull it in from a CDN** to see if it's worth keeping. If I'm still using it once the feature settles down, **I vendor a pinned local copy** into `./vendor/` and update the one line in the import map.
 
-Why bother vendoring? Because a remote CDN URL is a live runtime dependency. CDNs go down, change URL schemes, get bought, or become supply-chain targets. A pinned file sitting right inside your repo means your app still works five years from now without asking permission from a third-party server. (And remember: copying a library into `./vendor/` doesn't make it "zero-dependency"; you still own keeping track of security updates for it. You've just eliminated the toolchain and network fragility around loading it.)
+Why bother vendoring? Because a remote CDN URL is a live runtime dependency. CDNs go down, change URL schemes, get bought, or become supply-chain targets. A pinned file sitting right inside your repo means your app still works five years from now without asking permission from a third-party server. Copying a library into `./vendor/` doesn't make it "zero-dependency," of course; you still own keeping track of security updates for it. You've simply eliminated the toolchain and network fragility around loading it.
 
 ### Plain JavaScript, Vim, and optional type checks
 
 Static type checking catches bugs on large teams and makes big refactors safer. What drives me crazy is turning a type checker into a mandatory compile step for code that is 95 percent plain JavaScript.
 
-Personally, I live in Vim rather than a heavyweight IDE, so I write plain JavaScript day to day. I still try to write clean JSDoc comments to document function shapes and contracts for the next human reading the file, even if I'm not staring at IDE hover tooltips all afternoon.
+Personally, I live in Vim instead of a heavyweight IDE, so I write plain JavaScript day to day. I still write JSDoc comments to document function shapes and contracts for the next human reading the file, even if I'm not staring at IDE hover tooltips all afternoon.
 
 If you *are* on a team that wants TypeScript's type checking without giving up directly runnable JavaScript, there's a pragmatic middle ground: annotate public boundaries with JSDoc, add `// @ts-check`, and run `tsc --noEmit --allowJs --checkJs` in CI:
 
@@ -903,15 +861,15 @@ The checker validates your types; the browser ignores the comments and runs the 
 
 Keeping development no-build doesn't forbid you from running a build step for production when measurements justify it.
 
-For small-to-medium apps, HTTP/2 or HTTP/3 with gzip or Brotli compression and sane cache headers is often plenty fast as-is. If you end up with hundreds of tiny modules creating a measurable request waterfall on slow connections, bundle or preload them. If you want content-hashed asset filenames for aggressive long-term caching, generate them at deploy time. Several of my own projects ship a single-file built artifact for distribution while keeping day-to-day development completely build-free.
+For small-to-medium apps, HTTP/2 or HTTP/3 with gzip or Brotli compression and sane cache headers is often plenty fast as-is. If you end up with hundreds of tiny modules creating a measurable request waterfall on slow connections, bundle or preload them. If you want content-hashed asset filenames for long-term caching, generate them at deploy time. Several of my own projects ship a single-file built artifact for distribution while keeping day-to-day development completely build-free.
 
 Two operational rules apply either way:
 1. **Test what you deploy**, not just your local source tree.
-2. **Never set indefinite `immutable` caching on unversioned URLs**, and be ruthless about testing Service Worker updates so users don't get stuck mixing old and new modules across a release.
+2. **Never set indefinite `immutable` caching on unversioned URLs**, and test Service Worker updates carefully so users don't get stuck mixing old and new modules across a release.
 
 ### Budget for verification
 
-A compilation pipeline and a verification pipeline are separate choices. If you can dispense with the former, spend the saved effort on the latter: fast unit tests for pure domain modules, real browser tests that exercise clicks and keyboard navigation, accessibility checks, and performance traces. A framework's test ecosystem or compile-time checks may also be worth adopting, depending on the project.
+A compilation pipeline and a verification pipeline are separate choices. If you dispense with the first, spend the saved effort on the second: fast unit tests for pure domain modules, real browser tests that exercise clicks and keyboard navigation, and performance traces.
 
 Some of those test tools will live in `devDependencies` with their own configs. That's fine. They run in your verification pipeline, not inside your user's browser, and they never stop someone from cloning the repo, serving the folder, and reading the exact code that executes.
 
@@ -984,27 +942,25 @@ Keep two more distinctions straight:
 
 ### Give me boring dependencies
 
-I'm not anti-dependency. I'm anti-dependency without a compelling return on investment.
+When a dependency belongs in my stack, I want it to be boring. Give me **MySQL**. I've been using it for decades. It's mature, predictable, well-documented, and rarely surprises me. I don't need my database to be exciting; I need it to be there when I wake up in the morning.
 
-When a dependency earns its keep, I want it to be aggressively boring. Give me **MySQL**. I've been using it for decades. It's mature, predictable, well-documented, and rarely surprises me. I don't need my database to be exciting. I need it to be there when I wake up in the morning.
+The same goes for the browser's own TLS stack, mature media decoders like FFmpeg, and well-established standard protocols. Those systems absorb massive, hard complexity behind stable, predictable boundaries so I don't have to own it myself.
 
-The same goes for the browser's own TLS stack, vetted cryptographic libraries, mature media decoders like FFmpeg, and well-established standard protocols. Those systems absorb massive, hard complexity behind stable, predictable boundaries. Owning that complexity myself wouldn't make me independent. It would only make me busier.
+Compare a contained dependency with an invasive one:
+- A **contained dependency** stays in its lane behind a clean boundary and mostly disappears from your daily thoughts.
+- An **invasive dependency** reaches into your directory structure, routing, build pipeline, data shapes, and mental model. That breadth can buy coherence for a large application, at the cost of making any future change of direction expensive.
 
-Notice the difference between a great dependency and a parasitic one:
-- A **great dependency** stays in its lane behind a clean boundary and mostly disappears from your daily thoughts.
-- An **invasive dependency** reaches into your directory structure, routing, build pipeline, data shapes and mental model. That breadth can buy coherence for a large application, but it also raises the cost of changing direction.
-
-I'll generally take the boring one unless the broader tool solves a problem I would otherwise have to own.
+I'll generally take the boring, contained tool unless the broader one solves a problem I would otherwise have to own.
 
 ### Build yourself an exit door
 
-Whenever you adopt an external library (for charting, rich text editing, analytics, or payments), don't let its internal conventions leak straight into your business logic.
+Whenever you adopt an external library for charting, rich text editing, analytics, or payments, keep its internal conventions out of your business logic.
 
-Keep your application data in plain, domain-owned objects with clear field names. Put a thin adapter file between your app and the library that translates your data into whatever format the library expects. Don't over-engineer a grand "universal provider interface" for hypothetical future tools; just isolate the five functions you call into one module.
+Store your application data in plain, domain-owned objects with clear field names. Put a thin adapter file between your app and the library that translates your data into whatever format the library expects. Skip the grand "universal provider interface" for hypothetical future tools; just isolate the five functions you call into one module.
 
-That single seam gives you two immediate payoffs: you have one clean place to test the contract you rely on when upgrading versions, and if the library goes sideways two years from now, replacing it means rewriting one adapter file instead of rewriting code across your whole codebase.
+That single seam gives you one clean place to test the contract when upgrading versions, and if the library goes sideways two years from now, replacing it means rewriting one adapter file instead of touching files across the whole codebase.
 
-Once you've decided which tools deserve a seat at the table, the next engineering question is: how do you organize your own code into pieces that stay clean as the application grows? That's Part III.
+Once you've decided which external tools belong in the project, the next question is how to organize your own code so the pieces stay clean as the application grows. That's Part III.
 
 ---
 
@@ -1012,17 +968,17 @@ Once you've decided which tools deserve a seat at the table, the next engineerin
 
 ## Chapter 7: Small Pieces, Loosely Coupled
 
-Everybody in software claims to love modularity. The hard part is drawing the boundaries in the right places.
+Everybody in software claims to love modularity, yet drawing boundaries in the right places is where projects go wrong.
 
-Splitting a ten-thousand-line app into a hundred files doesn't automatically make it modular. If forty of those files mutate the same shared state object, depend on mysterious initialization order, and can't be tested without booting the entire application, you haven't built a modular system. You've just spread a monolith across more folders.
+Splitting a ten-thousand-line app into a hundred files doesn't make it modular. If forty of those files mutate the same shared state object, depend on mysterious initialization order, and can't be tested without booting the whole app, you've only spread a monolith across more folders.
 
-A component earns its boundary when it has one recognizable job, a clear public contract, and enough independence that you can understand it or rip it out and replace it without rewriting the neighbors around it. That is equally true of a native custom element, a React component, or a server-rendered template.
+A component earns its boundary when it has one recognizable job, a clear public contract, and enough independence that you can understand it or rip it out and replace it without rewriting the neighbors around it. That holds for a native custom element, a React component, or a server-rendered template.
 
 ### Separate the domain from the DOM
 
 Take a live-venue schedule showing a sound engineer's upcoming shows. A `<show-list>` component might accept a list of show summaries, render them cleanly, and emit an event when the user picks one. It shouldn't know or care whether picking a show opens an editor, loads a stage plot, or triggers a print sheet.
 
-Notice the line being drawn there: the *component* renders shows and reports user intent. It does **not** own the authoritative show data, the pricing rules, or the conflict checks.
+Here the *component* renders shows and reports user intent; it does **not** own the authoritative show data, the pricing rules, or the conflict checks.
 
 One of the fastest ways a component-based app turns ugly is stuffing everything into UI components simply because components are convenient buckets. Business rules, `fetch` calls, caching, state coordination, and formatting all pile into the same element class until you find yourself instantiating a DOM node just to calculate a settlement total.
 
@@ -1101,9 +1057,9 @@ export class EventSummary extends HTMLElement {
 customElements.define('event-summary', EventSummary);
 ```
 
-A few small details here do heavy lifting:
+Three small details matter here:
 - Untrusted strings go into `textContent`, never interpolated into `innerHTML`.
-- Interaction relies on a native `<button type="button">`, so keyboard focus and activation work out of the box.
+- Interaction relies on a native `<button type="button">`, so keyboard focus and activation work by default.
 - Callers listen for `event-select` without reaching into the shadow tree or knowing anything about the internal markup.
 
 If you later swap the internal rendering to a `<template>`, add Constructable Stylesheets, or even pull in a tiny rendering helper inside that one component, nothing outside `<event-summary>` breaks because the DOM contract stayed stable.
@@ -1122,7 +1078,7 @@ When a component starts accumulating twenty-five optional attributes to handle e
 
 ### Composition beats kitchen-sink components
 
-Resist the urge to build one universal `<super-dashboard>` element configured by a 300-line JSON schema. Small, focused elements composed in plain HTML are dramatically easier to read, test, and rearrange:
+Resist the urge to build one universal `<super-dashboard>` element configured by a 300-line JSON schema. Small, focused elements composed in plain HTML are much easier to read, test, and rearrange:
 
 ```html
 <venue-dashboard>
@@ -1208,15 +1164,13 @@ Three habits keep a bus clean:
 
 1. **Name topics after concrete domain facts, never vague verbs.** Topics named `update`, `change`, `ready`, or `data` turn your trace log into a séance. Use specific, scoped names like `booking.saved`, `booking.cancelled`, `filters.date-range.changed`, or `door.count.updated`.
 2. **Document every topic contract in one place.** Write down who publishes it, the exact payload shape, and whether it announces a fact that already happened (`booking.saved`) or requests an action (`booking.save.requested`).
-3. **Add a development tracer early.** A five-line wrapper in `publish()` that logs topic, timestamp, and caller in dev mode saves hours of blind hunting and immediately exposes accidental feedback loops where Component A triggers Component B, which re-publishes right back to Component A. (Just keep sensitive payloads out of production logs.)
+3. **Add a development tracer early.** A five-line wrapper in `publish()` that logs topic, timestamp, and caller in dev mode saves hours of blind hunting and immediately exposes accidental feedback loops where Component A triggers Component B, which re-publishes right back to Component A. Keep sensitive payloads out of production logs.
 
 ### Events are notifications, not a database
 
 A common trap with pub/sub UIs is assuming every component was already mounted when the last message went by. What happens when a user switches tabs and mounts a fresh `<booking-detail>` element *after* `booking.saved` already fired?
 
-Events tell you something *changed*; they are not your system of record.
-
-A clean pattern is keeping authoritative state in a backend or a dedicated client state service, and using the bus for invalidation and snapshots. When a new component connects, it asks the service for its current snapshot (or receives it via property, or reads a retained topic if your bus supports retained messages), and then subscribes to future updates.
+Events tell you something *changed*; they are not your system of record. Keep authoritative state in a backend or a dedicated client state service, and use the bus for invalidation and snapshots. When a new component connects, it asks the service for its current snapshot (or receives it via property, or reads a retained topic if your bus supports retained messages), and then subscribes to future updates.
 
 And never rely on a fire-and-forget bus event to guarantee a critical side effect like charging a credit card or finalizing a settlement. The service owning that operation enforces the business guarantees with the backend; the bus just tells the rest of the UI once the result is confirmed.
 
@@ -1224,7 +1178,7 @@ And never rely on a fire-and-forget bus event to guarantee a critical side effec
 
 Web Components get mounted, moved, and detached from the DOM all the time. If `connectedCallback()` subscribes to a topic and `disconnectedCallback()` forgets to unsubscribe, you've just created a memory leak and ghost handlers firing on dead elements.
 
-`AbortController` makes cleanup dead simple:
+`AbortController` makes cleanup straightforward:
 
 ```js
 connectedCallback() {
@@ -1247,9 +1201,7 @@ One `abort()` tears down every listener wired to that signal. Just remember that
 
 ### Know when *not* to use the bus
 
-A bus isn't the right hammer for every nail. A framework's built-in state and communication conventions may be more useful when most of the application already works within that framework.
-
-If function A needs an immediate return value from function B, call function B. If a parent component wants to pass a title or theme to its direct child, use an attribute or property. If a button needs to notify its immediate parent form, a normal bubbling DOM event is clearer and more standard.
+A bus isn't the right hammer for every nail. If function A needs an immediate return value from function B, call function B. If a parent component wants to pass a title or theme to its direct child, use an attribute or property. If a button needs to notify its immediate parent form, a normal bubbling DOM event is clearer and more standard.
 
 Reach for a shared bus when multiple independent parts of the screen care about the same domain events and shouldn't be wired directly to each other. Just like the CAN bus under my dashboard, it shines when you want a system that keeps working and stays open to new capabilities long after the original parts were bolted in.
 
@@ -1275,39 +1227,21 @@ Take a venue booking system growing from a quick tool into a multi-venue platfor
 
 ### When simplicity reaches its limits
 
-During my years in ad tech, Mediaplex built its reputation serving text ads, and it did that exceptionally well. Using Apache, `mod_plsql`, and some rather clever networking and content-switching tricks, we could serve more than a billion advertisements a day. The reporting requirements were straightforward: impressions and clickthroughs.
+During my years in ad tech, Mediaplex built its reputation serving text ads, and it did that exceptionally well. Using Apache, `mod_plsql`, and some clever networking and content-switching tricks, we could serve more than a billion advertisements a day. The reporting requirements were straightforward: impressions and clickthroughs.
 
-Then came rich media.
+Then rich media arrived, and an advertisement was no longer a piece of text and a destination URL. It was a small web application with images, video, animation, and interactive controls. Clients wanted us to measure expansions, video completions, and user interactions that didn't fit our existing reporting model. Initially, the company tried to shoehorn those requirements into its existing infrastructure, which raised an uncomfortable set of questions: where do the creative assets live, how does an ad expand beyond its iframe, and how do you report all those extra events without stalling the page?
 
-Suddenly, an advertisement wasn't just a piece of text and a destination URL. It was a little web application with images, video, animation, and interactive elements. We needed to measure expansions, video completions, interactions, and other events that didn't fit neatly into our existing reporting model.
+Those first attempts happened before I joined, and they were the reason I was hired. The company was blowing past campaign deadlines trying to get its first rich-media format out the door. Naturally, they had picked the hardest one: an expanding video creative served inside an iframe. Within 24 hours of starting, I got something working that saved the deadline by exploiting a browser quirk of the time to break out of the iframe and resize it from its parent page. Because that relied on an overlooked security hole, we later replaced it with proper cross-origin messaging using `postMessage`.
 
-Initially, the company tried to shoehorn these new requirements into its existing infrastructure. That raised an uncomfortable number of questions. Where do the creative assets live? How does an advertisement expand beyond its iframe? Where do all those additional metrics get reported? How do we collect them without interrupting the user experience?
+Fixing that first creative was only the start. Once we saw what rich media actually demanded, we added the pieces that earned their keep: a dedicated Node.js reporting service to collect rich-media metrics, CDNs and edge caching to distribute heavy assets, and a client-side JavaScript library to send reports asynchronously out of the ad's critical path. Each addition had a clear job tied to a real requirement.
 
-Our wonderfully simple architecture had encountered a more complicated problem.
-
-Those first attempts came before I got there, and they were the reason I was hired. The company was blowing past campaign deadlines trying to get everything working. Naturally, they had picked the most difficult format for their first go: an expanding video creative served from within an iframe. Within 24 hours of arriving, I had something working that kept the client happy and addressed the deadline. I used a browser quirk of the time to break out of the iframe, so I could resize it from its containing parent.
-
-That solution was abusing an overlooked security hole, so we later replaced it with proper cross-origin communication between the iframe and its parent using `postMessage`.
-
-Fixing that one creative was only the start. So we added complexity.
-
-We built a dedicated Node.js reporting service whose job was to accept metrics from rich media advertisements. We introduced CDNs and edge caching to distribute creative assets. We developed a client-side JavaScript library that handled reporting automatically and asynchronously, keeping that work out of the critical path of the advertisement itself.
-
-Each addition addressed a concrete requirement. Each had a recognizable job and a reason to exist.
-
-Mediaplex taught me that architectures must evolve when the nature of the problem changes. Our original one had already shown that simplicity could operate at extraordinary scale.
-
-Serving billions of simple advertisements and serving billions of interactive advertisements are fundamentally different engineering problems, even if the traffic numbers look the same.
-
-The complexity budget had grown because the problem had grown.
+Mediaplex taught me that simplicity can run at extraordinary scale, and that an architecture still has to evolve when the problem changes shape. Serving billions of text ads and serving billions of interactive ads are fundamentally different engineering problems, even when the traffic graph looks the same.
 
 ### Deleting code is part of the job
 
-Complexity on demand runs in reverse too.
+Complexity on demand runs in reverse too. When two components drift close enough that maintaining both hurts, collapse them into one. When a native browser feature such as `<dialog>`, container queries, or `structuredClone` reaches your supported browsers, rip out the polyfill or custom utility it replaces. When an experiment gets shelved, delete its scaffolding instead of leaving dead abstractions behind "just in case."
 
-When two components drift close enough that maintaining both hurts, collapse them into one. When a native browser feature (like `<dialog>`, container queries, or `structuredClone`) reaches your supported browsers, rip out the polyfill or custom utility it replaces. When an experiment gets shelved, delete its scaffolding instead of leaving dead abstractions behind "just in case."
-
-Removing code rarely shows up nicely in a sprint demo. Nobody throws a party for the dependency you didn't upgrade or the bug that couldn't happen because the layer no longer exists. Yet over a five-year codebase, aggressive pruning is what keeps small teams moving at small-team speed.
+Removing code rarely shows up nicely in a sprint demo. Nobody throws a party for the dependency you didn't upgrade or the bug that couldn't happen because the layer no longer exists. Yet over a five-year codebase, steady pruning is what keeps small teams moving at small-team speed.
 
 ### Profile before you "optimize"
 
@@ -1320,32 +1254,28 @@ Fix the bottleneck the profiler shows you:
 - **Heavy CPU work:** move parsing, audio, or simulation math into a Web Worker.
 - **Slow loads:** check DevTools' Network waterfall and parallelize independent requests or bundle/preload hot modules if request chains are hurting load time.
 
-And if a focused library or framework solves a gnarly rendering bottleneck cleaner than your hand-rolled code, use it. Users care whether the screen responds smoothly, however you got there.
-
 ### Quality isn't optional overhead
 
-Keeping a codebase lean is supposed to give you *more* room for fundamentals, never less:
+Keeping a codebase lean is supposed to give you *more* room for fundamentals, not less:
 
-- **Accessibility:** Native buttons, inputs, links, and labels carry you a long way, yet custom widgets still need visible focus rings, proper keyboard handling, sensible modal focus management, and clear `aria-live` updates. If a complex widget (like a full combobox or date-range picker) takes weeks to get right for screen readers, adopting a battle-tested accessible component is the smarter spend of your complexity budget.
-- **Trust boundaries:** A three-file vanilla JS app can be wide open to XSS or broken auth just as easily as a massive SPA. Users own their browser, so client validation is purely UX; authorization and integrity checks live on the server. Keep untrusted strings in `textContent`, validate server responses at the boundary, and stick to the vetted security practices from Chapter 2.
+- **Accessibility:** Native buttons, inputs, links, and labels carry you a long way, yet custom widgets still need visible focus rings, keyboard handling, modal focus management, and `aria-live` updates.
+- **Trust boundaries:** A three-file vanilla JS app can be wide open to XSS or broken auth just as easily as a massive SPA. Users own their browser, so client validation is purely UX; authorization and integrity checks live on the server. Keep untrusted strings in `textContent` and validate server responses at the boundary.
 
 ### Server rendering is often the cleanest choice
 
 Nothing about browser-native development forces you to render every page in client-side JavaScript.
 
-If you're building content pages, public event listings, docs, or mostly form-driven admin screens, rendering clean HTML on the server and sprinkling in small browser modules or custom elements where interactivity pays off is hard to beat. Links work natively, the server can send usable HTML without waiting for client rendering, and you avoid many state serialization, client routing, and hydration complications.
+If you're building content pages, public event listings, docs, or mostly form-driven admin screens, rendering clean HTML on the server and sprinkling in small browser modules or custom elements where interactivity pays off is hard to beat. Links work natively, the server sends usable HTML without waiting for client rendering, and you avoid state serialization, client routing, and hydration headaches.
 
-Save rich client-side runtimes for screens that behave like interactive applications: editors, live consoles, games, offline-capable tools. Mixing server-rendered HTML with client-side Web Components is one useful way to combine the two halves of the web.
+Save rich client-side runtimes for screens that behave like interactive applications: editors, live consoles, games, offline-capable tools. Mixing server-rendered HTML with client-side Web Components lets you use both halves of the web where each fits best.
 
 ### What about a fifty-developer team?
 
 The fair pushback to lightweight stacks is always scale: two engineers can stay aligned over coffee, while fifty engineers need guardrails or you end up with fifty incompatible mini-frameworks inside one repo.
 
-That's completely true. Where teams get tripped up is assuming an all-in-one frontend framework is the *only* guardrail that works.
+That's true. Where teams get tripped up is assuming an all-in-one frontend framework is the *only* guardrail that works.
 
-Large teams stay coherent through **clear boundaries and boring shared agreements**: documented component and API contracts, a small shared design-token stylesheet, automated linting and browser regression tests, a handful of reference component patterns, and clear code ownership. A framework can bundle some of those habits for you, and for some large orgs, that trade is worth every byte. It just can't draw clean boundaries for you.
-
-Grow the guardrails alongside the team, strengthen the contracts at the boundaries, and choose tooling based on the coordination and quality benefits your team needs.
+Large teams stay coherent through **clear boundaries and boring shared agreements**: documented component and API contracts, a small shared design-token stylesheet, automated linting and browser regression tests, a handful of reference component patterns, and clear code ownership. A framework can bundle some of those habits for you, though it still can't draw clean boundaries for you. Grow the guardrails alongside the team and strengthen the contracts where groups meet.
 
 ---
 
@@ -1369,15 +1299,15 @@ You can't freeze the world around your software. Operating systems tighten secur
 
 A single vendor's library or runtime lives on that vendor's roadmap. When priorities shift, Flash gets retired, or a framework drops a major version and rewrites its mental model, everyone downstream pays the bill.
 
-Web standards move slowly, sometimes frustratingly slowly, and that slowness is a superpower. URLs, HTTP, semantic HTML, CSS, ES modules, JSON, and standard DOM events don't belong to one company. Dozens of implementations and billions of pages depend on them continuing to work. Building your boundaries out of standards doesn't guarantee immortality, yet it shifts the odds dramatically in your favor.
+Web standards move slowly, sometimes frustratingly slowly, and that slowness is a superpower. URLs, HTTP, semantic HTML, CSS, ES modules, JSON, and standard DOM events don't belong to one company. Dozens of implementations and billions of pages depend on them continuing to work. Building your boundaries out of standards doesn't guarantee immortality, yet it shifts the odds strongly in your favor.
 
 ### Keep the data readable after the app is gone
 
-Ask one brutal question about anything you build: **if this application disappears tomorrow, what happens to the user's work?**
+Ask one blunt question about anything you build: **if this application disappears tomorrow, what happens to the user's work?**
 
 For creative tools and business systems alike, the data almost always matters longer than the UI wrapped around it. Documents, timelines, music, customer records, and financial ledgers shouldn't be trapped inside an undocumented binary blob or a framework's private serialized store.
 
-That's why I love human-readable text formats wherever they fit: JSON, plain text, declarative timeline specs (which we'll look at in Qew Studio in Chapter 12). Binary formats obviously win for images, audio, video, and high-volume datasets. Wherever humans create, inspect, version-control, or migrate work, keep the canonical representation clean, documented, and independent of today's editor.
+That's why I love human-readable text formats wherever they fit: JSON, plain text, and declarative timeline specs like the one in Qew Studio (Chapter 12). Binary formats obviously win for images, audio, video, and high-volume datasets. Wherever humans create, inspect, version-control, or migrate work, keep the canonical representation clean, documented, and independent of today's editor.
 
 For database-backed systems, treat **clean data export** as a first-class feature, not an afterthought. A documented schema and portable JSON or CSV export respect the people trusting your software with their work.
 
@@ -1387,7 +1317,7 @@ If you used the web in the 1990s and 2000s, you remember how normal it was for d
 
 None of those protocols were utopias; spam, moderation, and rough UX caused headaches. Still, they gave users something rare: the ability to pick a different client without abandoning their data or their network.
 
-Application architecture faces the same trade-off on a smaller scale. Adopting a slick, all-encompassing framework or proprietary cloud platform can feel effortless on day one, right up until you realize every component, route, query, and test is written in its private dialect. Sometimes that convenience is a great bargain. Just never sign away portability by accident.
+Application architecture faces the same trade-off on a smaller scale. Adopting an all-encompassing framework or proprietary cloud platform can feel effortless on day one, right up until you realize every component, route, query, and test is written in its private dialect. Sometimes that convenience is worth the lock-in. Just never sign away portability by accident.
 
 ### Build for the engineer five years from now
 
@@ -1398,7 +1328,7 @@ Can they figure out how to run it in five minutes? Can they tell which interface
 You don't need a 400-page wiki (and I say that as someone who has written more documentation than is strictly healthy). Leave behind a few small artifacts:
 
 - A concise README with exact local setup and run commands.
-- Pinned, verifiable references (or vendored copies) for external dependencies.
+- Pinned, verifiable references or vendored copies for external dependencies.
 - Documented data formats, schemas, and migration scripts.
 - Fast tests covering core business rules without live external dependencies.
 - A repeatable deployment and rollback procedure.
@@ -1411,15 +1341,15 @@ None of those require a heavy stack, and every single one pays off the day you o
 
 Longevity depends on knowing *where* change is cheap and *where* change hurts others.
 
-Inside a component or behind a service boundary, refactor ruthlessly: swap a rendering technique, tune a SQL index, replace a vendored helper behind an adapter. At your public boundaries (HTTP APIs, saved file formats, published custom element events, database exports), move carefully: prefer additive changes, version breaking transitions explicitly, and give consumers a clear migration path.
+Inside a component or behind a service boundary, refactor freely: swap a rendering technique, tune a SQL index, replace a vendored helper behind an adapter. At your public boundaries, move carefully: keep HTTP APIs, saved file formats, published custom element events, and database exports additive where you can, version breaking transitions explicitly, and give consumers a clear migration path.
 
 ### The right to walk away
 
-When you evaluate any tool, framework, or platform, the most underrated question isn't *"How fast can I start using this?"* It's **"How hard is it to stop using this?"**
+When you evaluate any tool, framework, or platform, ask **"How hard is it to stop using this?"** right alongside *"How fast can I start?"*
 
 Can you export your data cleanly? Can you replace one piece without rewriting the rest? Can you self-host if pricing changes? Can you read the code that runs in production?
 
-Everything in Parts I through III comes down to that kind of engineering freedom. A framework can be part of a long-lived system when its boundaries are clear and the cost of change is understood. Any architecture sounds clean until you measure what it weighs and build non-trivial applications with it.
+Everything in Parts I through III comes down to that kind of engineering freedom. Still, any architecture sounds clean on paper until you measure what it weighs and build real applications with it.
 
 That brings us to Part IV: prove it.
 
@@ -1448,7 +1378,7 @@ Both apps talk to the exact same local JSON API server and implement the exact s
 - Inline edit panel with client- and server-side validation (`PATCH /api/bookings/:id`), disabled submit state while saving, clear loading/error/empty banners, and keyboard focus management.
 - Identical visual styling (`styles.css`), identical pure validation and summary logic (`domain.js`), and identical HTTP client code (`api.js`).
 
-Crucially, the React version is **lean and idiomatic**: just `react`, `react-dom`, `vite`, and `@vitejs/plugin-react`. No router, no state library, no CSS-in-JS, no component kit. And we measure React's **minified, tree-shaken production build** (`vite build`), never dev mode.
+The React version is **lean and idiomatic**: just `react`, `react-dom`, `vite`, and `@vitejs/plugin-react`. No router, no state library, no CSS-in-JS, no component kit. And we measure React's **minified, tree-shaken production build** (`vite build`), never dev mode.
 
 ### The numbers
 
@@ -1474,7 +1404,7 @@ Look at the breakdown file by file:
 - **Browser-native deployed files (raw / gzip-9):** `index.html` (3,066 / 953 B), `styles.css` (2,334 / 906 B), `app.js` (6,249 / 1,802 B), `domain.js` (1,289 / 594 B), `api.js` (899 / 447 B). Notice that this is **unminified source code** served straight off disk, and it is still about 4.7 KB gzipped in total.
 - **React + Vite deployed files (raw / gzip-9):** `index.html` (388 / 271 B), `assets/index-DnYkROXQ.css` (1,934 / 820 B), `assets/index-BlAihWqb.js` (229,046 / 71,305 B).
 
-Even with no extra runtime libraries (no router, no Redux, no date library, no UI kit), this React + Vite implementation used **115 development/install packages, 38.7 MB across 2,273 files on disk, and about 25× more gzipped JavaScript** in the deployed artifact. Those are measurements of these two implementations and configurations, not fixed costs for every React or browser-native application.
+Even without a router, Redux, date library, or UI kit, this React + Vite implementation pulled in **115 packages, 38.7 MB across 2,273 files on disk, and about 25× more gzipped JavaScript** in the deployed artifact. Those are measurements of these two implementations and configurations, not fixed costs for every React or browser-native application.
 
 ### Publish the inconvenient parts too
 
@@ -1486,14 +1416,14 @@ If you only stare at the bottom rows of that table, it looks like a blowout. Loo
 For a single screen like this, manual DOM rendering is completely manageable: just 230 lines of clear, readable JavaScript. Stretch that screen into a deeply interactive editor with twenty interdependent panels and live cross-filtering, and React's declarative rendering may save enough engineering effort to justify those 71 kilobytes. We haven't measured such an editor here.
 
 **2. Vite gave us fewer files and content-hashed caching for free.**
-The React build produced 3 files (`index.html`, one hashed CSS file, one hashed JS bundle). You can serve `assets/index-*.js` with `Cache-Control: public, max-age=31536000, immutable` safely on day one. The browser-native version serves 5 unbundled files at static URLs. They are fast over HTTP/2, but if you want aggressive immutable caching without stale-file bugs, you still need a versioning or deploy-manifest step.
+The React build produced 3 files (`index.html`, one hashed CSS file, one hashed JS bundle). You can serve `assets/index-*.js` with `Cache-Control: public, max-age=31536000, immutable` safely on day one. The browser-native version serves 5 unbundled files at static URLs. They are fast over HTTP/2, but if you want long-lived immutable caching without stale-file bugs, you still need a versioning or deploy-manifest step.
 
 **3. These numbers don't measure everything.**
 Setup, disk, build, and transfer weight are objective and reproducible, which is why they're easy to publish cleanly. They do *not* measure cold-start browser paint latency on a low-end phone, runtime frame drops under 5,000 rows, or how fast an unfamiliar developer adds a new feature six months later. The measurement script also regenerates the npm lockfile during a clean install; a future run can resolve different package versions or take a different amount of time. The recorded versions and results are a snapshot, not a promise that the same totals will hold indefinitely.
 
 ### How to measure the rest on your own apps
 
-Before you argue over architecture inside your own team, measure across six distinct categories and never collapse them into one fake score:
+Before you argue over architecture inside your own team, measure across six categories and never collapse them into one fake score:
 
 | Category | What to measure |
 |---|---|
@@ -1506,7 +1436,7 @@ Before you argue over architecture inside your own team, measure across six dist
 
 That last row rarely shows up in synthetic benchmarks, yet it's the one that bites hardest in real life. Look back at our table: `native/` has **0 packages** that can deprecate, break on a Node upgrade, or trigger a transitive security audit next year. `react/` has **115**, before you've even installed a router or a form library.
 
-For this screen, we know exactly what we traded: the native version shipped less code without a required build, while React used slightly fewer source lines and Vite produced a conveniently cacheable artifact. What we don't know is the long-term cost of maintaining either approach in your organization. If your established React component library or developer experience saves enough time, that runtime may be a bargain. Measuring both sides honestly lets you make that call on evidence instead of guessing.
+For this screen, we know exactly what we traded: the native version shipped less code without a required build, while React used slightly fewer source lines and Vite produced a conveniently cacheable artifact. What we don't know is the long-term cost of maintaining either approach in your organization. Measuring both sides honestly lets you make that call on evidence instead of habit.
 
 ---
 
@@ -1534,7 +1464,7 @@ GX started for a completely unglamorous reason: I was between roles, looking for
 
 I'd also been carrying around an itch for years: why aren't more game engines truly composable? Why not build them around a core simulation so you can swap the renderer out and look at the exact same game in 2D, 3D, first-person, third-person, or even text-only?
 
-I built GX in vanilla JavaScript, native ES modules, and WebGL, and used it to ship five distinct incremental exploration games: desert excavation in *One Trillion Grains*, orbital salvage in *Orbital Janitor*, prospecting in *Gold Fever*, clearing snow in *Snowbound*, and mowing lawns in *Grass Roots*.
+I built GX in vanilla JavaScript, native ES modules, and WebGL, and used it to ship five incremental exploration games: desert excavation in *One Trillion Grains*, orbital salvage in *Orbital Janitor*, prospecting in *Gold Fever*, clearing snow in *Snowbound*, and mowing lawns in *Grass Roots*.
 
 The architectural win is the wall between the simulation and everything visual:
 
@@ -1551,7 +1481,7 @@ World     Renderer     UI / input / audio
 adapter
 ```
 
-Because the simulation systems (inventories, economics, recipes, discovery, progression, automation) never touch the DOM or WebGL, I can run fast economy and simulation tests headless in Node, while Playwright handles browser regression checks as a dev-only dependency. None of that test machinery ever ships to players.
+Because the simulation systems for inventories, economics, recipes, discovery, progression, and automation never touch the DOM or WebGL, I can run fast economy and simulation tests headless in Node, while Playwright handles browser regression checks as a dev-only dependency. None of that test tooling ever ships to players.
 
 Building five different games on one engine also taught me where generalization hurts. When I added layer compaction globally, it subtly broke *Gold Fever*'s prospecting balance, so it had to become opt-in. Optimization passes that sped up one game slowed down another. And writing directly against WebGL means owning the graphics plumbing yourself. That is a worthwhile trade for a focused family of games, and a terrible idea if what you need is a general-purpose 3D engine like Godot or Unreal.
 
@@ -1565,7 +1495,7 @@ I built **CURTV** (pronounced *"See-Your-TeeVee"*, at [curtv.com/crvideo/channel
 
 Then I started putting together additional channels of my own using public-domain footage from the Internet Archive, including **"Film Day at School,"** playing the kind of old educational movies hungover teachers used to roll out on the classroom AV cart.
 
-That's where I hit an unexpected wall. Those old films all had wildly different running times. To pad them out and make the lineup feel fluid and programmed like real television, I needed simple bumpers and intermission cards: a background image, a looping audio track, and a bit of animated text on screen.
+That's where I hit an unexpected wall. Those old films all had very different running times. To pad them out and make the lineup feel fluid and programmed like real television, I needed simple bumpers and intermission cards: a background image, a looping audio track, and a bit of animated text on screen.
 
 I was surprised to find there was no standard, human-readable way to describe that. Your choices jumped straight from hand-coding raw HTML all the way to heavyweight tools like PowerPoint or After Effects.
 
@@ -1581,7 +1511,7 @@ Qew also illustrates a practical boundary around "no build": during development,
 
 Live music venues run on messy, intertwined workflows: an inquiry comes in, turns into a booking, becomes an event with contracts and production specs, runs through doors and soundcheck, and ends in financial settlement.
 
-For **Backstage**, I wanted the technology stack to stay aggressively ordinary so all my attention stayed on that business spine: a PHP backend serving JSON endpoints, MySQL/MariaDB storing the records (the boring database I argued for in Chapter 6), and a browser-native HTML, CSS, and Web Components frontend wired together with a pinned PAN module.
+For **Backstage**, I wanted the technology stack to stay deliberately ordinary so all my attention stayed on that business spine: a PHP backend serving JSON endpoints, MySQL/MariaDB storing the records (the boring database I argued for in Chapter 6), and a browser-native HTML, CSS, and Web Components frontend wired together with a pinned PAN module.
 
 Because the API boundary stays clean, a compact mobile door-check view and a dense office booking dashboard can share the exact same backend rules without sharing a bloated single-page shell.
 
@@ -1591,7 +1521,7 @@ Backstage is still a working prototype, and building it was humbling: stripping 
 
 ### The thread connecting all four
 
-These are four completely different domains: a component bus, a multi-view WebGL game engine, a declarative TV-bumper and animation language, and a live-venue booking platform. Every one of them rests on the same habit: keep the core contracts small, keep the data readable, evaluate what the platform can already do, and pay for complexity where it helps. They show that this path can work for several real applications. They don't settle which stack you should choose for yours.
+These are four completely different domains: a component bus, a multi-view WebGL game engine, a declarative TV-bumper and animation language, and a live-venue booking platform. Every one of them rests on the same habit: keep the core contracts small, keep the data readable, check what the platform can already do, and pay for complexity only where it solves a problem you actually have.
 
 ---
 
@@ -1599,29 +1529,19 @@ These are four completely different domains: a component bus, a multi-view WebGL
 
 For most of my career, pulling in a massive third-party library for a tiny feature was a rational financial trade. Even if you only needed five percent of a library, installing it took thirty seconds, while paying an engineer to build, debug, and test a narrow custom replacement could eat a week.
 
-AI coding tools can change that equation.
-
-Models still don't spit out flawless code. What's changed in my work is that drafting and iterating on a focused module can take far less time. Reviewing it, verifying its behavior, handling security and preserving its long-term ownership remain our responsibilities. AI can help maintain dependencies too, so the decision still comes down to total cost.
+AI coding tools shift that equation. Models don't produce flawless code, and reviewing, verifying, and maintaining whatever lands in the repo is still on us. What has changed is the upfront cost of drafting and testing a small, purpose-built module.
 
 ### The new build-vs-buy math
 
-Suppose you need a bespoke interactive chart, a small timeline scrubber, or a clean keyboard-accessible filter bar.
+Think about the middle tier of UI and utility code: a timeline scrubber for a tool like Qew Studio, a keyboard-accessible filter bar like the Venue Bookings screen in Chapter 11, or a focused Canvas chart that only needs two plot types.
 
-Five years ago, writing it from scratch against raw Canvas, SVG, or DOM APIs meant burning days on boilerplate and edge cases, so you imported a heavy general-purpose library and accepted its conventions forever.
-
-Today, you can spec the exact contract, constraints, and edge cases, have a coding assistant draft a 100-line browser-native module alongside targeted unit tests, inspect every line yourself, and tighten it until it does *only* what your application needs. You might end up owning a hundred lines of readable code instead of importing a large abstraction. If the generated module fails to cover important edge cases that a tested library already handles, that bargain can disappear quickly.
-
-That doesn't mean rolling your own crypto, compilers, or databases. The boundaries from Chapter 2 haven't budged. It means the middle ground of everyday UI and utility code no longer forces you into a false choice between three weeks of manual grind and a bloated dependency tree.
+Five years ago, writing that against raw Canvas, SVG, or DOM APIs meant burning days on boilerplate and edge cases, so you imported a heavy general-purpose library and lived with its conventions forever. Today, you can spell out the contract and edge cases, have a coding assistant draft a hundred-line browser-native module along with Node unit tests, read every line yourself, and tighten it until it does only what your app needs. That only holds if the generated module actually covers the real edge cases; a sloppy custom widget is still worse than a tested library. Still, everyday UI work no longer forces a choice between three weeks of manual grind and a 50-kilobyte dependency.
 
 ### The trap: industrial-speed over-engineering
 
-There is a flip side, and it's already flooding production repos everywhere.
+The flip side is already flooding production repos. Coding models trained on a decade of modern web projects have absorbed every heavy default in the industry. Ask an assistant to *"build a booking dashboard"* without constraints, and it will happily scaffold a framework, a bundler, three state libraries, a component kit, and six layers of service-factory boilerplate in forty-five seconds. You can now generate unnecessary architecture far faster than anyone on the team can read or maintain it.
 
-Coding models trained on a decade of modern web repos have internalized every heavy default in the industry. Ask an assistant to *"build a booking dashboard"* without constraints, and it will happily scaffold a framework, a bundler, three state libraries, a component kit, and six layers of service-factory boilerplate in forty-five seconds.
-
-AI lets you generate unnecessary architecture far faster than you can understand or maintain it.
-
-When I work with coding assistants, I spell out the architectural boundaries upfront:
+When I work with coding assistants, I write the architectural boundaries into the prompt upfront:
 
 ```text
 Build the bookings filter in plain HTML, CSS, and ES modules.
@@ -1631,88 +1551,72 @@ Do not add any runtime dependency unless you first justify what gap it closes.
 Include Node unit tests for empty, invalid, and stale-response cases.
 ```
 
-That short spec still allows libraries, but the tool has to justify the weight first.
+That short spec doesn't forbid libraries; it just forces the tool to justify the weight before installing anything.
 
 ### Work in small diffs and use AI to delete code
 
-A model can dump a thousand lines into your repo in ten seconds. Reading and verifying a thousand lines still takes human focus. Ask for small, coherent units: define one contract, write one module, run the tests, read every line, then move on.
+A model can dump a thousand lines into a repo in ten seconds, while reading and verifying a thousand lines still takes human concentration. Ask for small, coherent pieces: define one contract, write one module, run the tests, read every line, then move on.
 
-Pointing AI in the *opposite* direction is just as valuable and wildly underused: **deletion**. Ask it to audit a dependency tree for packages replaceable by native browser APIs, strip redundant wrapper layers, simplify a tangled module, or write characterization tests so you can safely rip out an old library. Removing 400 lines of glue code is one of the best outputs an AI assistant can produce.
+Pointing AI in the opposite direction is just as useful and still underused: **deletion**. Have it audit a dependency tree for packages replaceable by native browser APIs, strip redundant wrapper layers, simplify a tangled module, or write characterization tests so you can rip out an old library safely. Deleting 400 lines of glue code is some of the best work an assistant can do.
 
 ### From bloated Swiss-army SaaS to tailored views
 
-There is a bigger shift coming too, and it excites me more than faster autocomplete.
+A bigger change is underway beyond faster coding. Software spent decades cramming very different users into giant, one-size-fits-all SaaS apps because building separate interfaces was too expensive. Everyone paid for 200 features they ignored and clicked through menus designed for somebody else's job.
 
-Software spent decades forcing wildly different users into giant, one-size-fits-all SaaS products because building custom interfaces was too expensive. Everyone paid for 200 features they didn't touch and spent hours clicking through menus designed for somebody else's job.
-
-Think about a live music venue backed by a clean, authoritative API like Backstage:
+Look at a live music venue backed by an API like Backstage:
 - The **booker** cares about open dates, holds, offers, and pending contracts.
 - The **sound engineer** cares about stage plots, input lists, load-in times, and gear notes.
-- **Door staff** just want a dead-simple ticket scan and a `<door-counter>` that works in a dark hallway on flaky Wi-Fi.
+- **Door staff** want a fast ticket scan and a `<door-counter>` that survives a dark hallway and flaky Wi-Fi.
 - The **house manager** wants live capacity, show timing, and immediate exceptions.
 
-These four people do completely different jobs. Why on earth are we cramming all of them into the same sprawling dashboard?
+Those four people do completely different jobs. Putting all of them into one crowded dashboard only made sense when each new screen cost weeks of frontend engineering. Once authoritative rules and permissions live on the backend and UI pieces are small browser-native modules, AI makes building and refining focused, role-specific interfaces cheap. Instead of one Swiss-army app nobody loves, you can ship small, sharp tools shaped around the person using them, as long as the server stays the sole authority on permissions and data integrity.
 
-When authoritative rules and permissions live cleanly on the backend, and UI pieces are small, composable browser-native modules, AI makes building and refining focused, role-specific interfaces cheap. Instead of one bloated Swiss-army app nobody loves, you ship small, sharp tools shaped around the person using them.
+### Standards are an AI advantage too
 
-That only works if your backend contracts and permissions are sound. A tailored or AI-assisted view must never invent an authorization rule the server doesn't enforce.
+Stable contracts also pay off with coding assistants. In practice, models handle standard browser APIs far more reliably than frameworks whose idioms shift every couple of years.
 
-### Standards are an AI superpower too
+HTML, CSS, DOM events, Fetch, ES modules, and SQL have decades of consistent documentation and don't rewrite their core patterns every eighteen months. Contrast that with framework code where an assistant mixes React 17 habits, React 19 hooks, Next.js Pages Router, and App Router in the same file. Stable interfaces help both the next engineer and the tools working alongside them.
 
-Here's another reason to favor stable contracts: in my experience, coding assistants often have an easier time working with well-established browser APIs than with a framework whose conventions have shifted between releases.
-
-HTML, CSS, DOM events, Fetch, ES modules, and SQL have decades of clean, stable documentation and don't break their core idioms every eighteen months. Contrast that with framework APIs where the model mixes up React 17 patterns, React 19 hooks, Next.js Pages Router, and App Router in the same file. Stable, documented interfaces help both the next engineer and the AI tools working alongside them. Pin the context and verify the result.
-
-AI changes the speed of writing code. It doesn't change who is on the hook for choosing the right problem, protecting user data, verifying edge cases, and keeping the system alive five years from now.
+Writing code is cheaper now. Deciding what belongs in the system, verifying edge cases, protecting user data, and keeping the software running five years from now are still our job.
 
 ---
 
 ## Chapter 14: Making Complexity Intentional
 
-When I walked away from the default modern stack, I expected to miss things.
+When I walked away from the default modern stack, I expected to miss things. What I found instead was that I could build a component bus, a WebGL game engine, a declarative broadcast and media studio, and a venue platform with less friction and a much more direct connection to the code I wrote. I had a great time building them, and I could see firsthand what worked and where the native platform ran out of road.
 
-What I found instead was that I could build a component bus, a WebGL game engine, a declarative broadcast and media studio, and a venue platform with less friction and a much more direct connection to the code I wrote. I had a great time building them. I didn't need to persuade myself that I was using the right architecture; I could see for myself what worked and what didn't.
+That experience is why I wrote this book. You don't have to take my word for any of it; the whole point is running the test yourself instead of inheriting a stack because everyone else already did.
 
-That experience is the reason I wrote this book. Yours may be different. The useful part is running the experiment rather than accepting an answer because everyone else has already accepted it.
+### Ten rules of thumb
 
-### Ten principles
-
-1. **Evaluate the platform you have today.** Check what HTML, CSS, JavaScript, and native Web APIs already provide, within the support requirements of your users.
-2. **Understand how the stack got here.** Ask what problem each layer originally solved and what problem it solves for you now.
-3. **Choose the right kind of complexity.** Count the benefits and costs of every dependency, including collaboration, correctness, accessibility, maintenance and deployment.
-4. **Keep source runnable whenever practical.** Prefer a short feedback loop and a clear path from authored code to runtime behavior. Use compilation and optimization when they provide a worthwhile return.
-5. **Match tooling to the app and the team.** A small public form and a deeply interactive collaborative editor may call for very different stacks. Familiar conventions can be as valuable as technical capabilities.
-6. **Compose small pieces around explicit contracts.** Keep domain logic independent of the UI and preserve stable interfaces between parts.
-7. **Never economize on fundamentals.** Use proven tools where correctness, security, data integrity and accessibility depend on them. A short dependency list is a poor substitute for quality.
-8. **Make reversible choices, and name when to revisit them.** Plan ahead for critical foundations; add or remove optional layers where the evidence supports doing so.
-9. **Measure honestly.** Compare install weight, shipped bytes, real browser traces, developer experience and maintenance. Publish the inconvenient results too.
-10. **Protect your right to change direction.** Keep data readable, isolate external tools where it makes sense, and document how to run the system.
-
-These principles can lead to a browser-native application or to an application built with a framework. Either can be an intentional stack.
+1. **Check the browser first.** Look at what HTML, CSS, JavaScript, and native Web APIs already ship for your supported browsers before installing anything.
+2. **Know why each layer is there.** Ask what problem a tool originally solved and whether you still have that problem.
+3. **Price the full lifetime of a dependency.** Count upgrades, debugging, onboarding, and exit costs, not just the thirty seconds it takes to run `npm install`.
+4. **Keep source runnable when you can.** A short loop from editor to browser is hard to beat; add a compiler or bundler when measurements or language needs actually pay for it.
+5. **Size the stack to the app and team.** A public inquiry form and a twenty-panel collaborative editor don't need the same architecture.
+6. **Keep domain logic out of the DOM.** Draw clean contracts between data, services, and UI so you can test business rules directly and swap views later.
+7. **Don't cut corners on fundamentals.** A zero-dependency repo is worthless if it ships broken security, bad data, or an unusable keyboard flow.
+8. **Design foundations upfront; delay everything else.** Lock down tenancy, auth, and data ownership early, and write down what evidence would make you add or remove optional layers later.
+9. **Measure honestly.** Track install weight, shipped bytes, real browser behavior, and maintenance effort, and include the numbers that don't flatter your favorite approach.
+10. **Keep an exit door.** Store user data in readable formats, wrap third-party libraries behind small adapters, and leave enough notes for the engineer who opens the repo five years from now.
 
 ### The one-project challenge
 
 If you've spent the last decade building exclusively inside frameworks, try one small experiment.
 
-Pick a real project, perhaps an internal tool, personal utility or small dashboard, and take an inventory of its requirements. If it is small enough to do so safely, start with an `index.html`, a stylesheet and a couple of ES modules on a plain HTTP server. Discover what the browser already gives you. Keep a running note of the gaps.
+Pick a real project, maybe an internal tool, personal utility, or small dashboard, and list what it actually has to do. Start with an `index.html`, a stylesheet, and a couple of ES modules behind a plain HTTP server. See how far the browser carries you, and keep a running note of the gaps.
 
-When you encounter friction, ask whether the platform has an API you haven't explored yet, whether a focused library can help, or whether a framework would simplify the whole set of requirements. If the last option makes sense, try it. For an existing application, one independently testable feature or component is an equally useful experiment; there's no reason to rewrite the application to prove a point.
+When you hit real friction, ask whether a native API covers it, whether a focused library solves it, or whether a framework would simplify the whole job. If you don't control the stack at work, run the smaller version from Chapter 3: keep the team's framework in place, pick one ticket where a native browser feature replaces extra code or a new dependency, verify it against the team's bar, and send it through normal code review.
 
-If you don't control the stack at work, take the smaller version of the challenge from Chapter 3. Keep the framework and the team's standards in place. Pick one feature where a native capability might replace extra code or a proposed dependency. Implement it, verify it against the established requirements, and put it through a normal code review. If the first attempt is less clear or less reliable, keep the established approach. If it succeeds, you have something other engineers can try without asking for permission to rewrite the application.
-
-When you're done, look back at these questions:
+When the dust settles, ask five questions:
 
 - Which problems were already solved by the browser?
-- Which capabilities did my usual tools provide that I missed?
-- What did each approach cost in development time, verification, debugging and delivery?
-- Would another engineer be able to run, understand and modify this system after I've moved on?
-- What would have to change for me to choose a different architecture?
+- What did my usual tools give me that I genuinely missed?
+- What did each approach cost in development time, debugging, and delivery?
+- Could another engineer clone, run, and change this code a year from now without fighting the toolchain?
+- What would have to change for me to pick a different architecture next time?
 
-Maybe you'll conclude your usual framework is worth every kilobyte. Great, now you know why. Or you might discover that some of the tooling you thought was essential doesn't solve any problem this particular application has.
-
-We inherited a stack made up of decades of reasonable decisions. We have the opportunity to make the next decision deliberately.
-
-Open your editor and build something. The web grew up. We get to build like it.
+We inherited a stack made up of decades of reasonable historical workarounds. Next time you start a project, open a blank file, look at the problem in front of you, and choose the stack on purpose.
 
 ---
 
@@ -1774,7 +1678,7 @@ Hummingbirds are native to the Americas, with the greatest diversity in the trop
 
 What sets hummingbirds apart is their extraordinary maneuverability. They can remain suspended in midair, fly backward, and make abrupt changes in direction. Their wings beat dozens of times a second, producing the distinctive hum that gives the birds their name. Many species also have iridescent throat feathers, or gorgets, whose brilliant colors can appear or disappear as the angle of the light changes.
 
-Such aerial acrobatics come with an enormous appetite. Hummingbirds feed largely on nectar and supplement their diet with small insects. To conserve energy, many can enter a state called torpor, during which their body temperature and metabolic rate fall considerably.
+Such aerial acrobatics come with an enormous appetite. Hummingbirds feed largely on nectar and supplement their diet with small insects. To conserve energy, many can enter a state called torpor, during which their body temperature and metabolic rate drop sharply.
 
 One of my favorite discoveries about the hummingbird is comparatively recent. For a long time, scientists thought the grooves in its tongue filled with nectar through capillary action. In 2015, researchers using high-speed cameras demonstrated a different mechanism: the tongue is compressed as it passes through the bill, and its grooves spring open on contact with nectar, drawing the liquid in. The tongue functions as a tiny elastic pump. Even something as familiar as a hummingbird can reward a fresh look at how it actually works.
 
@@ -1782,9 +1686,7 @@ One of my favorite discoveries about the hummingbird is comparatively recent. Fo
 
 I chose the hummingbird because it captures something I had rediscovered in my own work: the pleasure of being able to move quickly, change direction, and do a surprising amount without carrying a lot of weight.
 
-There is another reason it makes an appropriate mascot for this book. A hummingbird may look effortless in flight, but its agility depends on highly specialized anatomy and an expensive metabolism. The bird isn't simple. Its complexity has a job.
-
-Software can benefit from the same distinction. Some complexity buys us capabilities we need; some is baggage we have grown accustomed to carrying. The trick is learning to tell the difference.
+It also fits this book for a subtler reason. A hummingbird looks effortless in flight, yet its agility depends on specialized anatomy and a demanding metabolism. Every piece of that complexity has a clear job, unlike the baggage we pile onto software out of habit. Learning to tell the two apart is most of the craft.
 
 ---
 

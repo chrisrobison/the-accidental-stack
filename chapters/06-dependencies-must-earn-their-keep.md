@@ -65,24 +65,22 @@ Keep two more distinctions straight:
 
 ### Give me boring dependencies
 
-I'm not anti-dependency. I'm anti-dependency without a compelling return on investment.
+When a dependency belongs in my stack, I want it to be boring. Give me **MySQL**. I've been using it for decades. It's mature, predictable, well-documented, and rarely surprises me. I don't need my database to be exciting; I need it to be there when I wake up in the morning.
 
-When a dependency earns its keep, I want it to be aggressively boring. Give me **MySQL**. I've been using it for decades. It's mature, predictable, well-documented, and rarely surprises me. I don't need my database to be exciting. I need it to be there when I wake up in the morning.
+The same goes for the browser's own TLS stack, mature media decoders like FFmpeg, and well-established standard protocols. Those systems absorb massive, hard complexity behind stable, predictable boundaries so I don't have to own it myself.
 
-The same goes for the browser's own TLS stack, vetted cryptographic libraries, mature media decoders like FFmpeg, and well-established standard protocols. Those systems absorb massive, hard complexity behind stable, predictable boundaries. Owning that complexity myself wouldn't make me independent. It would only make me busier.
+Compare a contained dependency with an invasive one:
+- A **contained dependency** stays in its lane behind a clean boundary and mostly disappears from your daily thoughts.
+- An **invasive dependency** reaches into your directory structure, routing, build pipeline, data shapes, and mental model. That breadth can buy coherence for a large application, at the cost of making any future change of direction expensive.
 
-Notice the difference between a great dependency and a parasitic one:
-- A **great dependency** stays in its lane behind a clean boundary and mostly disappears from your daily thoughts.
-- An **invasive dependency** reaches into your directory structure, routing, build pipeline, data shapes and mental model. That breadth can buy coherence for a large application, but it also raises the cost of changing direction.
-
-I'll generally take the boring one unless the broader tool solves a problem I would otherwise have to own.
+I'll generally take the boring, contained tool unless the broader one solves a problem I would otherwise have to own.
 
 ### Build yourself an exit door
 
-Whenever you adopt an external library (for charting, rich text editing, analytics, or payments), don't let its internal conventions leak straight into your business logic.
+Whenever you adopt an external library for charting, rich text editing, analytics, or payments, keep its internal conventions out of your business logic.
 
-Keep your application data in plain, domain-owned objects with clear field names. Put a thin adapter file between your app and the library that translates your data into whatever format the library expects. Don't over-engineer a grand "universal provider interface" for hypothetical future tools; just isolate the five functions you call into one module.
+Store your application data in plain, domain-owned objects with clear field names. Put a thin adapter file between your app and the library that translates your data into whatever format the library expects. Skip the grand "universal provider interface" for hypothetical future tools; just isolate the five functions you call into one module.
 
-That single seam gives you two immediate payoffs: you have one clean place to test the contract you rely on when upgrading versions, and if the library goes sideways two years from now, replacing it means rewriting one adapter file instead of rewriting code across your whole codebase.
+That single seam gives you one clean place to test the contract when upgrading versions, and if the library goes sideways two years from now, replacing it means rewriting one adapter file instead of touching files across the whole codebase.
 
-Once you've decided which tools deserve a seat at the table, the next engineering question is: how do you organize your own code into pieces that stay clean as the application grows? That's Part III.
+Once you've decided which external tools belong in the project, the next question is how to organize your own code so the pieces stay clean as the application grows. That's Part III.

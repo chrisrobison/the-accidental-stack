@@ -60,8 +60,8 @@ management.</li>
 validation and summary logic (<code>domain.js</code>), and identical
 HTTP client code (<code>api.js</code>).</li>
 </ul>
-<p>Crucially, the React version is <strong>lean and idiomatic</strong>:
-just <code>react</code>, <code>react-dom</code>, <code>vite</code>, and
+<p>The React version is <strong>lean and idiomatic</strong>: just
+<code>react</code>, <code>react-dom</code>, <code>vite</code>, and
 <code>@vitejs/plugin-react</code>. No router, no state library, no
 CSS-in-JS, no component kit. And we measure React's <strong>minified,
 tree-shaken production build</strong> (<code>vite build</code>), never
@@ -171,12 +171,12 @@ is still about 4.7 KB gzipped in total.</li>
 <code>assets/index-DnYkROXQ.css</code> (1,934 / 820 B),
 <code>assets/index-BlAihWqb.js</code> (229,046 / 71,305 B).</li>
 </ul>
-<p>Even with no extra runtime libraries (no router, no Redux, no date
-library, no UI kit), this React + Vite implementation used <strong>115
-development/install packages, 38.7 MB across 2,273 files on disk, and
-about 25× more gzipped JavaScript</strong> in the deployed artifact.
-Those are measurements of these two implementations and configurations,
-not fixed costs for every React or browser-native application.</p>
+<p>Even without a router, Redux, date library, or UI kit, this React +
+Vite implementation pulled in <strong>115 packages, 38.7 MB across 2,273
+files on disk, and about 25× more gzipped JavaScript</strong> in the
+deployed artifact. Those are measurements of these two implementations
+and configurations, not fixed costs for every React or browser-native
+application.</p>
 <h2 id="publish-the-inconvenient-parts-too">Publish the inconvenient
 parts too</h2>
 <p>If you only stare at the bottom rows of that table, it looks like a
@@ -203,7 +203,7 @@ free.</strong> The React build produced 3 files
 You can serve <code>assets/index-*.js</code> with
 <code>Cache-Control: public, max-age=31536000, immutable</code> safely
 on day one. The browser-native version serves 5 unbundled files at
-static URLs. They are fast over HTTP/2, but if you want aggressive
+static URLs. They are fast over HTTP/2, but if you want long-lived
 immutable caching without stale-file bugs, you still need a versioning
 or deploy-manifest step.</p>
 <p><strong>3. These numbers don't measure everything.</strong> Setup,
@@ -219,8 +219,7 @@ will hold indefinitely.</p>
 <h2 id="how-to-measure-the-rest-on-your-own-apps">How to measure the
 rest on your own apps</h2>
 <p>Before you argue over architecture inside your own team, measure
-across six distinct categories and never collapse them into one fake
-score:</p>
+across six categories and never collapse them into one fake score:</p>
 <div class="table"><table>
 <thead>
 <tr class="header">
@@ -272,10 +271,8 @@ installed a router or a form library.</p>
 shipped less code without a required build, while React used slightly
 fewer source lines and Vite produced a conveniently cacheable artifact.
 What we don't know is the long-term cost of maintaining either approach
-in your organization. If your established React component library or
-developer experience saves enough time, that runtime may be a bargain.
-Measuring both sides honestly lets you make that call on evidence
-instead of guessing.</p>
+in your organization. Measuring both sides honestly lets you make that
+call on evidence instead of habit.</p>
 </article>
 <nav class="pager" aria-label="Chapters"><a rel="prev" href="10-software-that-outlives-its-tools.html">← Chapter 10: Software That Outlives Its Tools</a><a rel="next" href="12-from-ideas-to-real-applications.html">Chapter 12: From Ideas to Real Applications →</a></nav>
 </main>

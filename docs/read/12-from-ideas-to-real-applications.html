@@ -69,11 +69,10 @@ engines truly composable? Why not build them around a core simulation so
 you can swap the renderer out and look at the exact same game in 2D, 3D,
 first-person, third-person, or even text-only?</p>
 <p>I built GX in vanilla JavaScript, native ES modules, and WebGL, and
-used it to ship five distinct incremental exploration games: desert
-excavation in <em>One Trillion Grains</em>, orbital salvage in
-<em>Orbital Janitor</em>, prospecting in <em>Gold Fever</em>, clearing
-snow in <em>Snowbound</em>, and mowing lawns in <em>Grass
-Roots</em>.</p>
+used it to ship five incremental exploration games: desert excavation in
+<em>One Trillion Grains</em>, orbital salvage in <em>Orbital
+Janitor</em>, prospecting in <em>Gold Fever</em>, clearing snow in
+<em>Snowbound</em>, and mowing lawns in <em>Grass Roots</em>.</p>
 <p>The architectural win is the wall between the simulation and
 everything visual:</p>
 <pre class="text"><code>Game definitions &amp; extensions
@@ -86,11 +85,11 @@ everything visual:</p>
      /        |         \
 World     Renderer     UI / input / audio
 adapter</code></pre>
-<p>Because the simulation systems (inventories, economics, recipes,
-discovery, progression, automation) never touch the DOM or WebGL, I can
-run fast economy and simulation tests headless in Node, while Playwright
-handles browser regression checks as a dev-only dependency. None of that
-test machinery ever ships to players.</p>
+<p>Because the simulation systems for inventories, economics, recipes,
+discovery, progression, and automation never touch the DOM or WebGL, I
+can run fast economy and simulation tests headless in Node, while
+Playwright handles browser regression checks as a dev-only dependency.
+None of that test tooling ever ships to players.</p>
 <p>Building five different games on one engine also taught me where
 generalization hurts. When I added layer compaction globally, it subtly
 broke <em>Gold Fever</em>'s prospecting balance, so it had to become
@@ -121,7 +120,7 @@ infrastructure cost.</p>
 public-domain footage from the Internet Archive, including <strong>"Film
 Day at School,"</strong> playing the kind of old educational movies
 hungover teachers used to roll out on the classroom AV cart.</p>
-<p>That's where I hit an unexpected wall. Those old films all had wildly
+<p>That's where I hit an unexpected wall. Those old films all had very
 different running times. To pad them out and make the lineup feel fluid
 and programmed like real television, I needed simple bumpers and
 intermission cards: a background image, a looping audio track, and a bit
@@ -162,7 +161,7 @@ comes in, turns into a booking, becomes an event with contracts and
 production specs, runs through doors and soundcheck, and ends in
 financial settlement.</p>
 <p>For <strong>Backstage</strong>, I wanted the technology stack to stay
-aggressively ordinary so all my attention stayed on that business spine:
+deliberately ordinary so all my attention stayed on that business spine:
 a PHP backend serving JSON endpoints, MySQL/MariaDB storing the records
 (the boring database I argued for in Chapter 6), and a browser-native
 HTML, CSS, and Web Components frontend wired together with a pinned PAN
@@ -186,10 +185,8 @@ four</h2>
 multi-view WebGL game engine, a declarative TV-bumper and animation
 language, and a live-venue booking platform. Every one of them rests on
 the same habit: keep the core contracts small, keep the data readable,
-evaluate what the platform can already do, and pay for complexity where
-it helps. They show that this path can work for several real
-applications. They don't settle which stack you should choose for
-yours.</p>
+check what the platform can already do, and pay for complexity only
+where it solves a problem you actually have.</p>
 </article>
 <nav class="pager" aria-label="Chapters"><a rel="prev" href="11-measuring-the-weight.html">← Chapter 11: Measuring the Weight</a><a rel="next" href="13-ai-and-the-end-of-one-size-fits-all-software.html">Chapter 13: AI and the End of One-Size-Fits-All Software →</a></nav>
 </main>

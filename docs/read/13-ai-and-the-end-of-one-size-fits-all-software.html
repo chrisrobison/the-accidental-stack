@@ -28,113 +28,97 @@ tiny feature was a rational financial trade. Even if you only needed
 five percent of a library, installing it took thirty seconds, while
 paying an engineer to build, debug, and test a narrow custom replacement
 could eat a week.</p>
-<p>AI coding tools can change that equation.</p>
-<p>Models still don't spit out flawless code. What's changed in my work
-is that drafting and iterating on a focused module can take far less
-time. Reviewing it, verifying its behavior, handling security and
-preserving its long-term ownership remain our responsibilities. AI can
-help maintain dependencies too, so the decision still comes down to
-total cost.</p>
+<p>AI coding tools shift that equation. Models don't produce flawless
+code, and reviewing, verifying, and maintaining whatever lands in the
+repo is still on us. What has changed is the upfront cost of drafting
+and testing a small, purpose-built module.</p>
 <h2 id="the-new-build-vs-buy-math">The new build-vs-buy math</h2>
-<p>Suppose you need a bespoke interactive chart, a small timeline
-scrubber, or a clean keyboard-accessible filter bar.</p>
-<p>Five years ago, writing it from scratch against raw Canvas, SVG, or
-DOM APIs meant burning days on boilerplate and edge cases, so you
-imported a heavy general-purpose library and accepted its conventions
-forever.</p>
-<p>Today, you can spec the exact contract, constraints, and edge cases,
-have a coding assistant draft a 100-line browser-native module alongside
-targeted unit tests, inspect every line yourself, and tighten it until
-it does <em>only</em> what your application needs. You might end up
-owning a hundred lines of readable code instead of importing a large
-abstraction. If the generated module fails to cover important edge cases
-that a tested library already handles, that bargain can disappear
-quickly.</p>
-<p>That doesn't mean rolling your own crypto, compilers, or databases.
-The boundaries from Chapter 2 haven't budged. It means the middle ground
-of everyday UI and utility code no longer forces you into a false choice
-between three weeks of manual grind and a bloated dependency tree.</p>
+<p>Think about the middle tier of UI and utility code: a timeline
+scrubber for a tool like Qew Studio, a keyboard-accessible filter bar
+like the Venue Bookings screen in Chapter 11, or a focused Canvas chart
+that only needs two plot types.</p>
+<p>Five years ago, writing that against raw Canvas, SVG, or DOM APIs
+meant burning days on boilerplate and edge cases, so you imported a
+heavy general-purpose library and lived with its conventions forever.
+Today, you can spell out the contract and edge cases, have a coding
+assistant draft a hundred-line browser-native module along with Node
+unit tests, read every line yourself, and tighten it until it does only
+what your app needs. That only holds if the generated module actually
+covers the real edge cases; a sloppy custom widget is still worse than a
+tested library. Still, everyday UI work no longer forces a choice
+between three weeks of manual grind and a 50-kilobyte dependency.</p>
 <h2 id="the-trap-industrial-speed-over-engineering">The trap:
 industrial-speed over-engineering</h2>
-<p>There is a flip side, and it's already flooding production repos
-everywhere.</p>
-<p>Coding models trained on a decade of modern web repos have
-internalized every heavy default in the industry. Ask an assistant to
-<em>"build a booking dashboard"</em> without constraints, and it will
-happily scaffold a framework, a bundler, three state libraries, a
-component kit, and six layers of service-factory boilerplate in
-forty-five seconds.</p>
-<p>AI lets you generate unnecessary architecture far faster than you can
-understand or maintain it.</p>
-<p>When I work with coding assistants, I spell out the architectural
-boundaries upfront:</p>
+<p>The flip side is already flooding production repos. Coding models
+trained on a decade of modern web projects have absorbed every heavy
+default in the industry. Ask an assistant to <em>"build a booking
+dashboard"</em> without constraints, and it will happily scaffold a
+framework, a bundler, three state libraries, a component kit, and six
+layers of service-factory boilerplate in forty-five seconds. You can now
+generate unnecessary architecture far faster than anyone on the team can
+read or maintain it.</p>
+<p>When I work with coding assistants, I write the architectural
+boundaries into the prompt upfront:</p>
 <pre class="text"><code>Build the bookings filter in plain HTML, CSS, and ES modules.
 Keep filtering and validation logic out of the DOM layer.
 Use native form controls and textContent for untrusted strings.
 Do not add any runtime dependency unless you first justify what gap it closes.
 Include Node unit tests for empty, invalid, and stale-response cases.</code></pre>
-<p>That short spec still allows libraries, but the tool has to justify
-the weight first.</p>
+<p>That short spec doesn't forbid libraries; it just forces the tool to
+justify the weight before installing anything.</p>
 <h2 id="work-in-small-diffs-and-use-ai-to-delete-code">Work in small
 diffs and use AI to delete code</h2>
-<p>A model can dump a thousand lines into your repo in ten seconds.
-Reading and verifying a thousand lines still takes human focus. Ask for
-small, coherent units: define one contract, write one module, run the
-tests, read every line, then move on.</p>
-<p>Pointing AI in the <em>opposite</em> direction is just as valuable
-and wildly underused: <strong>deletion</strong>. Ask it to audit a
-dependency tree for packages replaceable by native browser APIs, strip
-redundant wrapper layers, simplify a tangled module, or write
-characterization tests so you can safely rip out an old library.
-Removing 400 lines of glue code is one of the best outputs an AI
-assistant can produce.</p>
+<p>A model can dump a thousand lines into a repo in ten seconds, while
+reading and verifying a thousand lines still takes human concentration.
+Ask for small, coherent pieces: define one contract, write one module,
+run the tests, read every line, then move on.</p>
+<p>Pointing AI in the opposite direction is just as useful and still
+underused: <strong>deletion</strong>. Have it audit a dependency tree
+for packages replaceable by native browser APIs, strip redundant wrapper
+layers, simplify a tangled module, or write characterization tests so
+you can rip out an old library safely. Deleting 400 lines of glue code
+is some of the best work an assistant can do.</p>
 <h2 id="from-bloated-swiss-army-saas-to-tailored-views">From bloated
 Swiss-army SaaS to tailored views</h2>
-<p>There is a bigger shift coming too, and it excites me more than
-faster autocomplete.</p>
-<p>Software spent decades forcing wildly different users into giant,
-one-size-fits-all SaaS products because building custom interfaces was
-too expensive. Everyone paid for 200 features they didn't touch and
-spent hours clicking through menus designed for somebody else's job.</p>
-<p>Think about a live music venue backed by a clean, authoritative API
-like Backstage:</p>
+<p>A bigger change is underway beyond faster coding. Software spent
+decades cramming very different users into giant, one-size-fits-all SaaS
+apps because building separate interfaces was too expensive. Everyone
+paid for 200 features they ignored and clicked through menus designed
+for somebody else's job.</p>
+<p>Look at a live music venue backed by an API like Backstage:</p>
 <ul>
 <li>The <strong>booker</strong> cares about open dates, holds, offers,
 and pending contracts.</li>
 <li>The <strong>sound engineer</strong> cares about stage plots, input
 lists, load-in times, and gear notes.</li>
-<li><strong>Door staff</strong> just want a dead-simple ticket scan and
-a <code>&lt;door-counter&gt;</code> that works in a dark hallway on
-flaky Wi-Fi.</li>
+<li><strong>Door staff</strong> want a fast ticket scan and a
+<code>&lt;door-counter&gt;</code> that survives a dark hallway and flaky
+Wi-Fi.</li>
 <li>The <strong>house manager</strong> wants live capacity, show timing,
 and immediate exceptions.</li>
 </ul>
-<p>These four people do completely different jobs. Why on earth are we
-cramming all of them into the same sprawling dashboard?</p>
-<p>When authoritative rules and permissions live cleanly on the backend,
-and UI pieces are small, composable browser-native modules, AI makes
-building and refining focused, role-specific interfaces cheap. Instead
-of one bloated Swiss-army app nobody loves, you ship small, sharp tools
-shaped around the person using them.</p>
-<p>That only works if your backend contracts and permissions are sound.
-A tailored or AI-assisted view must never invent an authorization rule
-the server doesn't enforce.</p>
-<h2 id="standards-are-an-ai-superpower-too">Standards are an AI
-superpower too</h2>
-<p>Here's another reason to favor stable contracts: in my experience,
-coding assistants often have an easier time working with
-well-established browser APIs than with a framework whose conventions
-have shifted between releases.</p>
+<p>Those four people do completely different jobs. Putting all of them
+into one crowded dashboard only made sense when each new screen cost
+weeks of frontend engineering. Once authoritative rules and permissions
+live on the backend and UI pieces are small browser-native modules, AI
+makes building and refining focused, role-specific interfaces cheap.
+Instead of one Swiss-army app nobody loves, you can ship small, sharp
+tools shaped around the person using them, as long as the server stays
+the sole authority on permissions and data integrity.</p>
+<h2 id="standards-are-an-ai-advantage-too">Standards are an AI advantage
+too</h2>
+<p>Stable contracts also pay off with coding assistants. In practice,
+models handle standard browser APIs far more reliably than frameworks
+whose idioms shift every couple of years.</p>
 <p>HTML, CSS, DOM events, Fetch, ES modules, and SQL have decades of
-clean, stable documentation and don't break their core idioms every
-eighteen months. Contrast that with framework APIs where the model mixes
-up React 17 patterns, React 19 hooks, Next.js Pages Router, and App
-Router in the same file. Stable, documented interfaces help both the
-next engineer and the AI tools working alongside them. Pin the context
-and verify the result.</p>
-<p>AI changes the speed of writing code. It doesn't change who is on the
-hook for choosing the right problem, protecting user data, verifying
-edge cases, and keeping the system alive five years from now.</p>
+consistent documentation and don't rewrite their core patterns every
+eighteen months. Contrast that with framework code where an assistant
+mixes React 17 habits, React 19 hooks, Next.js Pages Router, and App
+Router in the same file. Stable interfaces help both the next engineer
+and the tools working alongside them.</p>
+<p>Writing code is cheaper now. Deciding what belongs in the system,
+verifying edge cases, protecting user data, and keeping the software
+running five years from now are still our job.</p>
 </article>
 <nav class="pager" aria-label="Chapters"><a rel="prev" href="12-from-ideas-to-real-applications.html">← Chapter 12: From Ideas to Real Applications</a><a rel="next" href="14-making-complexity-intentional.html">Chapter 14: Making Complexity Intentional →</a></nav>
 </main>
