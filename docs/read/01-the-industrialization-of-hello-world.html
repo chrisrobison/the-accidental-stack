@@ -39,14 +39,17 @@ tinkering, I realized I could run a small model directly in the browser
 with WebLLM, so I built a client-side path for that too.</p>
 <p>Everything worked great the last time I played with it.</p>
 <p>Six or eight months later, I came back to the repo. Nothing had
-changed in my code, and yet the whole thing was broken. Packages had
-been deprecated out from under it. The version of Node it expected
-wasn't installed anymore. The plain JSON files full of spirits and old
-conversations were still sitting there untouched, completely readable.
-It was the surrounding machinery that had collapsed. Getting a small,
-working project back to the point where it would even start took far
+changed in my code, and it wouldn't run.</p>
+<p>The culprit was a dependency that rejected the version of Node
+underneath it. I had set the project up on a pre-LTS release of Node 20,
+and that package wanted nothing to do with it. I should have checked my
+environment when I started. I didn't, because it was an experimental toy
+and who checks the plumbing on a Ouija board? The JSON files full of
+spirits and old conversations were sitting there untouched and perfectly
+readable. Getting the app to where I could talk to them again took far
 longer than it had any right to.</p>
-<p>It had rotted in less than a year just sitting on disk.</p>
+<p>One careless version choice, one picky package, and a toy needed an
+archaeologist.</p>
 <p>That stuck with me because I know software doesn't have to age like
 milk. I have code I wrote in 2010 that is still running in production
 sixteen years later. I still have Clonesoft, a pet-cloning application I
@@ -56,9 +59,12 @@ even have the control center and signup apps I wrote for Slip.Net back
 in 1997. Nearly thirty years on, getting them running in a modern
 environment took only minor tweaks where Perl's database access had
 moved on.</p>
-<p>Code from 1997 survived three decades. A playful Ouija board built on
-the modern JavaScript toolchain couldn't survive eight months.</p>
-<p>Something in how we assemble software has gone sideways.</p>
+<p>Yes, that one's on me. But the 1997 code never asked me to remember
+anything of the kind, and I think that's worth being curious about.</p>
+<p><img src="../images/xkcd/1987.png"
+alt="A hopelessly tangled diagram of Python installations and paths. Caption: my Python environment has become so degraded that my laptop has been declared a Superfund site." /></p>
+<p><em><a href="https://xkcd.com/1987/">Python Environment</a>, by
+Randall Munroe (xkcd, CC BY-NC 2.5)</em></p>
 <h2 id="what-a-starting-point-actually-looks-like">What a starting point
 actually looks like</h2>
 <p>A web application can still start with an HTML file.</p>
@@ -94,8 +100,8 @@ file in eight months or eight years, and it will still run without
 asking you which version of Node you have installed.</p>
 <h2 id="how-an-accidental-stack-accumulated">How an accidental stack
 accumulated</h2>
-<p>The modern frontend toolchain didn't appear out of thin air. For a
-long stretch of the web's history, it solved painful problems.</p>
+<p>Nobody built the modern frontend toolchain out of spite. For a long
+stretch of the web's history, it solved problems that really hurt.</p>
 <p>Browsers disagreed wildly on basic DOM and CSS behavior. JavaScript
 had no native module system, so organizing a large codebase meant
 concatenating files in fragile global order. CSS had no proper layout
@@ -104,7 +110,7 @@ use JavaScript syntax unsupported by the browsers you had to serve,
 transpilation was often the practical answer.</p>
 <p>Frameworks and build tools filled those holes and let teams build
 ambitious apps the raw browser couldn't comfortably support.</p>
-<p>Then the platform quietly caught up.</p>
+<p>Then the browsers got good.</p>
 <p>JavaScript got standard ES modules. Browsers shipped Custom Elements
 and Shadow DOM. CSS grew Grid, Flexbox, custom properties, and container
 queries. Fetch, IndexedDB, Web Workers, WebSocket, Web Audio, and WebGL
@@ -117,32 +123,24 @@ Engineering has enormous inertia. A tool might have acquired new
 responsibilities in the meantime, or a team might still support older
 browsers. Equally, an old workaround may now be present solely because
 the starter template was copied from the last project.</p>
-<p>That's the accumulated stack I want us to examine. The historical
-question is what a layer gave us when we adopted it. The engineering
-question is what it gives us today. Chapter 4 puts some of the most
-familiar examples side by side.</p>
+<p>So for any layer in your project there's what it gave you when you
+adopted it, and what it gives you today. I'm interested in the second
+one. Chapter 4 lines up some of the usual suspects.</p>
 <h2 id="the-four-bills-every-abstraction-sends-you">The four bills every
 abstraction sends you</h2>
-<p>Whenever you drop a library, framework, or build tool into a project,
-it may save you time on day one. Count that win. Then count the four
-bills that arrive alongside it:</p>
-<p><strong>Acquisition cost.</strong> Installing it, wiring up its
-config, reconciling peer dependencies, and getting your editor, CI, and
-deployment pipeline to agree on how it runs.</p>
-<p><strong>Cognitive cost.</strong> Everything a developer has to learn
-and keep in working memory just to use the tool correctly, and how much
-of that knowledge evaporates the day the tool falls out of fashion.</p>
-<p><strong>Operational cost.</strong> Bandwidth, memory, CPU, build
-minutes, and runtime failure modes. Every extra layer between your code
-and the browser is one more place a deploy can stall or a bug can
-hide.</p>
-<p><strong>Ownership cost.</strong> What happens eight months or five
-years down the road. Upgrades, breaking releases, security patches,
-abandoned maintainers, Node version drift, and the eventual cost of
-ripping it out.</p>
-<p>Ownership cost is the one that ambushed my Ouija board. On day one,
-pulling in a pile of packages felt effortless. Eight months later, the
-bill came due all at once.</p>
+<p>Drop a library, framework, or build tool into a project and it may
+well save you a day. Then the bills start arriving. There's the
+afternoon you spend installing it, wiring up its config, and convincing
+your editor, CI, and deployment pipeline to agree about how it runs.
+There's everything you now have to hold in your head to use it
+correctly, much of which evaporates the day it falls out of fashion.
+There's the bandwidth, memory, and build minutes, plus one more place
+for a deploy to stall or a bug to hide. And then there's the long tail:
+upgrades, breaking releases, security patches, abandoned maintainers,
+version drift, and someday the job of ripping it out.</p>
+<p>That last one is what got my Ouija board. On day one I didn't give
+the runtime a second thought. Eight months later it was the only thing I
+was thinking about.</p>
 <h2 id="the-hundred-megabyte-hello-world">The hundred-megabyte Hello
 World</h2>
 <p>You've probably run a generator for a brand-new web project and
@@ -155,14 +153,11 @@ just to print a welcome screen.</p>
 mean a massive browser bundle. Dev tooling stays on your machine, and a
 good bundler can tree-shake a lot of dead code before anything hits the
 wire. Those are separate numbers and worth keeping straight.</p>
-<p>Disk space matters less anyway. Storage is cheap. What isn't cheap is
-the living ecosystem sitting inside that folder: hundreds of transitive
-packages with their own release schedules, breaking changes,
-deprecations, and runtime assumptions. You now own the care and feeding
-of a miniature operating system just to edit a webpage.</p>
-<p>If your application needs what that system provides, pay the price.
-If it's only there because every starter template ships with it, you're
-carrying dead weight.</p>
+<p>I don't much care about the disk space. I care about what's living in
+there: hundreds of transitive packages with their own release schedules,
+breaking changes, deprecations, and runtime assumptions. You now own the
+care and feeding of a miniature operating system just to edit a
+webpage.</p>
 <h2 id="keep-your-source-close-to-the-browser">Keep your source close to
 the browser</h2>
 <p>The thing I missed most during my framework-heavy years, without even
@@ -178,10 +173,6 @@ numbers.</p>
 complicated application they can be a big advantage. In a simple
 browser-native app, the ordinary browser tools are enough to trace the
 code you wrote.</p>
-<p>You can still optimize for production later: minify, compress,
-fingerprint assets, or bundle when measurements show a request waterfall
-problem. Just keep delivery optimizations separate from whether your
-source code can run while you're working on it.</p>
 <h2 id="a-better-first-question">A better first question</h2>
 <p>Before your next project starts, try running a quick thought
 experiment. Strip away every tool the industry assumes you're supposed
@@ -190,9 +181,6 @@ to install, and write down what the application itself has to do.</p>
 Mark the gaps in front of you, not the hypothetical ones you might hit
 if the app grows tenfold next year. Pick tools that close those gaps,
 and leave the rest in the registry.</p>
-<p>You might still end up reaching for a framework or a bundler. If you
-do, at least you'll know why it's there and what it's worth to you when
-you open the repo again next year.</p>
 </article>
 <nav class="pager" aria-label="Chapters"><a rel="prev" href="00-introduction.html">← Introduction: The Weight We Forgot We Were Carrying</a><a rel="next" href="02-the-complexity-budget.html">Chapter 2: The Complexity Budget →</a></nav>
 </main>

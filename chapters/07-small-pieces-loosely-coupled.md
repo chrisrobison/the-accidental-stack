@@ -12,7 +12,7 @@ A component earns its boundary when it has one recognizable job, a clear public 
 
 Take a live-venue schedule showing a sound engineer's upcoming shows. A `<show-list>` component might accept a list of show summaries, render them cleanly, and emit an event when the user picks one. It shouldn't know or care whether picking a show opens an editor, loads a stage plot, or triggers a print sheet.
 
-Notice the line being drawn there: the *component* renders shows and reports user intent. It does **not** own the authoritative show data, the pricing rules, or the conflict checks.
+The *component* renders shows and reports user intent. It does **not** own the authoritative show data, the pricing rules, or the conflict checks.
 
 One of the fastest ways a component-based app turns ugly is stuffing everything into UI components simply because components are convenient buckets. Business rules, `fetch` calls, caching, state coordination, and formatting all pile into the same element class until you find yourself instantiating a DOM node just to calculate a settlement total.
 
@@ -32,7 +32,7 @@ app.js
 index.html
 ```
 
-The folder names don't matter; the **direction of dependency** does. `settlements.js` must never import `booking-editor.js`. The UI calls into domain and service modules, never the other way around. That way your business rules run in Node tests in milliseconds, and when you later build a compact mobile view for door staff alongside an office dashboard, both interfaces share the exact same rules underneath.
+Call the folders whatever you like. What matters is which way the imports point. `settlements.js` must never import `booking-editor.js`. The UI calls into domain and service modules, never the other way around. That way your business rules run in Node tests in milliseconds, and when you later build a compact mobile view for door staff alongside an office dashboard, both interfaces share the exact same rules underneath.
 
 ### Design the outside first
 
@@ -91,22 +91,13 @@ export class EventSummary extends HTMLElement {
 customElements.define('event-summary', EventSummary);
 ```
 
-A few small details here do heavy lifting:
-- Untrusted strings go into `textContent`, never interpolated into `innerHTML`.
-- Interaction relies on a native `<button type="button">`, so keyboard focus and activation work out of the box.
-- Callers listen for `event-select` without reaching into the shadow tree or knowing anything about the internal markup.
+It isn't much code, but look at what you get. Untrusted strings go into `textContent` and never into `innerHTML`. The button is a real `<button>`, so keyboard users get focus and activation for free. And callers listen for `event-select` without knowing a thing about what's inside.
 
 If you later swap the internal rendering to a `<template>`, add Constructable Stylesheets, or even pull in a tiny rendering helper inside that one component, nothing outside `<event-summary>` breaks because the DOM contract stayed stable.
 
 ### What a component contract should answer
 
-Whenever a component is more than a one-off helper, spell out the following, even if it's just a short comment block at the top of the file:
-
-1. **Inputs:** What attributes, properties, or slots does it accept?
-2. **Outputs:** What events does it emit, and what shape is `event.detail`?
-3. **State ownership:** Which state is private to the component (like an expanded toggle or search draft) versus owned by a parent or server?
-4. **Lifecycle:** What listeners, timers, or subscriptions does it spin up in `connectedCallback()`, and does `disconnectedCallback()` cleanly tear every one of them down if the element is moved or removed?
-5. **Failure behavior:** What does it show if required data is missing or an upstream request fails?
+Once a component is more than a one-off, leave a comment at the top saying what goes in (attributes, properties, slots) and what comes out (events, and the shape of `event.detail`). Say which state is its own and which belongs to somebody else. Check that whatever `connectedCallback()` starts, `disconnectedCallback()` stops. And decide what it shows when the data is missing or the request fails, because one day it will.
 
 When a component starts accumulating twenty-five optional attributes to handle every corner case on the site, stop. At that point, you're building an undocumented mini-framework instead of a component.
 

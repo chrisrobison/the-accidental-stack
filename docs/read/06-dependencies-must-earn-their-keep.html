@@ -25,13 +25,11 @@
 <p class="kicker">Part II: The Platform Grew Up</p><h1>Chapter 6: Dependencies Must Earn Their Keep</h1>
 <p>React Native upgrades were probably the single biggest contributor to
 my dependency fatigue.</p>
-<p>In Chapter 2, I mentioned choosing React Native on a crypto finance
-contract because shipping one codebase to both iOS and Android beat
-maintaining two separate native apps. I stand by that call. Even when a
-dependency is the right choice, though, it still collects rent. What
-should have been a routine JavaScript package upgrade could easily
-swallow an entire afternoon wrestling with CocoaPods, Gradle, Xcode, and
-colliding transitive dependencies.</p>
+<p>I still think React Native was the right choice for that crypto
+finance app. Right choices send invoices too. What should have been a
+routine JavaScript package upgrade could easily swallow an entire
+afternoon wrestling with CocoaPods, Gradle, Xcode, and colliding
+transitive dependencies.</p>
 <p>At some point, staring at a broken native build caused by bumping a
 minor version number, you have to ask yourself a blunt question: is this
 tool saving me time, or is it just trading my original problem for a
@@ -40,24 +38,24 @@ different set of problems to solve?</p>
 nothing to make <em>owning</em> code free.</p>
 <h2 id="two-questions-before-npm-install">Two questions before
 <code>npm install</code></h2>
-<p>Every external package is an ongoing agreement with someone else's
-code, assumptions, release habits, and transitive dependency tree.
-Before I install an npm package today, I ask two questions:</p>
-<ol type="1">
-<li><strong>Does the browser already provide this
-functionality?</strong></li>
-<li><strong>Would it take me less time to implement this myself than to
-maintain the dependency over the lifetime of the project?</strong></li>
-</ol>
-<p>That second question changes everything. Developers routinely compare
-<em>"30 seconds to run <code>npm install</code>"</em> against <em>"two
-hours to write it myself."</em> That's the wrong comparison. Compare
-those two hours against the <em>lifetime</em> of the repo: breaking
-upgrades, security advisories, peer-dependency conflicts, and debugging
-someone else's internals two years from now when the maintainer has
-moved on.</p>
+<p>Every package is a long-term relationship with someone else's code,
+release habits, and whatever <em>they</em> depend on. So before I
+install one, I ask whether the browser already does this. If it doesn't,
+I ask whether writing it myself would take less time than looking after
+the dependency for as long as the project lives.</p>
+<p>The second half is the part people skip. We routinely compare <em>"30
+seconds to run <code>npm install</code>"</em> against <em>"two hours to
+write it myself."</em> That's the wrong comparison. Compare those two
+hours against the <em>lifetime</em> of the repo: breaking upgrades,
+security advisories, peer-dependency conflicts, and debugging someone
+else's internals two years from now when the maintainer has moved
+on.</p>
 <p>There is a difference between not reinventing the wheel and importing
 an entire automobile because you needed a wheel.</p>
+<p><img src="../images/xkcd/2347.png"
+alt="A tall, precarious tower of blocks labeled all modern digital infrastructure, resting on one tiny block: a project some random person in Nebraska has been thanklessly maintaining since 2003." /></p>
+<p><em><a href="https://xkcd.com/2347/">Dependency</a>, by Randall
+Munroe (xkcd, CC BY-NC 2.5)</em></p>
 <h2 id="a-narrow-utility-vs-a-general-purpose-library">A narrow utility
 vs. a general-purpose library</h2>
 <p>Take a classic everyday need: you have a search input filtering a
@@ -86,45 +84,12 @@ slow earlier response can't overwrite a faster newer one. Whether you
 write <code>debounce</code> yourself or install a library, you have to
 solve the whole problem.</p>
 <h2 id="checking-a-real-dependency">Checking a real dependency</h2>
-<p>When a problem <em>is</em> deep enough to justify bringing in
-third-party code, evaluate it with clear eyes:</p>
-<div class="table"><table>
-<thead>
-<tr class="header">
-<th>Question</th>
-<th>What you're checking</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>What exact job does it do?</strong></td>
-<td>Are we using 80% of this package, or 3%?</td>
-</tr>
-<tr class="even">
-<td><strong>Is there proof it works?</strong></td>
-<td>Tests, production track record, edge-case handling, not just GitHub
-stars.</td>
-</tr>
-<tr class="odd">
-<td><strong>What else rides in with it?</strong></td>
-<td>Transitive packages, build requirements, bundle size, runtime
-assumptions.</td>
-</tr>
-<tr class="even">
-<td><strong>Can we contain it?</strong></td>
-<td>Can we wrap the slice we use behind a small local adapter?</td>
-</tr>
-<tr class="odd">
-<td><strong>Who maintains it, and how?</strong></td>
-<td>License, release stability, security response, bus factor.</td>
-</tr>
-<tr class="even">
-<td><strong>How hard is the exit?</strong></td>
-<td>If it's abandoned next year, how many files do we have to touch to
-replace it?</td>
-</tr>
-</tbody>
-</table></div>
+<p>When a problem <em>is</em> deep enough to deserve third-party code,
+snoop around before you commit. Are you using 80% of the package or 3%?
+Does anyone run it in production, or does it just have a lot of stars?
+Look at what rides in with it, and at who maintains it and what happens
+if that person gets bored. Then picture it abandoned next year and count
+the files you'd have to touch.</p>
 <h2 id="stop-counting-packages-and-calling-it-architecture">Stop
 counting packages and calling it architecture</h2>
 <p>A low package count isn't automatically virtuous. You can have zero
@@ -132,44 +97,23 @@ npm dependencies and still maintain a tangled, undocumented custom
 framework that nobody else on the team can decipher. Conversely, you can
 have ten tiny, zero-transitive, reliable utilities that save everyone
 headaches.</p>
-<p>Keep two more distinctions straight:</p>
-<ul>
-<li><strong>Dev/test dependencies aren't runtime dependencies.</strong>
-Running Playwright to automate browser regression tests adds a tool you
-have to maintain in CI, yet it adds zero bytes and zero fragility to
-what ships to your users. Put those costs in separate buckets.</li>
-<li><strong>Dependencies don't only live in
-<code>node_modules</code>.</strong> A zero-package vanilla JavaScript
-frontend that hard-wires its core workflow into a proprietary
-third-party SaaS API still has a massive dependency. If that vendor
-doubles prices or shuts down an endpoint, your clean repo won't save
-you.</li>
-</ul>
+<p>And count the right things. Playwright in CI is something you have to
+maintain, but it adds zero bytes to what your users download. Meanwhile
+a zero-package vanilla frontend whose core workflow is hard-wired into
+some SaaS company's API has an enormous dependency that will never show
+up in <code>node_modules</code>. When that vendor doubles its prices,
+your pristine repo won't care and you will.</p>
 <h2 id="give-me-boring-dependencies">Give me boring dependencies</h2>
 <p>I'm not anti-dependency. I'm anti-dependency without a compelling
 return on investment.</p>
-<p>When a dependency earns its keep, I want it to be aggressively
-boring. Give me <strong>MySQL</strong>. I've been using it for decades.
-It's mature, predictable, well-documented, and rarely surprises me. I
-don't need my database to be exciting. I need it to be there when I wake
-up in the morning.</p>
-<p>The same goes for the browser's own TLS stack, vetted cryptographic
-libraries, mature media decoders like FFmpeg, and well-established
-standard protocols. Those systems absorb massive, hard complexity behind
-stable, predictable boundaries. Owning that complexity myself wouldn't
-make me independent. It would only make me busier.</p>
-<p>Notice the difference between a great dependency and a parasitic
-one:</p>
-<ul>
-<li>A <strong>great dependency</strong> stays in its lane behind a clean
-boundary and mostly disappears from your daily thoughts.</li>
-<li>An <strong>invasive dependency</strong> reaches into your directory
-structure, routing, build pipeline, data shapes and mental model. That
-breadth can buy coherence for a large application, but it also raises
-the cost of changing direction.</li>
-</ul>
-<p>I'll generally take the boring one unless the broader tool solves a
-problem I would otherwise have to own.</p>
+<p>When I do take on a dependency, I want it to be aggressively boring.
+Give me <strong>MySQL</strong>. I've been using it for decades. It's
+mature, predictable, well-documented, and rarely surprises me. I don't
+need my database to be exciting. I need it to be there when I wake up in
+the morning.</p>
+<p>A great dependency stays behind a clean boundary and you forget it's
+there. The invasive kind gets into your directory structure, your
+routing, your build, your data shapes, and eventually your head.</p>
 <h2 id="build-yourself-an-exit-door">Build yourself an exit door</h2>
 <p>Whenever you adopt an external library (for charting, rich text
 editing, analytics, or payments), don't let its internal conventions
@@ -180,14 +124,10 @@ that translates your data into whatever format the library expects.
 Don't over-engineer a grand "universal provider interface" for
 hypothetical future tools; just isolate the five functions you call into
 one module.</p>
-<p>That single seam gives you two immediate payoffs: you have one clean
-place to test the contract you rely on when upgrading versions, and if
-the library goes sideways two years from now, replacing it means
-rewriting one adapter file instead of rewriting code across your whole
+<p>Now you have one place to test when you upgrade, and if the library
+goes sideways in two years you rewrite one file and not your whole
 codebase.</p>
-<p>Once you've decided which tools deserve a seat at the table, the next
-engineering question is: how do you organize your own code into pieces
-that stay clean as the application grows? That's Part III.</p>
+<p>That takes care of other people's code. Yours can rot too.</p>
 </article>
 <nav class="pager" aria-label="Chapters"><a rel="prev" href="05-source-code-should-run.html">← Chapter 5: Source Code Should Run</a><a rel="next" href="07-small-pieces-loosely-coupled.html">Chapter 7: Small Pieces, Loosely Coupled →</a></nav>
 </main>

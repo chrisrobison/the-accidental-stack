@@ -19,3 +19,7 @@ table { border-collapse: collapse; width: 100%; font-size: 8.5pt; }
 th, td { border: 0.5pt solid #999; padding: 0.25em 0.4em; vertical-align: top; }
 tr { break-inside: avoid; }
 #colophon + p img, section#colophon img { display: block; width: 2.6in; height: auto; margin: 0.2in auto 0.25in; filter: brightness(1.035); }
+img[src*=".png"]:not(.cover img) { display: block; max-width: 100%; max-height: 4.5in; margin: 0 auto; }
+figure { margin: 0; break-inside: avoid; }
+figcaption { display: none; }
+p:has(> img[src*="xkcd"]) { break-after: avoid; break-inside: avoid; }

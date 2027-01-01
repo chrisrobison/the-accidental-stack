@@ -76,7 +76,7 @@ the same HTTP server. Compressed sizes use gzip level 9 per deployed
 file.</p>
 <div class="table"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Metric</th>
 <th style="text-align: right;">Browser-Native</th>
 <th style="text-align: right;">React 19 + Vite 7</th>
@@ -84,73 +84,73 @@ file.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Clean <code>npm install</code> time</td>
 <td style="text-align: right;">0 ms</td>
 <td style="text-align: right;">11,660 ms (~11.7 s)</td>
 <td style="text-align: right;">N/A</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Installed packages (<code>package-lock.json</code>)</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">115</td>
 <td style="text-align: right;">+115 packages</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>node_modules</code> disk footprint</td>
 <td style="text-align: right;">0 B (0 files)</td>
 <td style="text-align: right;">38.7 MB (2,273 files)</td>
 <td style="text-align: right;">+38.7 MB</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Production build time (<code>vite build</code>)</td>
 <td style="text-align: right;">0 ms</td>
 <td style="text-align: right;">2,229 ms (~2.2 s)</td>
 <td style="text-align: right;">N/A</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>First-party source files</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">8 <em>(incl. config/entry)</em></td>
 <td style="text-align: right;">+3 files</td>
 </tr>
-<tr class="even">
+<tr>
 <td>First-party source lines</td>
 <td style="text-align: right;">457</td>
 <td style="text-align: right;">437</td>
 <td style="text-align: right;"><strong>-20 lines (React)</strong></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>First-party source bytes</td>
 <td style="text-align: right;">13,837 B</td>
 <td style="text-align: right;">13,839 B</td>
 <td style="text-align: right;">~equal</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Deployed files</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">3 <em>(bundled + hashed)</em></td>
 <td style="text-align: right;"><strong>-2 requests (React)</strong></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Deployed total (raw)</td>
 <td style="text-align: right;">13,837 B</td>
 <td style="text-align: right;">231,368 B</td>
 <td style="text-align: right;">16.7× larger</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Deployed total (gzip-9)</td>
 <td style="text-align: right;">4,702 B</td>
 <td style="text-align: right;">72,396 B</td>
 <td style="text-align: right;">15.4× larger</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Deployed JS only (raw)</td>
 <td style="text-align: right;">8,437 B</td>
 <td style="text-align: right;">229,046 B</td>
 <td style="text-align: right;">27.1× larger</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Deployed JS only (gzip-9)</td>
 <td style="text-align: right;">2,843 B</td>
 <td style="text-align: right;">71,305 B</td>
@@ -177,11 +177,10 @@ development/install packages, 38.7 MB across 2,273 files on disk, and
 about 25× more gzipped JavaScript</strong> in the deployed artifact.
 Those are measurements of these two implementations and configurations,
 not fixed costs for every React or browser-native application.</p>
-<h2 id="publish-the-inconvenient-parts-too">Publish the inconvenient
-parts too</h2>
+<h2 id="the-parts-that-dont-flatter-me">The parts that don't flatter
+me</h2>
 <p>If you only stare at the bottom rows of that table, it looks like a
-blowout. Look closer at the middle rows, because they tell a much more
-interesting and honest story.</p>
+blowout. The middle rows are less convenient.</p>
 <p><strong>1. React took slightly <em>less</em> first-party code to
 write.</strong> 437 lines versus 457 lines, and virtually identical
 source bytes (13,839 B vs. 13,837 B). Why? Because JSX let us declare
@@ -218,64 +217,23 @@ versions and results are a snapshot, not a promise that the same totals
 will hold indefinitely.</p>
 <h2 id="how-to-measure-the-rest-on-your-own-apps">How to measure the
 rest on your own apps</h2>
-<p>Before you argue over architecture inside your own team, measure
-across six distinct categories and never collapse them into one fake
-score:</p>
-<div class="table"><table>
-<thead>
-<tr class="header">
-<th>Category</th>
-<th>What to measure</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Setup</strong></td>
-<td>Clean-checkout install time, disk footprint, required
-runtime/tooling versions</td>
-</tr>
-<tr class="even">
-<td><strong>Artifact</strong></td>
-<td>Deployed file count, compressed JS and total transfer bytes,
-cacheability</td>
-</tr>
-<tr class="odd">
-<td><strong>Runtime</strong></td>
-<td>Cold vs. warm load in DevTools, network waterfall, interaction
-latency under realistic data</td>
-</tr>
-<tr class="even">
-<td><strong>Correctness</strong></td>
-<td>Shared acceptance tests, keyboard navigation, and behavior under
-broken networks or out-of-order responses</td>
-</tr>
-<tr class="odd">
-<td><strong>Maintenance</strong></td>
-<td>Time and friction for a second engineer to add a new requirement
-(e.g., adding a cancellation reason across filter, editor, API, and
-summary)</td>
-</tr>
-<tr class="even">
-<td><strong>Longevity</strong></td>
-<td>Open the repo again in a year. Does it still run on today's machine
-without an afternoon of dependency surgery?</td>
-</tr>
-</tbody>
-</table></div>
-<p>That last row rarely shows up in synthetic benchmarks, yet it's the
-one that bites hardest in real life. Look back at our table:
-<code>native/</code> has <strong>0 packages</strong> that can deprecate,
-break on a Node upgrade, or trigger a transitive security audit next
-year. <code>react/</code> has <strong>115</strong>, before you've even
-installed a router or a form library.</p>
-<p>For this screen, we know exactly what we traded: the native version
-shipped less code without a required build, while React used slightly
-fewer source lines and Vite produced a conveniently cacheable artifact.
-What we don't know is the long-term cost of maintaining either approach
-in your organization. If your established React component library or
-developer experience saves enough time, that runtime may be a bargain.
-Measuring both sides honestly lets you make that call on evidence
-instead of guessing.</p>
+<p>Before your team argues about architecture, go get your own numbers,
+and don't mash them into one score. Time a clean checkout and install.
+Count what you ship. Load it cold on a mediocre phone and on a bad
+network. Run the same acceptance tests against both versions, keyboard
+included. Hand a small new requirement, like adding a cancellation
+reason, to someone who didn't write either one and watch what happens.
+Then come back in a year and see whether it still starts.</p>
+<p>That last one never appears in a synthetic benchmark, and it's the
+one I care about most. Look back at our table: <code>native/</code> has
+<strong>0 packages</strong> that can deprecate, break on a Node upgrade,
+or trigger a transitive security audit next year. <code>react/</code>
+has <strong>115</strong>, before you've even installed a router or a
+form library.</p>
+<p>For this one screen, React saved me twenty lines and handed me
+cacheable filenames, and it cost 115 packages and about 68 extra
+kilobytes of compressed JavaScript. What either version costs to live
+with for five years, I don't know.</p>
 </article>
 <nav class="pager" aria-label="Chapters"><a rel="prev" href="10-software-that-outlives-its-tools.html">← Chapter 10: Software That Outlives Its Tools</a><a rel="next" href="12-from-ideas-to-real-applications.html">Chapter 12: From Ideas to Real Applications →</a></nav>
 </main>

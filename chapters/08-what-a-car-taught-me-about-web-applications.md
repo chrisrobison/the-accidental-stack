@@ -61,11 +61,7 @@ The fastest way to ruin an event-driven architecture is confusing *"no direct im
 
 If Component A publishes a message and the app breaks unless Component B receives that exact payload, they are still coupled. The dependency just moved from an `import` line into a runtime message contract. Left sloppy, a bus turns debugging into guesswork.
 
-Three habits keep a bus clean:
-
-1. **Name topics after concrete domain facts, never vague verbs.** Topics named `update`, `change`, `ready`, or `data` turn your trace log into a séance. Use specific, scoped names like `booking.saved`, `booking.cancelled`, `filters.date-range.changed`, or `door.count.updated`.
-2. **Document every topic contract in one place.** Write down who publishes it, the exact payload shape, and whether it announces a fact that already happened (`booking.saved`) or requests an action (`booking.save.requested`).
-3. **Add a development tracer early.** A five-line wrapper in `publish()` that logs topic, timestamp, and caller in dev mode saves hours of blind hunting and immediately exposes accidental feedback loops where Component A triggers Component B, which re-publishes right back to Component A. (Just keep sensitive payloads out of production logs.)
+The cure starts with names. A topic called `update` or `data` turns your trace log into a séance. `booking.saved` or `door.count.updated` tells you what happened. Write each topic down in one place with who publishes it and what's in the payload, and be clear whether it reports something that already happened (`booking.saved`) or asks for something to happen (`booking.save.requested`). Then add a tracer early. Five lines in `publish()` that log topic, time, and caller during development will catch the day Component A pokes Component B, which pokes A right back. (Keep sensitive payloads out of production logs.)
 
 ### Events are notifications, not a database
 
@@ -104,7 +100,7 @@ One `abort()` tears down every listener wired to that signal. Just remember that
 
 ### Know when *not* to use the bus
 
-A bus isn't the right hammer for every nail. A framework's built-in state and communication conventions may be more useful when most of the application already works within that framework.
+Don't run everything through the bus just because you have one.
 
 If function A needs an immediate return value from function B, call function B. If a parent component wants to pass a title or theme to its direct child, use an attribute or property. If a button needs to notify its immediate parent form, a normal bubbling DOM event is clearer and more standard.
 

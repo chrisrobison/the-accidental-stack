@@ -23,19 +23,20 @@
 <main>
 <article>
 <p class="kicker">Part II: The Platform Grew Up</p><h1>Chapter 5: Source Code Should Run</h1>
-<p>There is a quiet relief in deleting a <code>dist/</code> folder and
-realizing you don't need a build watcher running in a terminal tab just
-to edit a webpage.</p>
+<p>Deleting a <code>dist/</code> folder and closing the terminal tab
+with the build watcher in it feels unreasonably good.</p>
 <p>Whenever practical, I prefer the source code I write to run directly
 on the platform it targets. For web applications written with native
 HTML, CSS and JavaScript, the files in the editor can be the exact files
-the browser loads and executes. A compiler is worth considering when it
-buys something valuable, such as static checks or a declarative language
-the platform doesn't provide.</p>
-<p>That doesn't restrict you to trivial one-file toys. You still get
-modules, encapsulated components, clean separation between business
-logic and UI, and automated tests, all without a mandatory compiler
-sitting between saving a file and seeing it work.</p>
+the browser loads and executes.</p>
+<p><img src="../images/xkcd/303.png"
+alt="Two programmers sword-fight on office chairs. A manager tells them to get back to work, hears that the code is compiling, and says carry on." /></p>
+<p><em><a href="https://xkcd.com/303/">Compiling</a>, by Randall Munroe
+(xkcd, CC BY-NC 2.5)</em></p>
+<p>I'll admit there is something deeply satisfying about kicking off a
+long build, grabbing your Nerf gun, and terrorizing your fellow
+programmers with an impromptu compile war. The no-build life costs you
+that. I still think it's worth it.</p>
 <h2 id="a-mini-interactive-component-zero-build">A mini interactive
 component, zero build</h2>
 <p>Suppose you're building a live door-count widget for a venue,
@@ -293,22 +294,16 @@ content-hashed asset filenames for aggressive long-term caching,
 generate them at deploy time. Several of my own projects ship a
 single-file built artifact for distribution while keeping day-to-day
 development completely build-free.</p>
-<p>Two operational rules apply either way:</p>
-<ol type="1">
-<li><strong>Test what you deploy</strong>, not just your local source
-tree.</li>
-<li><strong>Never set indefinite <code>immutable</code> caching on
-unversioned URLs</strong>, and be ruthless about testing Service Worker
-updates so users don't get stuck mixing old and new modules across a
-release.</li>
-</ol>
+<p>Either way, test what you actually deploy, not just your local source
+tree. And never put long-lived <code>immutable</code> caching on an
+unversioned URL. Be paranoid about Service Worker updates too, or some
+poor user will end up running half of last week's modules and half of
+today's.</p>
 <h2 id="budget-for-verification">Budget for verification</h2>
-<p>A compilation pipeline and a verification pipeline are separate
-choices. If you can dispense with the former, spend the saved effort on
-the latter: fast unit tests for pure domain modules, real browser tests
-that exercise clicks and keyboard navigation, accessibility checks, and
-performance traces. A framework's test ecosystem or compile-time checks
-may also be worth adopting, depending on the project.</p>
+<p>Dropping the compiler doesn't mean dropping the checks. Spend the
+time you saved on them: fast unit tests for pure domain modules, real
+browser tests that exercise clicks and keyboard navigation,
+accessibility checks, and performance traces.</p>
 <p>Some of those test tools will live in <code>devDependencies</code>
 with their own configs. That's fine. They run in your verification
 pipeline, not inside your user's browser, and they never stop someone

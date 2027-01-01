@@ -18,7 +18,7 @@
 - MDN, [CSS Container Queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries) and [View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) (Chapter 4).
 - MDN, [`Proxy`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) and [`Reflect`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Reflect) (Chapter 4).
 - MDN, [`EventTarget`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget) and [`AbortController`](https://developer.mozilla.org/en-US/docs/Web/API/AbortController) (Chapters 4, 6, 8).
-- MDN, [`Element.innerHTML`](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML) security considerations (Chapters 7, 9).
+- MDN, [`Element.innerHTML`](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML) security considerations (Chapter 7).
 - TypeScript documentation, [`checkJs`](https://www.typescriptlang.org/tsconfig/checkJs.html) and `noEmit` (Chapter 5).
 
 ## Hummingbird natural history (Colophon)

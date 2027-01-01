@@ -21,7 +21,8 @@ FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
            "fill='%23fbfaf7'%3EA%3C/text%3E%3C/svg%3E")
 NOTICE = ('Copyright © 2026 Christopher Robison. The text of this book is licensed under '
           '[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The code samples '
-          'are licensed under the [MIT License](https://opensource.org/license/mit).')
+          'are licensed under the [MIT License](https://opensource.org/license/mit). The xkcd comics '
+          'are by Randall Munroe, under [CC BY-NC 2.5](https://creativecommons.org/licenses/by-nc/2.5/).')
 
 def no_highlight_flag():
     help_text = subprocess.run(['pandoc', '--help'], check=True, capture_output=True, text=True).stdout
@@ -117,7 +118,7 @@ def build_html(chapters):
             nav.append(f'<a rel="prev" href="{chapters[i-1][0]}.html">← {html.escape(chapters[i-1][2])}</a>')
         if i + 1 < len(chapters):
             nav.append(f'<a rel="next" href="{chapters[i+1][0]}.html">{html.escape(chapters[i+1][2])} →</a>')
-        content = pandoc(body, '--to=html5', NO_HIGHLIGHT)
+        content = pandoc(body.replace('](../docs/images/', '](../images/'), '--to=html5', NO_HIGHLIGHT)
         if slug.endswith('colophon'):
             content = ('<img class="art" src="../images/hummingbird-web.jpg" width="720" height="658" '
                        'alt="Engraving-style hummingbird in flight">\n') + content
@@ -133,14 +134,14 @@ def build_html(chapters):
     (DOCS / 'read' / 'index.html').write_text(
         page(f'Contents · {TITLE}', toc, 1, url_path='read/'), encoding='utf-8')
 
-def book_markdown(chapters, colophon_img=None):
+def book_markdown(chapters, colophon_img=None, images=None):
     """One document for EPUB and PDF: parts and chapters are level 1."""
     out, current = [], None
     for slug, part, title, body in chapters:
         if part != current and part and part != 'Back Matter':
             out.append(f'# {part}\n')
         current = part
-        chapter_body = body
+        chapter_body = body.replace('](../docs/images/', f']({images}/')
         if colophon_img and slug.endswith('colophon'):
             chapter_body = f'![Engraving-style hummingbird in flight]({colophon_img})\n\n' + chapter_body
         out.append(f'# {title}\n\n' + chapter_body)
@@ -172,7 +173,8 @@ h1, p {{ text-wrap: balance; }}
                        check=True, capture_output=True, timeout=180)
 
 def build_epub(chapters):
-    book = book_markdown(chapters, colophon_img=str(DOCS / 'images' / 'hummingbird-web.jpg'))
+    book = book_markdown(chapters, colophon_img=str(DOCS / 'images' / 'hummingbird-web.jpg'),
+                         images=str(DOCS / 'images'))
     pandoc(book, '--to=epub3', '--toc', '--toc-depth=1', '--split-level=1',
            NO_HIGHLIGHT, f'--css={ROOT / "scripts" / "epub.css"}', f'--epub-cover-image={COVER}',
            f'--metadata=title:{TITLE}', f'--metadata=subtitle:{SUBTITLE}',
@@ -182,7 +184,8 @@ def build_epub(chapters):
 
 def build_pdf(chapters):
     chrome = chrome_path()
-    book = book_markdown(chapters, colophon_img=(DOCS / 'images' / 'hummingbird.jpg').as_uri())
+    book = book_markdown(chapters, colophon_img=(DOCS / 'images' / 'hummingbird.jpg').as_uri(),
+                         images=(DOCS / 'images').as_uri())
     with tempfile.TemporaryDirectory() as tmp:
         source = Path(tmp) / 'book.html'
         front = Path(tmp) / 'front.html'

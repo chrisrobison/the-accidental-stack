@@ -4,13 +4,7 @@ Work in software long enough and you end up doing digital archeology.
 
 You pull down a project that solved a simple, well-understood problem and then spend two days trying to resurrect the dead civilization of runtimes, package managers, and build plugins required just to see it run.
 
-Think back to the three examples from Chapter 1:
-
-- The **Slip.Net** control center and signup apps from **1997** (nearly thirty years old) needed only small fixes where Perl's database access changed.
-- **Clonesoft** from **2004** still works great more than two decades later. The only exception is the Flash process visualization: Adobe killed Flash while the browser kept supporting standard HTML and HTTP.
-- My **virtual Ouija board** rotted in less than eight months when its Node version and npm packages drifted, while the plain JSON files holding every spirit's profile and conversation history sat right there on disk, completely readable and intact.
-
-Look closely at what survived and what died in every single one of those cases. Standards and plain data lasted decades. Proprietary plugins and fast-churning toolchains collapsed underneath working logic.
+Think about what made it through in Chapter 1. The Perl from 1997 ran with minor fixes, Clonesoft lost only its Flash animation, and the Ouija board's JSON files were fine even while the app around them wasn't. Standards and plain data hold up. Plugins and specific runtime versions are where I've been bitten.
 
 You can't freeze the world around your software. Operating systems tighten security, APIs retire, hardware moves on. You *can* design so your work survives the tools you used to build it.
 
@@ -18,7 +12,13 @@ You can't freeze the world around your software. Operating systems tighten secur
 
 A single vendor's library or runtime lives on that vendor's roadmap. When priorities shift, Flash gets retired, or a framework drops a major version and rewrites its mental model, everyone downstream pays the bill.
 
-Web standards move slowly, sometimes frustratingly slowly, and that slowness is a superpower. URLs, HTTP, semantic HTML, CSS, ES modules, JSON, and standard DOM events don't belong to one company. Dozens of implementations and billions of pages depend on them continuing to work. Building your boundaries out of standards doesn't guarantee immortality, yet it shifts the odds dramatically in your favor.
+Web standards move slowly, sometimes maddeningly so, and I've come to love them for it. URLs, HTTP, semantic HTML, CSS, ES modules, JSON, and standard DOM events don't belong to one company. Dozens of implementations and billions of pages depend on them continuing to work. Building your boundaries out of standards doesn't guarantee immortality, yet it shifts the odds dramatically in your favor.
+
+![How standards proliferate: there are 14 competing standards, someone resolves to create one universal standard, and soon there are 15.](../docs/images/xkcd/927.png)
+
+*[Standards](https://xkcd.com/927/), by Randall Munroe (xkcd, CC BY-NC 2.5)*
+
+Which is not to say every new "standard" deserves the name. I mean the boring ones that already won.
 
 ### Keep the data readable after the app is gone
 
@@ -44,17 +44,7 @@ Picture a stranger cloning your repo on a quiet Tuesday afternoon. After two yea
 
 Can they figure out how to run it in five minutes? Can they tell which interfaces are public contracts and which files are internal helpers? If a vendored dependency needs an update or replacement, is its exact version visible? Can they run the test suite locally without begging for credentials to a retired staging server?
 
-You don't need a 400-page wiki (and I say that as someone who has written more documentation than is strictly healthy). Leave behind a few small artifacts:
-
-- A concise README with exact local setup and run commands.
-- Pinned, verifiable references (or vendored copies) for external dependencies.
-- Documented data formats, schemas, and migration scripts.
-- Fast tests covering core business rules without live external dependencies.
-- A repeatable deployment and rollback procedure.
-- Short decision notes explaining *why* major architectural calls were made.
-- Clear licensing for both your code and third-party assets.
-
-None of those require a heavy stack, and every single one pays off the day you or someone else has to touch the code years later.
+You don't need a 400-page wiki (and I say that as someone who has written more documentation than is strictly healthy). A short README with the actual commands gets that stranger most of the way. Pin your versions, *including the runtime*, as a certain Ouija board owner can tell you. Document your data formats and migrations. Keep some fast tests that don't need the outside world. Write down how to deploy and how to back out, plus a few lines about why you made the big calls.
 
 ### Evolve internals freely; protect public contracts
 
@@ -65,9 +55,5 @@ Inside a component or behind a service boundary, refactor ruthlessly: swap a ren
 ### The right to walk away
 
 When you evaluate any tool, framework, or platform, the most underrated question isn't *"How fast can I start using this?"* It's **"How hard is it to stop using this?"**
-
-Can you export your data cleanly? Can you replace one piece without rewriting the rest? Can you self-host if pricing changes? Can you read the code that runs in production?
-
-Everything in Parts I through III comes down to that kind of engineering freedom. A framework can be part of a long-lived system when its boundaries are clear and the cost of change is understood. Any architecture sounds clean until you measure what it weighs and build non-trivial applications with it.
 
 That brings us to Part IV: prove it.

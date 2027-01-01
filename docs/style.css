@@ -29,3 +29,4 @@ blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--
 footer { border-top: 1px solid var(--line); padding-top: 1rem; padding-bottom: 2rem; }
 .art { display: block; width: min(100%, 22rem); height: auto; margin: 0 auto 2rem; mix-blend-mode: multiply; filter: brightness(1.035); }
 @media (prefers-color-scheme: dark) { .art { mix-blend-mode: normal; background: #fff; border-radius: 0.5rem; padding: 0.75rem; } }
+img[src*="xkcd"] { display: block; max-width: 100%; height: auto; margin: 0 auto; background: #fff; }

@@ -108,25 +108,17 @@ keep an event bus from turning into spaghetti</h2>
 Component B receives that exact payload, they are still coupled. The
 dependency just moved from an <code>import</code> line into a runtime
 message contract. Left sloppy, a bus turns debugging into guesswork.</p>
-<p>Three habits keep a bus clean:</p>
-<ol type="1">
-<li><strong>Name topics after concrete domain facts, never vague
-verbs.</strong> Topics named <code>update</code>, <code>change</code>,
-<code>ready</code>, or <code>data</code> turn your trace log into a
-séance. Use specific, scoped names like <code>booking.saved</code>,
-<code>booking.cancelled</code>, <code>filters.date-range.changed</code>,
-or <code>door.count.updated</code>.</li>
-<li><strong>Document every topic contract in one place.</strong> Write
-down who publishes it, the exact payload shape, and whether it announces
-a fact that already happened (<code>booking.saved</code>) or requests an
-action (<code>booking.save.requested</code>).</li>
-<li><strong>Add a development tracer early.</strong> A five-line wrapper
-in <code>publish()</code> that logs topic, timestamp, and caller in dev
-mode saves hours of blind hunting and immediately exposes accidental
-feedback loops where Component A triggers Component B, which
-re-publishes right back to Component A. (Just keep sensitive payloads
-out of production logs.)</li>
-</ol>
+<p>The cure starts with names. A topic called <code>update</code> or
+<code>data</code> turns your trace log into a séance.
+<code>booking.saved</code> or <code>door.count.updated</code> tells you
+what happened. Write each topic down in one place with who publishes it
+and what's in the payload, and be clear whether it reports something
+that already happened (<code>booking.saved</code>) or asks for something
+to happen (<code>booking.save.requested</code>). Then add a tracer
+early. Five lines in <code>publish()</code> that log topic, time, and
+caller during development will catch the day Component A pokes Component
+B, which pokes A right back. (Keep sensitive payloads out of production
+logs.)</p>
 <h2 id="events-are-notifications-not-a-database">Events are
 notifications, not a database</h2>
 <p>A common trap with pub/sub UIs is assuming every component was
@@ -174,9 +166,7 @@ automatically cancel an in-flight <code>fetch</code> inside
 a detached element.</p>
 <h2 id="know-when-not-to-use-the-bus">Know when <em>not</em> to use the
 bus</h2>
-<p>A bus isn't the right hammer for every nail. A framework's built-in
-state and communication conventions may be more useful when most of the
-application already works within that framework.</p>
+<p>Don't run everything through the bus just because you have one.</p>
 <p>If function A needs an immediate return value from function B, call
 function B. If a parent component wants to pass a title or theme to its
 direct child, use an attribute or property. If a button needs to notify

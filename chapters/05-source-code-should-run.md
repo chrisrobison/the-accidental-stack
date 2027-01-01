@@ -1,10 +1,14 @@
 ## Chapter 5: Source Code Should Run
 
-There is a quiet relief in deleting a `dist/` folder and realizing you don't need a build watcher running in a terminal tab just to edit a webpage.
+Deleting a `dist/` folder and closing the terminal tab with the build watcher in it feels unreasonably good.
 
-Whenever practical, I prefer the source code I write to run directly on the platform it targets. For web applications written with native HTML, CSS and JavaScript, the files in the editor can be the exact files the browser loads and executes. A compiler is worth considering when it buys something valuable, such as static checks or a declarative language the platform doesn't provide.
+Whenever practical, I prefer the source code I write to run directly on the platform it targets. For web applications written with native HTML, CSS and JavaScript, the files in the editor can be the exact files the browser loads and executes.
 
-That doesn't restrict you to trivial one-file toys. You still get modules, encapsulated components, clean separation between business logic and UI, and automated tests, all without a mandatory compiler sitting between saving a file and seeing it work.
+![Two programmers sword-fight on office chairs. A manager tells them to get back to work, hears that the code is compiling, and says carry on.](../docs/images/xkcd/303.png)
+
+*[Compiling](https://xkcd.com/303/), by Randall Munroe (xkcd, CC BY-NC 2.5)*
+
+I'll admit there is something deeply satisfying about kicking off a long build, grabbing your Nerf gun, and terrorizing your fellow programmers with an impromptu compile war. The no-build life costs you that. I still think it's worth it.
 
 ### A mini interactive component, zero build
 
@@ -243,12 +247,10 @@ Keeping development no-build doesn't forbid you from running a build step for pr
 
 For small-to-medium apps, HTTP/2 or HTTP/3 with gzip or Brotli compression and sane cache headers is often plenty fast as-is. If you end up with hundreds of tiny modules creating a measurable request waterfall on slow connections, bundle or preload them. If you want content-hashed asset filenames for aggressive long-term caching, generate them at deploy time. Several of my own projects ship a single-file built artifact for distribution while keeping day-to-day development completely build-free.
 
-Two operational rules apply either way:
-1. **Test what you deploy**, not just your local source tree.
-2. **Never set indefinite `immutable` caching on unversioned URLs**, and be ruthless about testing Service Worker updates so users don't get stuck mixing old and new modules across a release.
+Either way, test what you actually deploy, not just your local source tree. And never put long-lived `immutable` caching on an unversioned URL. Be paranoid about Service Worker updates too, or some poor user will end up running half of last week's modules and half of today's.
 
 ### Budget for verification
 
-A compilation pipeline and a verification pipeline are separate choices. If you can dispense with the former, spend the saved effort on the latter: fast unit tests for pure domain modules, real browser tests that exercise clicks and keyboard navigation, accessibility checks, and performance traces. A framework's test ecosystem or compile-time checks may also be worth adopting, depending on the project.
+Dropping the compiler doesn't mean dropping the checks. Spend the time you saved on them: fast unit tests for pure domain modules, real browser tests that exercise clicks and keyboard navigation, accessibility checks, and performance traces.
 
 Some of those test tools will live in `devDependencies` with their own configs. That's fine. They run in your verification pipeline, not inside your user's browser, and they never stop someone from cloning the repo, serving the folder, and reading the exact code that executes.

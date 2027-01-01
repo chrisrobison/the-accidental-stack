@@ -6,7 +6,7 @@ That puts me in a slightly awkward spot when I criticize software engineers for 
 
 The difference is whether the machine is the point. Designing a delta rig with interchangeable toolheads is a great engineering project in its own right. Designing one because you needed to replace a single cracked plastic knob is a different conversation.
 
-In software, we blur that line constantly. We need a clear way to tell when our tooling is serving the work and when it has quietly become the work.
+In software we lose track of which one we're doing all the time.
 
 ### Two kinds of complexity
 
@@ -18,10 +18,7 @@ Back at the original Food.com in 1998, we ran the food-ordering app on WebObject
 
 Incidental complexity isn't automatically bad. A good database carries an enormous amount of internal complexity so your application doesn't have to invent crash recovery or transaction isolation. A solid framework can save you from a worse mess elsewhere.
 
-The distinction that matters is between a **complexity bargain** and a **complexity transfer**:
-
-- A **complexity bargain** costs less than the problem it eliminates. On a recent contract building a crypto finance app, I chose React Native without hesitation. The app had to ship on both iOS and Android, and maintaining two separate native codebases and keeping their features in lockstep would have been far heavier than taking on React Native. That was a good trade.
-- A **complexity transfer** moves the hard part into a different layer without making the whole system easier to understand, run, or change. You didn't shrink the problem; you just hid it behind more config.
+What I care about is whether you're getting a bargain or just moving the furniture. On a recent contract building a crypto finance app, I chose React Native without hesitation. The app had to ship on both iOS and Android, and keeping two native codebases in lockstep would have been far heavier than taking on React Native. Bargain. The other kind of trade moves the hard part into a different layer and leaves the whole system no easier to understand, run, or change. You didn't shrink the problem. You hid it behind more config.
 
 ### Where the bill actually shows up
 
@@ -31,17 +28,9 @@ Think about a developer's first afternoon on an unfamiliar codebase. Before they
 
 When something breaks after an upgrade, the maintenance tax compounds. How many layers could be responsible? Is the bug in your code, the browser, the framework's scheduler, the transpiler, the dev server, or a stale cache? Can you even reproduce it against the code you wrote?
 
-To smoke out hidden costs, I look at complexity across five dimensions:
+When I'm trying to find where the cost is hiding, I poke at a few places. The domain is what it is. The code is another matter: can I trace a feature from a click to its outcome without a guide? How much machinery has to be running before I can edit and test anything? When it breaks in production, can I deploy a fix or roll back without holding a séance? And how many people need specialized knowledge for any of that to happen?
 
-| Dimension | Question to ask |
-|---|---|
-| **Domain** | How many real-world rules and edge cases must the software model? |
-| **Code** | How hard is it to trace a feature from input to outcome? |
-| **Tooling** | How much machinery is required just to edit, test, and run it? |
-| **Operations** | How hard is it to deploy, monitor, debug, and roll back? |
-| **Organization** | How much coordination and specialized knowledge does this architecture demand? |
-
-Don't turn this into a weighted spreadsheet score. Use it as a checklist of blind spots. A heavy framework can lower *organizational* complexity when fifty engineers need a shared structure and standard onboarding path. A two-person team may get less benefit from standardized onboarding, though a framework both developers already know can still save them a great deal of time. Conversely, a lightweight custom setup keeps tooling lean, while putting more responsibility on the team to document its own conventions clearly.
+The answers depend on who's asking. Fifty engineers may badly need the shared structure a heavy framework imposes. Two people might not, unless they both already know it cold, in which case it could save them a pile of time.
 
 ### Writing the decision down
 
@@ -70,29 +59,16 @@ That takes two minutes to write, needs no committee approval, and does the singl
 
 ### The cost of refusing a tool
 
-Simplicity cuts both ways. If you reject a mature library just because you dislike its line count, you inherit every ugly edge case it already solved. A lean directory tree isn't a win if your app chokes on valid user input or leaks user data.
+If you reject a mature library just because you dislike its line count, you inherit every ugly edge case it already solved. A lean directory tree isn't a win if your app chokes on valid user input or leaks user data.
 
-Let's draw the line once here so I don't have to repeat it in every chapter: **a smaller dependency count is never an excuse to cut corners on security, data integrity, or accessibility.**
+So here's a line I won't cross: **a smaller dependency count is never an excuse to cut corners on security, data integrity, or accessibility.** I don't write my own cryptography, password hashing, session primitives, or card handling, and neither should you. I don't sanitize untrusted HTML with a pile of regexes. I don't hand-roll a half-working date picker or combobox when a tested one would spare keyboard and screen-reader users the pain. And nothing the browser validates counts as security; authorization and integrity checks belong on the server.
 
-- Don't roll your own cryptography, password hashing, session primitives, or payment-card handling. Use vetted, actively maintained implementations and standard protocols.
-- Don't invent an HTML sanitizer out of regexes when handling untrusted rich markup.
-- Don't build a half-baked imitation of a complex accessible widget (date pickers, comboboxes, focus-trapped modals, internationalized formatting) if a solid, tested component saves you from breaking keyboard and screen-reader users.
-
-Dependencies carry ownership cost. So does refusing them. Always compare the lifetime cost of *owning* your custom code against the lifetime cost of *owning* the dependency, not just the afternoon it takes to write version one.
+Owning code has a lifetime cost just like owning a dependency does, and the afternoon it takes to write version one is the cheap part of both.
 
 ### Make the budget explicit
 
-Teams already know how to talk about performance budgets and cloud spend. Complexity deserves the same visibility.
+Teams already argue about performance budgets and cloud bills. Complexity deserves a turn. Before adding something big, I want to hear someone say out loud what requirement it solves, how far the platform already gets us, and how painful it would be to yank out later. If nobody can answer the first one, the meeting is over early.
 
-Before adding a major tool or layer, run through a few questions:
+An existing codebase gets the same treatment in reverse. Flag the layers you would never add if you were starting fresh today. Some of them are deeply tangled and expensive to pull out; leave them alone until the payoff justifies the surgery. Others are pure inertia and can be deleted cleanly in an afternoon.
 
-- What concrete requirement does this solve?
-- How far does the platform already take us?
-- What complexity does this tool remove, including coordination, accessibility, testing, and onboarding?
-- What new failure modes and maintenance does it introduce?
-- How cleanly could we rip it out later?
-- How will we tell if the trade paid off?
-
-On an existing codebase, run the same audit in reverse. Flag the layers you would never add if you were starting fresh today. Some of them are deeply tangled and expensive to pull out; leave them alone until the payoff justifies the surgery. Others are pure inertia and can be deleted cleanly in an afternoon.
-
-Whatever you do, resist the urge to kick off a total rewrite just because you've fallen in love with simplicity. A rewrite doesn't make your world simpler; for months or years, it forces you to maintain two systems at once. And as I learned the hard way back in the late nineties, an over-engineered rewrite can outlive the company paying for it.
+Whatever you do, resist the urge to kick off a total rewrite just because you've fallen in love with simplicity. A rewrite doesn't make your world simpler; for months or years, it forces you to maintain two systems at once.

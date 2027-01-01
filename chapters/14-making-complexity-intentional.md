@@ -19,8 +19,6 @@ That experience is the reason I wrote this book. Yours may be different. The use
 9. **Measure honestly.** Compare install weight, shipped bytes, real browser traces, developer experience and maintenance. Publish the inconvenient results too.
 10. **Protect your right to change direction.** Keep data readable, isolate external tools where it makes sense, and document how to run the system.
 
-These principles can lead to a browser-native application or to an application built with a framework. Either can be an intentional stack.
-
 ### The one-project challenge
 
 If you've spent the last decade building exclusively inside frameworks, try one small experiment.
@@ -29,18 +27,10 @@ Pick a real project, perhaps an internal tool, personal utility or small dashboa
 
 When you encounter friction, ask whether the platform has an API you haven't explored yet, whether a focused library can help, or whether a framework would simplify the whole set of requirements. If the last option makes sense, try it. For an existing application, one independently testable feature or component is an equally useful experiment; there's no reason to rewrite the application to prove a point.
 
-If you don't control the stack at work, take the smaller version of the challenge from Chapter 3. Keep the framework and the team's standards in place. Pick one feature where a native capability might replace extra code or a proposed dependency. Implement it, verify it against the established requirements, and put it through a normal code review. If the first attempt is less clear or less reliable, keep the established approach. If it succeeds, you have something other engineers can try without asking for permission to rewrite the application.
+If you don't control the stack at work, take the smaller version from Chapter 3: one feature, inside your team's framework and standards, through a normal code review.
 
-When you're done, look back at these questions:
+When you're done, be honest about what you missed. Maybe it was a lot. Figure out what each version cost you to build and debug, and whether someone else could pick it up after you've moved on.
 
-- Which problems were already solved by the browser?
-- Which capabilities did my usual tools provide that I missed?
-- What did each approach cost in development time, verification, debugging and delivery?
-- Would another engineer be able to run, understand and modify this system after I've moved on?
-- What would have to change for me to choose a different architecture?
+We inherited decades of reasonable decisions. The next one is yours.
 
-Maybe you'll conclude your usual framework is worth every kilobyte. Great, now you know why. Or you might discover that some of the tooling you thought was essential doesn't solve any problem this particular application has.
-
-We inherited a stack made up of decades of reasonable decisions. We have the opportunity to make the next decision deliberately.
-
-Open your editor and build something. The web grew up. We get to build like it.
+Open your editor and build something.

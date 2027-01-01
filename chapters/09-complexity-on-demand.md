@@ -2,9 +2,9 @@
 
 For reversible decisions, the best time to introduce an abstraction is often when you can name the pain it will relieve.
 
-Before that point, you're guessing. Once two separate screens need the same calculation, or DOM updates visibly stutter under production data, or multiple tabs need coordinated live updates, you aren't speculating anymore. You have evidence.
+Before that, you're guessing. When two screens need the same calculation, or the DOM stutters under real data, or three tabs have to agree with each other, you can stop guessing.
 
-Growing an application browser-natively involves starting simple and letting requirements pull new structure into the codebase one piece at a time.
+So start simple and make the requirements drag new structure out of you.
 
 ### Growing an app in five stages
 
@@ -12,7 +12,7 @@ Take a venue booking system growing from a quick tool into a multi-venue platfor
 
 1. **Public inquiry form.** Standard HTML form, one backend endpoint that validates and stores the inquiry, and a confirmation response. Ships in an afternoon, works everywhere, zero frontend stack.
 2. **Staff inquiry list.** The office needs to see incoming inquiries and filter them. Add a page backed by a JSON endpoint, keep API fetching and validation in a plain service module, and extract a component only once a UI unit is reused or gets messy.
-3. **Full booking workflow.** Inquiries turn into confirmed bookings, calendars, and settlement sheets. Now durable domain modules earn their keep: clear state ownership, server-authoritative records, and a lightweight event bus so calendar, list, and summary views stay in sync after saves.
+3. **Full booking workflow.** Inquiries turn into confirmed bookings, calendars, and settlement sheets. Now durable domain modules are worth the trouble: clear state ownership, server-authoritative records, and a lightweight event bus so calendar, list, and summary views stay in sync after saves.
 4. **Live multi-device coordination.** Box office, door staff, and production managers are all looking at the same show on different devices. Add Server-Sent Events or WebSockets where live freshness matters, protect writes against stale revisions and duplicate submissions, and handle flaky venue Wi-Fi gracefully.
 5. **Multi-venue SaaS.** Multiple venues want their own accounts on the system. If multi-tenancy was on the roadmap from day one, tenant isolation, permissions, backups, and migrations belong in the foundation right from stage one (just as we discussed in Chapter 3). If it emerged later, pause and redesign those boundaries deliberately before onboarding a second customer.
 
@@ -36,41 +36,23 @@ Fixing that one creative was only the start. So we added complexity.
 
 We built a dedicated Node.js reporting service whose job was to accept metrics from rich media advertisements. We introduced CDNs and edge caching to distribute creative assets. We developed a client-side JavaScript library that handled reporting automatically and asynchronously, keeping that work out of the critical path of the advertisement itself.
 
-Each addition addressed a concrete requirement. Each had a recognizable job and a reason to exist.
-
-Mediaplex taught me that architectures must evolve when the nature of the problem changes. Our original one had already shown that simplicity could operate at extraordinary scale.
-
-Serving billions of simple advertisements and serving billions of interactive advertisements are fundamentally different engineering problems, even if the traffic numbers look the same.
-
-The complexity budget had grown because the problem had grown.
+Mediaplex taught me that architectures must evolve when the nature of the problem changes. The simple one had served us beautifully, at enormous scale, right up until we asked it to do a different job.
 
 ### Deleting code is part of the job
 
-Complexity on demand runs in reverse too.
+It works backwards too.
 
 When two components drift close enough that maintaining both hurts, collapse them into one. When a native browser feature (like `<dialog>`, container queries, or `structuredClone`) reaches your supported browsers, rip out the polyfill or custom utility it replaces. When an experiment gets shelved, delete its scaffolding instead of leaving dead abstractions behind "just in case."
 
-Removing code rarely shows up nicely in a sprint demo. Nobody throws a party for the dependency you didn't upgrade or the bug that couldn't happen because the layer no longer exists. Yet over a five-year codebase, aggressive pruning is what keeps small teams moving at small-team speed.
+Deleting code makes a lousy sprint demo. Nobody throws a party for the dependency you didn't upgrade or the bug that couldn't happen because the layer no longer exists. Yet over a five-year codebase, aggressive pruning is what keeps small teams moving at small-team speed.
 
 ### Profile before you "optimize"
 
 Skipping a framework doesn't magically make your app fast. You can write sluggish, janky vanilla JavaScript just as easily as sluggish React: rebuilding large DOM subtrees on every keystroke, kicking off waterfalls of sequential `fetch` calls, blocking the main thread with heavy math, or hammering `localStorage` inside a tight loop.
 
-Fix the bottleneck the profiler shows you:
+Open the profiler and fix what it shows you. If updates are janky, patch the text nodes that changed instead of blowing away `innerHTML` for the whole container. If the list is enormous, paginate it or window it; nobody is reading 10,000 rows at once. Push heavy math into a Web Worker. If loading is slow, the Network tab will usually show you a sad little staircase of requests that could have run in parallel.
 
-- **Janky updates on big screens:** patch the specific text nodes or attributes that changed instead of blowing away `innerHTML` on the whole container.
-- **Huge lists:** paginate or window the visible rows instead of rendering 10,000 DOM nodes at once.
-- **Heavy CPU work:** move parsing, audio, or simulation math into a Web Worker.
-- **Slow loads:** check DevTools' Network waterfall and parallelize independent requests or bundle/preload hot modules if request chains are hurting load time.
-
-And if a focused library or framework solves a gnarly rendering bottleneck cleaner than your hand-rolled code, use it. Users care whether the screen responds smoothly, however you got there.
-
-### Quality isn't optional overhead
-
-Keeping a codebase lean is supposed to give you *more* room for fundamentals, never less:
-
-- **Accessibility:** Native buttons, inputs, links, and labels carry you a long way, yet custom widgets still need visible focus rings, proper keyboard handling, sensible modal focus management, and clear `aria-live` updates. If a complex widget (like a full combobox or date-range picker) takes weeks to get right for screen readers, adopting a battle-tested accessible component is the smarter spend of your complexity budget.
-- **Trust boundaries:** A three-file vanilla JS app can be wide open to XSS or broken auth just as easily as a massive SPA. Users own their browser, so client validation is purely UX; authorization and integrity checks live on the server. Keep untrusted strings in `textContent`, validate server responses at the boundary, and stick to the vetted security practices from Chapter 2.
+And if a library fixes a gnarly rendering bottleneck better than your hand-rolled code, use the library. Users only care that the screen keeps up.
 
 ### Server rendering is often the cleanest choice
 
@@ -87,5 +69,3 @@ The fair pushback to lightweight stacks is always scale: two engineers can stay 
 That's completely true. Where teams get tripped up is assuming an all-in-one frontend framework is the *only* guardrail that works.
 
 Large teams stay coherent through **clear boundaries and boring shared agreements**: documented component and API contracts, a small shared design-token stylesheet, automated linting and browser regression tests, a handful of reference component patterns, and clear code ownership. A framework can bundle some of those habits for you, and for some large orgs, that trade is worth every byte. It just can't draw clean boundaries for you.
-
-Grow the guardrails alongside the team, strengthen the contracts at the boundaries, and choose tooling based on the coordination and quality benefits your team needs.

@@ -25,13 +25,11 @@
 <p class="kicker">Part III: Composing Software</p><h1>Chapter 9: Complexity on Demand</h1>
 <p>For reversible decisions, the best time to introduce an abstraction
 is often when you can name the pain it will relieve.</p>
-<p>Before that point, you're guessing. Once two separate screens need
-the same calculation, or DOM updates visibly stutter under production
-data, or multiple tabs need coordinated live updates, you aren't
-speculating anymore. You have evidence.</p>
-<p>Growing an application browser-natively involves starting simple and
-letting requirements pull new structure into the codebase one piece at a
-time.</p>
+<p>Before that, you're guessing. When two screens need the same
+calculation, or the DOM stutters under real data, or three tabs have to
+agree with each other, you can stop guessing.</p>
+<p>So start simple and make the requirements drag new structure out of
+you.</p>
 <h2 id="growing-an-app-in-five-stages">Growing an app in five
 stages</h2>
 <p>Take a venue booking system growing from a quick tool into a
@@ -48,9 +46,9 @@ and extract a component only once a UI unit is reused or gets
 messy.</li>
 <li><strong>Full booking workflow.</strong> Inquiries turn into
 confirmed bookings, calendars, and settlement sheets. Now durable domain
-modules earn their keep: clear state ownership, server-authoritative
-records, and a lightweight event bus so calendar, list, and summary
-views stay in sync after saves.</li>
+modules are worth the trouble: clear state ownership,
+server-authoritative records, and a lightweight event bus so calendar,
+list, and summary views stay in sync after saves.</li>
 <li><strong>Live multi-device coordination.</strong> Box office, door
 staff, and production managers are all looking at the same show on
 different devices. Add Server-Sent Events or WebSockets where live
@@ -104,18 +102,12 @@ edge caching to distribute creative assets. We developed a client-side
 JavaScript library that handled reporting automatically and
 asynchronously, keeping that work out of the critical path of the
 advertisement itself.</p>
-<p>Each addition addressed a concrete requirement. Each had a
-recognizable job and a reason to exist.</p>
 <p>Mediaplex taught me that architectures must evolve when the nature of
-the problem changes. Our original one had already shown that simplicity
-could operate at extraordinary scale.</p>
-<p>Serving billions of simple advertisements and serving billions of
-interactive advertisements are fundamentally different engineering
-problems, even if the traffic numbers look the same.</p>
-<p>The complexity budget had grown because the problem had grown.</p>
+the problem changes. The simple one had served us beautifully, at
+enormous scale, right up until we asked it to do a different job.</p>
 <h2 id="deleting-code-is-part-of-the-job">Deleting code is part of the
 job</h2>
-<p>Complexity on demand runs in reverse too.</p>
+<p>It works backwards too.</p>
 <p>When two components drift close enough that maintaining both hurts,
 collapse them into one. When a native browser feature (like
 <code>&lt;dialog&gt;</code>, container queries, or
@@ -123,11 +115,11 @@ collapse them into one. When a native browser feature (like
 the polyfill or custom utility it replaces. When an experiment gets
 shelved, delete its scaffolding instead of leaving dead abstractions
 behind "just in case."</p>
-<p>Removing code rarely shows up nicely in a sprint demo. Nobody throws
-a party for the dependency you didn't upgrade or the bug that couldn't
-happen because the layer no longer exists. Yet over a five-year
-codebase, aggressive pruning is what keeps small teams moving at
-small-team speed.</p>
+<p>Deleting code makes a lousy sprint demo. Nobody throws a party for
+the dependency you didn't upgrade or the bug that couldn't happen
+because the layer no longer exists. Yet over a five-year codebase,
+aggressive pruning is what keeps small teams moving at small-team
+speed.</p>
 <h2 id="profile-before-you-optimize">Profile before you "optimize"</h2>
 <p>Skipping a framework doesn't magically make your app fast. You can
 write sluggish, janky vanilla JavaScript just as easily as sluggish
@@ -135,42 +127,16 @@ React: rebuilding large DOM subtrees on every keystroke, kicking off
 waterfalls of sequential <code>fetch</code> calls, blocking the main
 thread with heavy math, or hammering <code>localStorage</code> inside a
 tight loop.</p>
-<p>Fix the bottleneck the profiler shows you:</p>
-<ul>
-<li><strong>Janky updates on big screens:</strong> patch the specific
-text nodes or attributes that changed instead of blowing away
-<code>innerHTML</code> on the whole container.</li>
-<li><strong>Huge lists:</strong> paginate or window the visible rows
-instead of rendering 10,000 DOM nodes at once.</li>
-<li><strong>Heavy CPU work:</strong> move parsing, audio, or simulation
-math into a Web Worker.</li>
-<li><strong>Slow loads:</strong> check DevTools' Network waterfall and
-parallelize independent requests or bundle/preload hot modules if
-request chains are hurting load time.</li>
-</ul>
-<p>And if a focused library or framework solves a gnarly rendering
-bottleneck cleaner than your hand-rolled code, use it. Users care
-whether the screen responds smoothly, however you got there.</p>
-<h2 id="quality-isnt-optional-overhead">Quality isn't optional
-overhead</h2>
-<p>Keeping a codebase lean is supposed to give you <em>more</em> room
-for fundamentals, never less:</p>
-<ul>
-<li><strong>Accessibility:</strong> Native buttons, inputs, links, and
-labels carry you a long way, yet custom widgets still need visible focus
-rings, proper keyboard handling, sensible modal focus management, and
-clear <code>aria-live</code> updates. If a complex widget (like a full
-combobox or date-range picker) takes weeks to get right for screen
-readers, adopting a battle-tested accessible component is the smarter
-spend of your complexity budget.</li>
-<li><strong>Trust boundaries:</strong> A three-file vanilla JS app can
-be wide open to XSS or broken auth just as easily as a massive SPA.
-Users own their browser, so client validation is purely UX;
-authorization and integrity checks live on the server. Keep untrusted
-strings in <code>textContent</code>, validate server responses at the
-boundary, and stick to the vetted security practices from Chapter
-2.</li>
-</ul>
+<p>Open the profiler and fix what it shows you. If updates are janky,
+patch the text nodes that changed instead of blowing away
+<code>innerHTML</code> for the whole container. If the list is enormous,
+paginate it or window it; nobody is reading 10,000 rows at once. Push
+heavy math into a Web Worker. If loading is slow, the Network tab will
+usually show you a sad little staircase of requests that could have run
+in parallel.</p>
+<p>And if a library fixes a gnarly rendering bottleneck better than your
+hand-rolled code, use the library. Users only care that the screen keeps
+up.</p>
 <h2 id="server-rendering-is-often-the-cleanest-choice">Server rendering
 is often the cleanest choice</h2>
 <p>Nothing about browser-native development forces you to render every
@@ -202,9 +168,6 @@ regression tests, a handful of reference component patterns, and clear
 code ownership. A framework can bundle some of those habits for you, and
 for some large orgs, that trade is worth every byte. It just can't draw
 clean boundaries for you.</p>
-<p>Grow the guardrails alongside the team, strengthen the contracts at
-the boundaries, and choose tooling based on the coordination and quality
-benefits your team needs.</p>
 </article>
 <nav class="pager" aria-label="Chapters"><a rel="prev" href="08-what-a-car-taught-me-about-web-applications.html">← Chapter 8: What a Car Taught Me About Web Applications</a><a rel="next" href="10-software-that-outlives-its-tools.html">Chapter 10: Software That Outlives Its Tools →</a></nav>
 </main>

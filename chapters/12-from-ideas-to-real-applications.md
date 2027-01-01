@@ -1,6 +1,6 @@
 ## Chapter 12: From Ideas to Real Applications
 
-Every architecture looks clean inside a three-button tutorial. The test is whether the same ideas hold up when you build working software with quirks, deadlines, and blind spots.
+Everything looks clean in a three-button tutorial.
 
 Over the past few years, I've pushed this browser-native approach across four very different projects: a component communication architecture, a composable game engine, a declarative multimedia runtime, and a live-venue operations platform. None of them are perfect, and they're at different levels of maturity. Here is why I built each one, how it's put together, and where the rough edges still live.
 
@@ -79,4 +79,4 @@ Backstage is still a working prototype, and building it was humbling: stripping 
 
 ### The thread connecting all four
 
-These are four completely different domains: a component bus, a multi-view WebGL game engine, a declarative TV-bumper and animation language, and a live-venue booking platform. Every one of them rests on the same habit: keep the core contracts small, keep the data readable, evaluate what the platform can already do, and pay for complexity where it helps. They show that this path can work for several real applications. They don't settle which stack you should choose for yours.
+These have almost nothing in common: a component bus, a multi-view WebGL game engine, a declarative TV-bumper and animation language, and a live-venue booking platform. What they share is how I approached them: see what the platform already does, keep the data readable, and add machinery when something hurts.

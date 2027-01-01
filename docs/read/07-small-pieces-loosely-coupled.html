@@ -43,9 +43,9 @@ A <code>&lt;show-list&gt;</code> component might accept a list of show
 summaries, render them cleanly, and emit an event when the user picks
 one. It shouldn't know or care whether picking a show opens an editor,
 loads a stage plot, or triggers a print sheet.</p>
-<p>Notice the line being drawn there: the <em>component</em> renders
-shows and reports user intent. It does <strong>not</strong> own the
-authoritative show data, the pricing rules, or the conflict checks.</p>
+<p>The <em>component</em> renders shows and reports user intent. It does
+<strong>not</strong> own the authoritative show data, the pricing rules,
+or the conflict checks.</p>
 <p>One of the fastest ways a component-based app turns ugly is stuffing
 everything into UI components simply because components are convenient
 buckets. Business rules, <code>fetch</code> calls, caching, state
@@ -64,8 +64,8 @@ components/
   booking-editor.js
 app.js
 index.html</code></pre>
-<p>The folder names don't matter; the <strong>direction of
-dependency</strong> does. <code>settlements.js</code> must never import
+<p>Call the folders whatever you like. What matters is which way the
+imports point. <code>settlements.js</code> must never import
 <code>booking-editor.js</code>. The UI calls into domain and service
 modules, never the other way around. That way your business rules run in
 Node tests in milliseconds, and when you later build a compact mobile
@@ -122,16 +122,12 @@ and a standard <code>CustomEvent</code> when the user acts on it:</p>
 }
 
 customElements.define(&#39;event-summary&#39;, EventSummary);</code></pre>
-<p>A few small details here do heavy lifting:</p>
-<ul>
-<li>Untrusted strings go into <code>textContent</code>, never
-interpolated into <code>innerHTML</code>.</li>
-<li>Interaction relies on a native
-<code>&lt;button type="button"&gt;</code>, so keyboard focus and
-activation work out of the box.</li>
-<li>Callers listen for <code>event-select</code> without reaching into
-the shadow tree or knowing anything about the internal markup.</li>
-</ul>
+<p>It isn't much code, but look at what you get. Untrusted strings go
+into <code>textContent</code> and never into <code>innerHTML</code>. The
+button is a real <code>&lt;button&gt;</code>, so keyboard users get
+focus and activation for free. And callers listen for
+<code>event-select</code> without knowing a thing about what's
+inside.</p>
 <p>If you later swap the internal rendering to a
 <code>&lt;template&gt;</code>, add Constructable Stylesheets, or even
 pull in a tiny rendering helper inside that one component, nothing
@@ -139,24 +135,13 @@ outside <code>&lt;event-summary&gt;</code> breaks because the DOM
 contract stayed stable.</p>
 <h2 id="what-a-component-contract-should-answer">What a component
 contract should answer</h2>
-<p>Whenever a component is more than a one-off helper, spell out the
-following, even if it's just a short comment block at the top of the
-file:</p>
-<ol type="1">
-<li><strong>Inputs:</strong> What attributes, properties, or slots does
-it accept?</li>
-<li><strong>Outputs:</strong> What events does it emit, and what shape
-is <code>event.detail</code>?</li>
-<li><strong>State ownership:</strong> Which state is private to the
-component (like an expanded toggle or search draft) versus owned by a
-parent or server?</li>
-<li><strong>Lifecycle:</strong> What listeners, timers, or subscriptions
-does it spin up in <code>connectedCallback()</code>, and does
-<code>disconnectedCallback()</code> cleanly tear every one of them down
-if the element is moved or removed?</li>
-<li><strong>Failure behavior:</strong> What does it show if required
-data is missing or an upstream request fails?</li>
-</ol>
+<p>Once a component is more than a one-off, leave a comment at the top
+saying what goes in (attributes, properties, slots) and what comes out
+(events, and the shape of <code>event.detail</code>). Say which state is
+its own and which belongs to somebody else. Check that whatever
+<code>connectedCallback()</code> starts,
+<code>disconnectedCallback()</code> stops. And decide what it shows when
+the data is missing or the request fails, because one day it will.</p>
 <p>When a component starts accumulating twenty-five optional attributes
 to handle every corner case on the site, stop. At that point, you're
 building an undocumented mini-framework instead of a component.</p>

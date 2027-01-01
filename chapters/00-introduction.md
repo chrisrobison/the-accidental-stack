@@ -11,7 +11,7 @@ I have a confession to make: I used to be pretty good at installing software so 
 
 There were package managers to manage, packages to configure, configuration files to configure the packages, and occasionally another package whose entire purpose was to make the configuration of the other packages less unpleasant. At some point, I would be permitted to write the application.
 
-I was accustomed to all of this. Most of us were. It was normal to have a complicated build toolchain. It was simply how modern software development worked.
+I was accustomed to all of this. Most of us were.
 
 And then I stopped.
 
@@ -37,15 +37,9 @@ I began to wonder what we'd choose if we were making those decisions afresh, wit
 
 ### Keep your frameworks if you chose them
 
-I have no interest in replacing one mandatory way of building software with another.
+I'm going to say this once, properly, so I don't have to keep tacking it onto the end of every page: frameworks are often the right call. They give a team a shared vocabulary, a tested ecosystem, and a sane way to manage a complicated interface. I'd happily build plenty of things with one. So when I spend the next few hundred paragraphs poking at them, assume the words "unless you actually need it" are printed in the margin. If you finish this book, take a fresh look at the native platform, and decide React is exactly what your next project needs, great. You chose it.
 
-Frameworks buy a lot: a shared vocabulary across teams, tested ecosystems, familiar onboarding paths, declarative rendering for complicated interfaces. There are projects I would still happily build with one. Good engineers also occasionally write a seventy-line JavaScript file and go home early because the problem is solved.
-
-The point is knowing *why* a tool is in the repo. If you finish this book, take a fresh look at the native platform, and decide React is exactly what your next project needs, I'd consider that a successful outcome.
-
-What bothers me is the absence of a decision. A new project starts, and before anyone has written down what the software needs to do, we've already installed a framework, a dependency graph, a dev server, a compiler pipeline, and a handful of scripts to keep them from fighting. The architecture arrives before the problem.
-
-This book is about putting that decision back in the engineer's hands.
+The choosing is the part that's gone missing. Before anyone has written down what the software needs to do, we've already installed a framework, a dependency graph, a dev server, and a compiler pipeline. The architecture shows up before the problem does.
 
 ### Spending the complexity budget
 
@@ -53,13 +47,11 @@ Every application comes with problems you can't dodge: the messy reality of the 
 
 Everything around it (abstractions, runtime libraries, build pipelines, config files, deployment glue) is *incidental complexity*. Some of it pays for itself many times over. A solid database or a well-scoped library can swallow whole categories of misery so you don't have to.
 
-The mistake is treating incidental complexity as free. Every dependency is a long-term maintenance agreement. Every abstraction is another layer to peel back when it leaks. Every build step is one more translation between what you wrote and what broke in the browser.
-
-Throughout this book, I treat complexity as a finite budget. Spend it on the problem, on reliability, on security, on usability. When you spend it on tooling or abstraction, demand a clear return.
+The mistake is treating any of it as free. I think of complexity as a budget, and it isn't a big one. I'd rather blow mine on the problem.
 
 ### What this book covers
 
-I'm not pitching a new framework, and you don't need to adopt any library I've written to get value out of these pages. The premise is simple: evaluate the problem, evaluate the browser as it exists now, and choose what else you need. Keep source runnable whenever practical, compose small independent pieces around clean contracts, and treat any new layer as a decision with a cost and a benefit. We'll look at what our familiar tools originally solved, which of those capabilities the platform has acquired, and what still makes the tools worth using.
+I'm not pitching a new framework, and you don't need to adopt any library I've written to get value out of these pages. The premise is simple: evaluate the problem, evaluate the browser as it exists now, and choose what else you need. We'll look at what our familiar tools originally solved, which of those capabilities the platform has acquired, and what still makes the tools worth using.
 
 I arrived at this approach by building things with it: a browser-native component bus (LARC), a vanilla JS and WebGL game engine (GX), a declarative timeline runtime for animated media (Qew Studio), and a live-venue operations platform (Backstage). Four very different problems, all built on the same bias: start with the platform, keep the pieces small enough to hold in your head, and let the problem pull in complexity instead of pre-installing it.
 
@@ -67,14 +59,12 @@ I've also written two companion books, *Learning LARC* and *Building with LARC*,
 
 ### Why AI changes the math
 
-For most of my career, pulling in a heavyweight library for a narrow job made economic sense. Even if you only needed five percent of what it did, installing it was cheaper than paying an engineer for two weeks to write and test a small replacement.
-
-AI-assisted coding shifts that math. Writing a focused, well-tested hundred-line module is dramatically cheaper now; carrying and debugging a sprawling dependency tree is just as expensive as it ever was. At the same time, coding models make it terrifyingly easy to churn out layers of boilerplate architecture faster than anyone on the team can read them. Judgment matters more now, not less. We'll dig into that in Chapter 13.
+AI-assisted coding makes a focused hundred-line module much cheaper to write than it used to be. It also makes it terrifyingly easy to churn out layers of architecture faster than anyone can read them. Judgment matters more now, not less. We'll dig into that in Chapter 13.
 
 ### Making software fun again
 
 At the end of the day, I want building software to feel fun again. That means spending your afternoon on the problem you sat down to solve instead of wrestling with the machinery required to compile a button.
 
-You'll probably disagree with some of the calls I make in these pages. Good. Architecture is tradeoffs, and half the point of this book is to give you the ammunition (and the nerve) to ask "do we need this?" the next time someone tells you a stack is just how things are done.
+You'll probably disagree with some of my calls. Good. Mostly I want you to have the nerve to ask "do we need this?" the next time someone tells you a stack is just how things are done.
 
 The best part of this job is still making something work that didn't exist yesterday. Everything else is supposed to help.

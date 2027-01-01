@@ -6,9 +6,13 @@ On paper, the migration sounded progressive and forward-looking. We leaned hard 
 
 Two years later, the company shut down. The Java rewrite was still unfinished.
 
-We hadn't failed because the team couldn't code, or because ordering food online was an unsolvable computer science problem. We failed because we over-architected everything. The architecture arrived long before the working software ever had a chance to catch up, and it kept growing until the business ran out of runway.
+We hadn't failed because the team couldn't code. We over-architected everything, and the architecture kept growing until the business ran out of runway.
 
-Decades later, the names of the tools have changed, while the habit is alive and well. Projects still start by choosing a stack, a folder taxonomy, a build pipeline, and three layers of indirection before anyone has nailed down what the software needs to do.
+Decades later the tools have new names and we're still doing it. Projects still start by choosing a stack, a folder taxonomy, a build pipeline, and three layers of indirection before anyone has nailed down what the software needs to do.
+
+![Someone asks for the salt. Twenty minutes later their companion is still developing a system to pass arbitrary condiments, insisting it will save time in the long run.](../docs/images/xkcd/974.png)
+
+*[The General Problem](https://xkcd.com/974/), by Randall Munroe (xkcd, CC BY-NC 2.5)*
 
 ### Architecture by default
 
@@ -36,27 +40,17 @@ The last thing I want is for simplicity itself to turn into a résumé badge. Th
 
 ### A little architectural subversion
 
-What if you're not the CTO? Most engineers don't get to choose their company's technology stack. You inherited a React or Vue application, a prescribed deployment pipeline, and a design system somebody spent three years building. You're going to be working in that environment on Monday morning, whatever you think of this book.
+What if you're not the CTO? Most of us don't get to choose their company's technology stack. You inherited a React or Vue application, a prescribed deployment pipeline, and a design system somebody spent three years building. You're going to be working in that environment on Monday morning, whatever you think of this book.
 
 Good. There's plenty you can do on Monday morning.
 
 You don't need to replace a stack to change the way it gets used. Take the next feature you're assigned and look at the problem before reaching for another abstraction. Maybe a component only needs a bit of state that can live locally. Maybe an existing browser API can do the job of a proposed dependency. Maybe an ostensible performance problem is six lines of CSS away from disappearing. Solve it in a way that fits the codebase you have, then let your colleagues review the result.
 
-If you're looking for a place to start, I'd try the following:
-
-1. **Look for a small, reversible win.** Choose a task already on the backlog. A single form, layout, request handler, or display component makes a much better experiment than half the application.
-2. **Work within the existing architecture.** Keep the approved framework, public contracts, design system, tests and deployment process. Write the smallest change you can justify. Don't introduce a private alternative stack in the corner of the repo.
-3. **Compare the behavior.** Will the simpler version satisfy the same requirements, accessibility expectations, browser support and edge cases? Does it improve the code, the bundle or the debugging experience? Measure what matters and include what you lose.
-4. **Make the benefit visible.** A pull request that removes an unnecessary listener, avoids a package upgrade, or replaces a fragile layout helper with straightforward CSS is a better argument than a slide deck about the evils of frameworks. Explain the reason in the review so the next developer knows what happened.
-5. **Make the winning pattern reusable.** If the approach holds up, share it in the team's component library, reference implementation or engineering guidelines through the normal review process. Let it become the easy default for the next person.
+Start small. Pick something already on the backlog, like a single form, a layout, or one display component. Stay inside the approved framework, design system, tests, and deployment process; a private alternative stack hiding in the corner of the repo helps nobody. Then check your simpler version honestly against the same requirements, browser support, and edge cases. If it holds up, let the pull request make the argument. A diff that replaces a fragile layout helper with a few lines of CSS will beat your slide deck about the evils of frameworks every time. If people like it, move it into the shared library where the next person will find it.
 
 I like to think of this as subversive engineering in the most constructive sense. You're challenging a habitual solution by shipping something that works, without demanding that everyone adopt your philosophy first. Review, security, accessibility and team boundaries still apply. Those constraints are part of the problem to solve, not obstacles to sneak around.
 
-If a shared dependency is required by company policy or used in lots of other places, you may not be able to remove it from the application. That's fine. Avoiding an additional layer in a new feature is useful even if the dependency graph doesn't change.
-
-If your coworkers like the result, they'll start asking whether other features could benefit from the same approach. That's how the stack accumulated in the first place: one reasonable decision at a time. It can evolve in the other direction the same way.
-
-You don't have to sell a revolution. A good pull request will do.
+A good pull request will do more than a manifesto. (I say this having written you a whole book.)
 
 ### Let the problem dictate the shape
 
@@ -64,7 +58,7 @@ The browser hosts wildly different kinds of software, and forcing all of them in
 
 A documentation site is built around documents, links, headings, and search. HTML already models it natively. A live telemetry console is built around incoming events. A game is a simulation loop. A media editor revolves around a timeline document even though its UI looks like a desktop studio. Back-office admin tools revolve around records, forms, permissions, and transactions.
 
-When the UI drives the domain model from day one, regardless of the tool you chose, the domain can get twisted around tabs, modals, sidebar cards, and view state. Next quarter, the UI gets redesigned and half the code breaks.
+Let the screens drive the model and your business rules end up shaped like tabs, modals, and sidebar cards. Then someone redesigns the UI and half the code breaks.
 
 Start with the durable concepts instead. In a food-ordering system or a venue-booking app, the backbone is orders, menus, venues, events, payments, and the state transitions between them. Those concepts shouldn't care whether today's interface is server-rendered HTML, a set of native web components, or a mobile app. The UI is just a projection of the domain.
 
@@ -72,30 +66,16 @@ Start with the durable concepts instead. In a food-ordering system or a venue-bo
 
 One bad way to read this book is to conclude that you should never plan ahead: just throw an HTML file in a directory, wing everything, and call the resulting mess "progressive complexity."
 
-That will burn you fast.
+Please don't.
 
 If you're building a multi-tenant platform where twenty companies share a service, data isolation, authorization, migrations, backups, and failure handling are foundations. You design those upfront, because patching tenant isolation into a live database after a data leak isn't "staying agile." It's negligence.
 
-The filter I use is **reversibility**:
+The filter I use is **reversibility**. Button styling, local component structure, whether a list filters on the client or the server: all cheap to change, so pick the simplest thing that works and move on. Database tenancy boundaries, who owns the authoritative data, public API contracts, the security model: all miserable to change, so sweat those before you write code.
 
-- **Cheap to change:** button styling, local component structure, whether a list filters client-side or server-side, how a single view updates. Don't burn weeks debating these; pick the simplest thing that works and move.
-- **Expensive to change:** database tenancy boundaries, authoritative data ownership, public API contracts, security models, and deep framework lock-in where a library's types, routing, and state primitives leak into every file. Spend serious engineering time here before writing code.
-
-Notice where heavy frameworks sit on that spectrum. People call them "just a UI layer," yet once a framework's conventions dictate your routing, state, file layout, styling, and testing, pulling it back out is a full rewrite. Treat that commitment with the same gravity you give a database schema.
+Deep framework lock-in belongs in the miserable pile. People call a framework "just a UI layer," yet once a framework's conventions dictate your routing, state, file layout, styling, and testing, pulling it back out is a full rewrite. Treat that commitment with the same gravity you give a database schema.
 
 ### A better project kickoff
 
-Next time a project starts, hold off on picking the stack for one afternoon and walk through these questions first:
-
-1. Who is using this, and what are they trying to get done?
-2. What core operations does the system have to support?
-3. Where does the authoritative data live?
-4. What breaks when the network drops, an upstream service stalls, or a user sends garbage?
-5. Which web standards and existing systems already cover parts of this, given the browsers and devices we support?
-6. What functional or organizational gaps are left?
-7. Which options close those gaps at the lowest total cost? Include the native platform, focused libraries, and a full framework where appropriate.
-8. What concrete evidence would make us revisit those choices?
-
-Once those answers are on the table, talk about the stack. You may discover entire layers of the standard setup have nothing left to justify them. Or you may find that a framework the team already knows is the sensible choice. Either result is useful, because you can explain it.
+Next time a project starts, give it one afternoon before anybody says the name of a tool. Talk about who's using the thing and what they're trying to get done. Figure out where the authoritative data lives and what happens when the network drops or someone types garbage. Work out how much the browser and your existing systems already cover. Then go shopping for whatever's left, and say what would make you change your mind.
 
 Getting working software in front of real users early teaches you ten times more than an architecture diagram ever will. Unlike a two-year rewrite on an unfinished spec, it ships while the company is still open.

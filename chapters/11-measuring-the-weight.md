@@ -49,9 +49,9 @@ Look at the breakdown file by file:
 
 Even with no extra runtime libraries (no router, no Redux, no date library, no UI kit), this React + Vite implementation used **115 development/install packages, 38.7 MB across 2,273 files on disk, and about 25× more gzipped JavaScript** in the deployed artifact. Those are measurements of these two implementations and configurations, not fixed costs for every React or browser-native application.
 
-### Publish the inconvenient parts too
+### The parts that don't flatter me
 
-If you only stare at the bottom rows of that table, it looks like a blowout. Look closer at the middle rows, because they tell a much more interesting and honest story.
+If you only stare at the bottom rows of that table, it looks like a blowout. The middle rows are less convenient.
 
 **1. React took slightly *less* first-party code to write.**
 437 lines versus 457 lines, and virtually identical source bytes (13,839 B vs. 13,837 B). Why? Because JSX let us declare the table, badges, empty state, and controlled form directly from state. In the browser-native `app.js`, we had to write explicit imperative helpers (`renderBanner`, `renderSummary`, `renderTable`, `renderEditor`, `populateEditor`) and remember to call the right ones after every state transition.
@@ -66,17 +66,8 @@ Setup, disk, build, and transfer weight are objective and reproducible, which is
 
 ### How to measure the rest on your own apps
 
-Before you argue over architecture inside your own team, measure across six distinct categories and never collapse them into one fake score:
+Before your team argues about architecture, go get your own numbers, and don't mash them into one score. Time a clean checkout and install. Count what you ship. Load it cold on a mediocre phone and on a bad network. Run the same acceptance tests against both versions, keyboard included. Hand a small new requirement, like adding a cancellation reason, to someone who didn't write either one and watch what happens. Then come back in a year and see whether it still starts.
 
-| Category | What to measure |
-|---|---|
-| **Setup** | Clean-checkout install time, disk footprint, required runtime/tooling versions |
-| **Artifact** | Deployed file count, compressed JS and total transfer bytes, cacheability |
-| **Runtime** | Cold vs. warm load in DevTools, network waterfall, interaction latency under realistic data |
-| **Correctness** | Shared acceptance tests, keyboard navigation, and behavior under broken networks or out-of-order responses |
-| **Maintenance** | Time and friction for a second engineer to add a new requirement (e.g., adding a cancellation reason across filter, editor, API, and summary) |
-| **Longevity** | Open the repo again in a year. Does it still run on today's machine without an afternoon of dependency surgery? |
+That last one never appears in a synthetic benchmark, and it's the one I care about most. Look back at our table: `native/` has **0 packages** that can deprecate, break on a Node upgrade, or trigger a transitive security audit next year. `react/` has **115**, before you've even installed a router or a form library.
 
-That last row rarely shows up in synthetic benchmarks, yet it's the one that bites hardest in real life. Look back at our table: `native/` has **0 packages** that can deprecate, break on a Node upgrade, or trigger a transitive security audit next year. `react/` has **115**, before you've even installed a router or a form library.
-
-For this screen, we know exactly what we traded: the native version shipped less code without a required build, while React used slightly fewer source lines and Vite produced a conveniently cacheable artifact. What we don't know is the long-term cost of maintaining either approach in your organization. If your established React component library or developer experience saves enough time, that runtime may be a bargain. Measuring both sides honestly lets you make that call on evidence instead of guessing.
+For this one screen, React saved me twenty lines and handed me cacheable filenames, and it cost 115 packages and about 68 extra kilobytes of compressed JavaScript. What either version costs to live with for five years, I don't know.
