@@ -40,21 +40,21 @@ The last thing I want is for simplicity itself to turn into a résumé badge. Th
 
 ### A little architectural subversion
 
-What if you're not the CTO? Most of us don't get to choose their company's technology stack. You inherited a React or Vue application, a prescribed deployment pipeline, and a design system somebody spent three years building. You're going to be working in that environment on Monday morning, whatever you think of this book.
+What if you're not the CTO? Most of us don't get to choose our company's technology stack. You inherited a React or Vue application, a prescribed deployment pipeline, and a design system somebody spent three years building. Come Monday morning, you're still working in that repo.
 
 Good. There's plenty you can do on Monday morning.
 
-You don't need to replace a stack to change the way it gets used. Take the next feature you're assigned and look at the problem before reaching for another abstraction. Maybe a component only needs a bit of state that can live locally. Maybe an existing browser API can do the job of a proposed dependency. Maybe an ostensible performance problem is six lines of CSS away from disappearing. Solve it in a way that fits the codebase you have, then let your colleagues review the result.
+You don't need to replace a stack to change how it gets used. Look at the next ticket on your board before reaching for another abstraction. Maybe that component only needs local state instead of wiring into the global store. Maybe a native browser API already handles what a proposed package does, or a sluggish resize listener turns into six lines of CSS. Solve it in a way that fits the codebase you have and put it up for review.
 
-Start small. Pick something already on the backlog, like a single form, a layout, or one display component. Stay inside the approved framework, design system, tests, and deployment process; a private alternative stack hiding in the corner of the repo helps nobody. Then check your simpler version honestly against the same requirements, browser support, and edge cases. If it holds up, let the pull request make the argument. A diff that replaces a fragile layout helper with a few lines of CSS will beat your slide deck about the evils of frameworks every time. If people like it, move it into the shared library where the next person will find it.
+Keep the first experiment small and reversible: a single form, layout, request handler, or display component already on the backlog, staying inside the team's approved framework, design system, tests, and deploy pipeline. Nobody appreciates a rogue alternative stack tucked into a corner of the repo. Check the boring details like edge cases, browser support, bundle delta, and debugging experience, and write down the tradeoff in the pull request description so the next person understands why you skipped the usual library.
 
-I like to think of this as subversive engineering in the most constructive sense. You're challenging a habitual solution by shipping something that works, without demanding that everyone adopt your philosophy first. Review, security, accessibility and team boundaries still apply. Those constraints are part of the problem to solve, not obstacles to sneak around.
+A clean PR that deletes a fragile layout helper or avoids adding another dependency persuades engineers faster than any architecture slide deck. If your coworkers like how it reads and holds up in production, fold the pattern into the team's component docs or reference examples so it becomes the easy default next time. And if a shared dependency is mandated by company policy or woven through the whole app, leave it alone; keeping one new feature lean is still a win even when `package.json` stays the same.
 
 A good pull request will do more than a manifesto. (I say this having written you a whole book.)
 
 ### Let the problem dictate the shape
 
-The browser hosts wildly different kinds of software, and forcing all of them into one template is how you end up with absurd architectures.
+The browser hosts very different kinds of software, and forcing all of them into one template is how you end up with absurd architectures.
 
 A documentation site is built around documents, links, headings, and search. HTML already models it natively. A live telemetry console is built around incoming events. A game is a simulation loop. A media editor revolves around a timeline document even though its UI looks like a desktop studio. Back-office admin tools revolve around records, forms, permissions, and transactions.
 

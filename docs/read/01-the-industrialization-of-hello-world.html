@@ -93,8 +93,8 @@ before you've written a single line of your own code.</p>
 <p>It has an interface, user interaction, state in the DOM, and an
 accessible live region. It won't win any design awards, and as soon as
 it grows you'll want separate modules, component boundaries, tests, a
-local HTTP server, and maybe (once measurements justify it) a production
-bundler.</p>
+local HTTP server, and maybe a production bundler once measurements
+justify one.</p>
 <p>None of that is required to say hello. Better yet, come back to this
 file in eight months or eight years, and it will still run without
 asking you which version of Node you have installed.</p>
@@ -102,12 +102,12 @@ asking you which version of Node you have installed.</p>
 accumulated</h2>
 <p>Nobody built the modern frontend toolchain out of spite. For a long
 stretch of the web's history, it solved problems that really hurt.</p>
-<p>Browsers disagreed wildly on basic DOM and CSS behavior. JavaScript
-had no native module system, so organizing a large codebase meant
-concatenating files in fragile global order. CSS had no proper layout
-engine for application UIs and no native encapsulation. If you wanted to
-use JavaScript syntax unsupported by the browsers you had to serve,
-transpilation was often the practical answer.</p>
+<p>Browsers disagreed constantly on basic DOM and CSS behavior.
+JavaScript had no native module system, so organizing a large codebase
+meant concatenating files in fragile global order. CSS had no proper
+layout engine for application UIs and no native encapsulation. If you
+wanted to use JavaScript syntax unsupported by the browsers you had to
+serve, transpilation was often the practical answer.</p>
 <p>Frameworks and build tools filled those holes and let teams build
 ambitious apps the raw browser couldn't comfortably support.</p>
 <p>Then the browsers got good.</p>
@@ -170,7 +170,7 @@ to mentally reverse-engineer, no framework scheduler hiding why a render
 fired twice, no source map that drifted out of sync with the line
 numbers.</p>
 <p>Source maps and framework devtools close much of that gap, and on a
-complicated application they can be a big advantage. In a simple
+complicated application they can be a real help. In a simple
 browser-native app, the ordinary browser tools are enough to trace the
 code you wrote.</p>
 <h2 id="a-better-first-question">A better first question</h2>
@@ -180,7 +180,7 @@ to install, and write down what the application itself has to do.</p>
 <p>Look at what the browser already gives you for those requirements.
 Mark the gaps in front of you, not the hypothetical ones you might hit
 if the app grows tenfold next year. Pick tools that close those gaps,
-and leave the rest in the registry.</p>
+and leave the rest in the registry until you actually need them.</p>
 </article>
 <nav class="pager" aria-label="Chapters"><a rel="prev" href="00-introduction.html">← Introduction: The Weight We Forgot We Were Carrying</a><a rel="next" href="02-the-complexity-budget.html">Chapter 2: The Complexity Budget →</a></nav>
 </main>

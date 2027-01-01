@@ -58,11 +58,13 @@ I'm not anti-dependency. I'm anti-dependency without a compelling return on inve
 
 When I do take on a dependency, I want it to be aggressively boring. Give me **MySQL**. I've been using it for decades. It's mature, predictable, well-documented, and rarely surprises me. I don't need my database to be exciting. I need it to be there when I wake up in the morning.
 
+The same goes for the browser's own TLS stack, mature media decoders like FFmpeg, and well-established standard protocols. Those systems absorb massive, hard complexity behind stable, predictable boundaries so I don't have to own it myself.
+
 A great dependency stays behind a clean boundary and you forget it's there. The invasive kind gets into your directory structure, your routing, your build, your data shapes, and eventually your head.
 
 ### Build yourself an exit door
 
-Whenever you adopt an external library (for charting, rich text editing, analytics, or payments), don't let its internal conventions leak straight into your business logic.
+Whenever you adopt an external library (for charting, rich text editing, analytics, or payments), keep its internal conventions out of your business logic.
 
 Keep your application data in plain, domain-owned objects with clear field names. Put a thin adapter file between your app and the library that translates your data into whatever format the library expects. Don't over-engineer a grand "universal provider interface" for hypothetical future tools; just isolate the five functions you call into one module.
 

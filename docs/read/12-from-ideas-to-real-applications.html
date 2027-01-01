@@ -54,8 +54,8 @@ about "simplicity" is its own kind of irony, and it taught me something:
 a lean execution model doesn't shrink your business domain. State
 ownership, routing, offline caching, and debugging still need
 discipline. Left undocumented, a message bus can hide dependencies just
-as badly as any framework. That is why LARC only earns its place if you
-pair it with clear topic contracts and tracing.</p>
+as badly as any framework. That is why I wouldn't use LARC without clear
+topic contracts and tracing.</p>
 <p><em>Project:</em> <a href="https://larcjs.com/">larcjs.com</a></p>
 <h2 id="gx-a-composable-game-engine-with-swappable-views">GX: a
 composable game engine with swappable views</h2>
@@ -88,7 +88,7 @@ adapter</code></pre>
 discovery, progression, automation) never touch the DOM or WebGL, I can
 run fast economy and simulation tests headless in Node, while Playwright
 handles browser regression checks as a dev-only dependency. None of that
-test machinery ever ships to players.</p>
+test tooling ever ships to players.</p>
 <p>Building five different games on one engine also taught me where
 generalization hurts. When I added layer compaction globally, it subtly
 broke <em>Gold Fever</em>'s prospecting balance, so it had to become
@@ -119,7 +119,7 @@ infrastructure cost.</p>
 public-domain footage from the Internet Archive, including <strong>"Film
 Day at School,"</strong> playing the kind of old educational movies
 hungover teachers used to roll out on the classroom AV cart.</p>
-<p>That's where I hit an unexpected wall. Those old films all had wildly
+<p>That's where I hit an unexpected wall. Those old films all had very
 different running times. To pad them out and make the lineup feel fluid
 and programmed like real television, I needed simple bumpers and
 intermission cards: a background image, a looping audio track, and a bit
@@ -160,7 +160,7 @@ comes in, turns into a booking, becomes an event with contracts and
 production specs, runs through doors and soundcheck, and ends in
 financial settlement.</p>
 <p>For <strong>Backstage</strong>, I wanted the technology stack to stay
-aggressively ordinary so all my attention stayed on that business spine:
+deliberately ordinary so all my attention stayed on that business spine:
 a PHP backend serving JSON endpoints, MySQL/MariaDB storing the records
 (the boring database I argued for in Chapter 6), and a browser-native
 HTML, CSS, and Web Components frontend wired together with a pinned PAN

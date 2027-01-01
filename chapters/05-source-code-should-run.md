@@ -245,7 +245,7 @@ The checker validates your types; the browser ignores the comments and runs the 
 
 Keeping development no-build doesn't forbid you from running a build step for production when measurements justify it.
 
-For small-to-medium apps, HTTP/2 or HTTP/3 with gzip or Brotli compression and sane cache headers is often plenty fast as-is. If you end up with hundreds of tiny modules creating a measurable request waterfall on slow connections, bundle or preload them. If you want content-hashed asset filenames for aggressive long-term caching, generate them at deploy time. Several of my own projects ship a single-file built artifact for distribution while keeping day-to-day development completely build-free.
+For small-to-medium apps, HTTP/2 or HTTP/3 with gzip or Brotli compression and sane cache headers is often plenty fast as-is. If you end up with hundreds of tiny modules creating a measurable request waterfall on slow connections, bundle or preload them. If you want content-hashed asset filenames for long-term caching, generate them at deploy time. Several of my own projects ship a single-file built artifact for distribution while keeping day-to-day development completely build-free.
 
 Either way, test what you actually deploy, not just your local source tree. And never put long-lived `immutable` caching on an unversioned URL. Be paranoid about Service Worker updates too, or some poor user will end up running half of last week's modules and half of today's.
 

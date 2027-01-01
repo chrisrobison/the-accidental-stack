@@ -13,27 +13,25 @@ There were package managers to manage, packages to configure, configuration file
 
 I was accustomed to all of this. Most of us were.
 
-And then I stopped.
-
-Not because I was new to web development, or because I hadn't taken the time to learn the current tools. I've been working in software since the 1990s. I've built applications using React, React Native, Angular (both generations of it), Vue, and a collection of frameworks whose names are probably now more useful for winning pub trivia than finding employment. I've built software for startups and large organizations, and I've managed the teams responsible for building it. I've worked on everything from online securities trading to pet cloning to advertising systems serving more than a billion impressions a day.
+Then I stopped, not because I was new to web development or hadn't bothered to learn the current tools. I've been working in software since the 1990s. I've built applications using React, React Native, Angular (both generations of it), Vue, and a collection of frameworks whose names are probably now more useful for winning pub trivia than finding employment. I've built software for startups and large organizations, and I've managed the teams responsible for building it. I've worked on everything from online securities trading to pet cloning to advertising systems serving more than a billion impressions a day.
 
 I understand why frameworks exist. I've benefited from them. I am grateful that they existed when I needed them. But I was also feeling frustrated at the state of most modern development stacks. Your development environment shouldn't be more complicated than the app you're building. A small app shouldn't need 38MB of supporting code before you can build it.
 
 So when I decided to build applications directly on the web platform using standard HTML, CSS, JavaScript, native browser APIs, and as few dependencies as possible, something unexpected happened.
 
-I didn't feel as though I had given something up. I felt lighter, like a great weight had been lifted from my shoulders.
+I didn't feel as though I had given something up. I felt lighter, like a weight had been lifted off my shoulders.
 
 The experience reminded me of the early web, when the distance between an idea and a working application could be measured in minutes. You wrote a file. You loaded it in a browser. Something happened. If it didn't, you opened the source and found out why.
 
-Except that today's browser is vastly more capable than the ones I started with. We can build encapsulated web components, import native modules, persist structured data locally, run background computation in workers, hold open bidirectional network connections, synthesize audio, render WebGL graphics, and run applications offline. You can do an astonishing amount with the platform itself.
+Except today's browser is far more capable than the ones I started with. We can build encapsulated web components, import native modules, persist structured data locally, run background computation in workers, hold open bidirectional network connections, synthesize audio, render WebGL graphics, and run applications offline. You can build a surprising amount with the platform alone.
 
 The tools we built around the browser tell a different story. They were answers to the browser we had at the time, and many of the answers were excellent. jQuery spared us from writing different code for different browsers. Module loaders let us organize large applications without tangling script tags. AngularJS and React gave us ways to manage a changing interface that had become too complicated to keep synchronized by hand.
 
-The trouble is that the platform changed beneath those tools, and our defaults didn't always change with it.
+Meanwhile, the platform changed beneath those tools, and our defaults didn't keep up.
 
 That's what I mean by *the accidental stack*. Nobody sat down and designed the whole thing. We solved one problem, then another, then a third. Each solution made sense in its own context. Some became less necessary as the native platform matured; others grew into valuable tools in their own right. Their combination became our default, often before anyone asked what the next application required.
 
-I began to wonder what we'd choose if we were making those decisions afresh, with the browser we have today rather than the browser we remember.
+I began to wonder what we'd choose if we were making those decisions fresh, with the browser we have today instead of the browser we remember.
 
 ### Keep your frameworks if you chose them
 

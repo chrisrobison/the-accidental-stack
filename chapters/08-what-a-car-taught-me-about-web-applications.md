@@ -69,7 +69,7 @@ A common trap with pub/sub UIs is assuming every component was already mounted w
 
 Events tell you something *changed*; they are not your system of record.
 
-A clean pattern is keeping authoritative state in a backend or a dedicated client state service, and using the bus for invalidation and snapshots. When a new component connects, it asks the service for its current snapshot (or receives it via property, or reads a retained topic if your bus supports retained messages), and then subscribes to future updates.
+Keep authoritative state in a backend or a dedicated client state service, and use the bus for invalidation and snapshots. When a new component connects, it asks the service for its current snapshot (or receives it via property, or reads a retained topic if your bus supports retained messages), and then subscribes to future updates.
 
 And never rely on a fire-and-forget bus event to guarantee a critical side effect like charging a credit card or finalizing a settlement. The service owning that operation enforces the business guarantees with the backend; the bus just tells the rest of the UI once the result is confirmed.
 
@@ -77,7 +77,7 @@ And never rely on a fire-and-forget bus event to guarantee a critical side effec
 
 Web Components get mounted, moved, and detached from the DOM all the time. If `connectedCallback()` subscribes to a topic and `disconnectedCallback()` forgets to unsubscribe, you've just created a memory leak and ghost handlers firing on dead elements.
 
-`AbortController` makes cleanup dead simple:
+`AbortController` makes cleanup straightforward:
 
 ```js
 connectedCallback() {

@@ -127,12 +127,11 @@ switches tabs and mounts a fresh <code>&lt;booking-detail&gt;</code>
 element <em>after</em> <code>booking.saved</code> already fired?</p>
 <p>Events tell you something <em>changed</em>; they are not your system
 of record.</p>
-<p>A clean pattern is keeping authoritative state in a backend or a
-dedicated client state service, and using the bus for invalidation and
-snapshots. When a new component connects, it asks the service for its
-current snapshot (or receives it via property, or reads a retained topic
-if your bus supports retained messages), and then subscribes to future
-updates.</p>
+<p>Keep authoritative state in a backend or a dedicated client state
+service, and use the bus for invalidation and snapshots. When a new
+component connects, it asks the service for its current snapshot (or
+receives it via property, or reads a retained topic if your bus supports
+retained messages), and then subscribes to future updates.</p>
 <p>And never rely on a fire-and-forget bus event to guarantee a critical
 side effect like charging a credit card or finalizing a settlement. The
 service owning that operation enforces the business guarantees with the
@@ -143,7 +142,7 @@ confirmed.</p>
 time. If <code>connectedCallback()</code> subscribes to a topic and
 <code>disconnectedCallback()</code> forgets to unsubscribe, you've just
 created a memory leak and ghost handlers firing on dead elements.</p>
-<p><code>AbortController</code> makes cleanup dead simple:</p>
+<p><code>AbortController</code> makes cleanup straightforward:</p>
 <pre class="js"><code>connectedCallback() {
   this.controller?.abort();
   this.controller = new AbortController();

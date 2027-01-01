@@ -46,56 +46,53 @@ large standardized ones your users already have installed.</p>
 stuff</h2>
 <p>Every one of these tools was a relief when it arrived. I
 remember.</p>
-<p><strong>jQuery, 2006.</strong> A simple operation on a page could
-require different code for different browser engines. jQuery gave us a
-concise selector-based API, event handling, DOM manipulation and AJAX
-behind a common interface. The <a
+<p><strong>jQuery, 2006.</strong> If you built web pages in the
+mid-2000s, a basic DOM tweak meant branching around Internet Explorer
+quirks and wrestling with <code>XMLHttpRequest</code> by hand. jQuery
+handed us a clean selector API, event handling, DOM manipulation, and
+AJAX that behaved the same way across engines. Read the <a
 href="https://blog.jquery.com/2006/10/09/jquery-102/">jQuery team's 2006
-release notes</a> make cross-browser fixes a priority, because they were
-a priority for working developers. Today, selectors, class manipulation,
-events and network requests have standardized interfaces across modern
-browser engines. For ordinary DOM work, the original reason to install a
-compatibility layer is often gone. In fact, <a
-href="https://blog.jquery.com/2026/01/17/jquery-4-0-0/">jQuery 4.0's
-release in 2026</a> illustrates a library itself adapting as old browser
-workarounds cease to be needed.</p>
-<p><strong>Module loaders and bundlers.</strong> As pages became
-applications, managing dependencies through a list of script tags became
-painful. RequireJS introduced a practical module-loading system that
-also addressed dependency order and asynchronous loading. Its <a
+release notes</a> and you'll see how much of the job was papering over
+browser bugs. Today, selectors, class toggles, events, and
+<code>fetch</code> work consistently across modern browsers, so the
+original compatibility reason for jQuery is largely gone. Even <a
+href="https://blog.jquery.com/2026/01/17/jquery-4-0-0/">jQuery 4.0 in
+2026</a> trimmed away old browser workarounds that nobody needs anymore.
+If an existing site leans on jQuery plugins and its chaining API, leave
+it alone; on a new page, the browser already does the basic job.</p>
+<p><strong>Module loaders and bundlers.</strong> Once web apps outgrew a
+couple of scripts, keeping a stack of <code>&lt;script&gt;</code> tags
+in the right load order turned into a minefield. RequireJS solved that
+with a real module format and asynchronous loading; its <a
 href="https://requirejs.org/docs/why.html">original design rationale</a>
-explains why developers wanted both discrete source files and efficient
-production delivery. Browser-native ES modules now resolve dependencies
-directly, and import maps let a page map named imports to URLs. A
-bundler remains useful for tree shaking, asset hashing, package
-resolution and optimizing delivery; it no longer has to be the price of
-entry for writing modules.</p>
-<p><strong>Bootstrap, 2011.</strong> The CSS framework gave teams a
-ready-made visual language, reusable controls and consistent page
-structure. Its second release added responsive support and its third
-made mobile-first responsiveness the default, as the <a
-href="https://getbootstrap.com/docs/4.0/about/history/">project's
-history</a> recounts. Today, Flexbox, Grid, container queries and custom
-properties can solve many layout and theming problems directly. What
-Grid won't hand you is a design system, which was always half of what
-people wanted from Bootstrap.</p>
-<p><strong>Transpilers and polyfills.</strong> Writing JavaScript for
-different generations of browsers once meant choosing between the
-language features you wanted and the syntax your customers' browsers
-understood. Babel gave teams a way to use newer syntax while targeting
-older engines; polyfills supplied missing APIs where a faithful
-implementation was possible. The <a href="https://babeljs.io/docs">Babel
-documentation</a> distinguishes those two jobs. As arrow functions,
-classes, promises, and asynchronous functions became interoperable,
-projects targeting supported browsers could use them directly.
-Transpilation remains useful for older targets, JSX, TypeScript and
-other source transformations. A polyfill remains useful for a capability
-missing in a supported browser. The important change is that you can
-make that decision for your target list instead of assuming every line
-of JavaScript needs translating.</p>
-<p><strong>CSS preprocessors.</strong> Sass and LESS brought structure
-to stylesheets when CSS lacked convenient variable declaration and
-nesting. Sass's <a
+reads like a time capsule of how painful script management used to be.
+Now native ES modules resolve dependencies directly, and import maps let
+you map bare specifiers to URLs. Bundlers are still worth having for
+tree shaking, asset hashing, package resolution, and cutting down
+network waterfalls, but you no longer need one just to split code into
+modules.</p>
+<p><strong>Bootstrap, 2011.</strong> Bootstrap gave backend-heavy teams
+a clean look, sensible controls, and a grid system overnight, adding
+responsive layouts in version 2 and going mobile-first in version 3 (as
+the <a href="https://getbootstrap.com/docs/4.0/about/history/">project's
+history</a> notes). Flexbox, Grid, container queries, and custom
+properties now handle layout and theming straight in CSS. What Grid
+won't hand you is a design system, which was always half of what people
+wanted from Bootstrap.</p>
+<p><strong>Transpilers and polyfills.</strong> For years, using modern
+JavaScript syntax meant breaking half your customers' browsers unless
+you ran everything through a compiler. Babel let teams write newer
+syntax while shipping ES5 to older engines, while polyfills filled in
+missing APIs (the <a href="https://babeljs.io/docs">Babel docs</a> draw
+that line cleanly). Once arrow functions, classes, promises, and
+<code>async</code>/<code>await</code> became standard across engines,
+compiling plain JavaScript stopped being mandatory. Transpilers still
+matter for JSX, TypeScript, or legacy browser targets, and polyfills
+still matter for missing APIs; you just get to decide based on your
+actual browser list instead of compiling every file out of habit.</p>
+<p><strong>CSS preprocessors.</strong> Sass and LESS rescued large
+stylesheets back when CSS had no variables, no nesting, and endless
+copy-pasted hex codes. Sass's <a
 href="https://sass-lang.com/documentation/variables/">variables</a> and
 <a href="https://sass-lang.com/documentation/at-rules/mixin/">mixins</a>
 helped reduce duplication and made large design systems easier to
@@ -104,27 +101,28 @@ calculations can now cover many common uses without a preprocessor.
 Native custom properties also participate in the cascade and can change
 at runtime. Sass still has mixins and loops, and CSS doesn't, if
 generating rules is your thing.</p>
-<p><strong>AngularJS and its contemporaries.</strong> In the early
-2010s, keeping application data and a complex DOM synchronized required
-a lot of bookkeeping. AngularJS made synchronization declarative through
-directives and model binding. Its <a
-href="https://docs.angularjs.org/guide/databinding">data-binding
-guide</a> describes a model that stays in step with its view. Modern
-HTML forms, events, property setters, and <code>Proxy</code> can make
-narrow synchronization tasks straightforward; a couple of listeners may
-be all a small screen needs. But <code>Proxy</code> only intercepts
-operations. It gives you no automatic rendering scheduler, dependency
-tracking or lifecycle management.</p>
-<p><strong>React, 2013.</strong> React took a different approach:
-describe views as a function of data, compose them from components, and
-let the runtime handle the updates. <a
+<p><strong>AngularJS and its contemporaries.</strong> By the early
+2010s, keeping complex forms and live UI views synchronized with
+application data by hand produced mountains of fragile DOM code.
+AngularJS tackled that head-on with directives and two-way <a
+href="https://docs.angularjs.org/guide/databinding">data binding</a>.
+Today, standard HTML forms, DOM events, setters, and <code>Proxy</code>
+make modest UI updates straightforward without a framework.
+<code>Proxy</code> only intercepts reads and writes, though; it won't
+give you a rendering scheduler, dependency tracking, or component
+lifecycle management. On screens with heavy interconnected state, a
+framework's reactive model still pulls real weight.</p>
+<p><strong>React, 2013.</strong> React reframed the problem: describe
+the UI as a function of state, break it into components, and let the
+runtime reconcile updates. <a
 href="https://legacy.reactjs.org/blog/2013/06/05/why-react.html">Pete
-Hunt's original explanation</a> described many of the advantages that
-still make React attractive. The native browser now has a standard
-component boundary in Custom Elements, its own lifecycle callbacks,
-templates and style encapsulation through Shadow DOM. Those are useful
-foundations for UI reuse across stacks, though they stop short of
-React's declarative rendering, hooks and ecosystem.</p>
+Hunt's 2013 post</a> laid out why that model clicked, and those reasons
+still hold up. Meanwhile, browsers shipped Custom Elements, lifecycle
+callbacks, <code>&lt;template&gt;</code>, and Shadow DOM. Those give you
+portable, encapsulated components across any stack, though they don't
+give you React's declarative rendering, hooks, or ecosystem. Across
+dozens of interdependent views, React's model pays for itself; for a
+component updating a few DOM nodes, it's a lot of overhead.</p>
 <p>Most of these libraries did three or four jobs at once. The browser
 has since taken over one or two of them, and it's worth knowing
 which.</p>
@@ -446,11 +444,11 @@ constraint validation and <code>FormData</code>. A simple modal is what
 <code>&lt;dialog&gt;</code> is for, though if your design system already
 has a good accessible one, use that. Theme values fit nicely in custom
 properties.</p>
-<p>There's one particularly important boundary: let the framework own
-the DOM it renders. Use its supported lifecycle and element-reference
-mechanisms to invoke an imperative browser API when needed, and clean up
-resources when components disappear. Don't race the framework's renderer
-by manually rearranging nodes it expects to manage.</p>
+<p>One rule matters when mixing the two: let the framework own the DOM
+it renders. Use its supported lifecycle and element-reference mechanisms
+to invoke an imperative browser API when needed, and clean up resources
+when components disappear. Don't race the framework's renderer by
+manually rearranging nodes it expects to manage.</p>
 <h2 id="where-the-browser-still-draws-the-line">Where the browser still
 draws the line</h2>
 <p>The browser is not an operating system, and it will remind you.</p>

@@ -12,7 +12,7 @@ Once the convertible-top CAN bus project (Chapter 8) gave me the mental model, t
 
 What I like most about this design is coexistence. You don't have to blow up an existing React app or server-rendered site to try it. A custom element with a clean DOM contract can sit right inside an existing page, letting you build new features or replace aging ones without betting the company on a rewrite.
 
-I eventually wrote two full companion books on it, *Learning LARC* and *Building with LARC*. Writing hundreds of pages about "simplicity" is its own kind of irony, and it taught me something: a lean execution model doesn't shrink your business domain. State ownership, routing, offline caching, and debugging still need discipline. Left undocumented, a message bus can hide dependencies just as badly as any framework. That is why LARC only earns its place if you pair it with clear topic contracts and tracing.
+I eventually wrote two full companion books on it, *Learning LARC* and *Building with LARC*. Writing hundreds of pages about "simplicity" is its own kind of irony, and it taught me something: a lean execution model doesn't shrink your business domain. State ownership, routing, offline caching, and debugging still need discipline. Left undocumented, a message bus can hide dependencies just as badly as any framework. That is why I wouldn't use LARC without clear topic contracts and tracing.
 
 *Project:* [larcjs.com](https://larcjs.com/)
 
@@ -39,7 +39,7 @@ World     Renderer     UI / input / audio
 adapter
 ```
 
-Because the simulation systems (inventories, economics, recipes, discovery, progression, automation) never touch the DOM or WebGL, I can run fast economy and simulation tests headless in Node, while Playwright handles browser regression checks as a dev-only dependency. None of that test machinery ever ships to players.
+Because the simulation systems (inventories, economics, recipes, discovery, progression, automation) never touch the DOM or WebGL, I can run fast economy and simulation tests headless in Node, while Playwright handles browser regression checks as a dev-only dependency. None of that test tooling ever ships to players.
 
 Building five different games on one engine also taught me where generalization hurts. When I added layer compaction globally, it subtly broke *Gold Fever*'s prospecting balance, so it had to become opt-in. Optimization passes that sped up one game slowed down another. And writing directly against WebGL means owning the graphics plumbing yourself. That is a worthwhile trade for a focused family of games, and a terrible idea if what you need is a general-purpose 3D engine like Godot or Unreal.
 
@@ -53,7 +53,7 @@ I built **CURTV** (pronounced *"See-Your-TeeVee"*, at [curtv.com/crvideo/channel
 
 Then I started putting together additional channels of my own using public-domain footage from the Internet Archive, including **"Film Day at School,"** playing the kind of old educational movies hungover teachers used to roll out on the classroom AV cart.
 
-That's where I hit an unexpected wall. Those old films all had wildly different running times. To pad them out and make the lineup feel fluid and programmed like real television, I needed simple bumpers and intermission cards: a background image, a looping audio track, and a bit of animated text on screen.
+That's where I hit an unexpected wall. Those old films all had very different running times. To pad them out and make the lineup feel fluid and programmed like real television, I needed simple bumpers and intermission cards: a background image, a looping audio track, and a bit of animated text on screen.
 
 I was surprised to find there was no standard, human-readable way to describe that. Your choices jumped straight from hand-coding raw HTML all the way to heavyweight tools like PowerPoint or After Effects.
 
@@ -69,7 +69,7 @@ Qew also illustrates a practical boundary around "no build": during development,
 
 Live music venues run on messy, intertwined workflows: an inquiry comes in, turns into a booking, becomes an event with contracts and production specs, runs through doors and soundcheck, and ends in financial settlement.
 
-For **Backstage**, I wanted the technology stack to stay aggressively ordinary so all my attention stayed on that business spine: a PHP backend serving JSON endpoints, MySQL/MariaDB storing the records (the boring database I argued for in Chapter 6), and a browser-native HTML, CSS, and Web Components frontend wired together with a pinned PAN module.
+For **Backstage**, I wanted the technology stack to stay deliberately ordinary so all my attention stayed on that business spine: a PHP backend serving JSON endpoints, MySQL/MariaDB storing the records (the boring database I argued for in Chapter 6), and a browser-native HTML, CSS, and Web Components frontend wired together with a pinned PAN module.
 
 Because the API boundary stays clean, a compact mobile door-check view and a dense office booking dashboard can share the exact same backend rules without sharing a bloated single-page shell.
 

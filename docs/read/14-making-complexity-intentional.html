@@ -34,40 +34,38 @@ myself what worked and what didn't.</p>
 <p>That experience is the reason I wrote this book. Yours may be
 different. The useful part is running the experiment rather than
 accepting an answer because everyone else has already accepted it.</p>
-<h2 id="ten-principles">Ten principles</h2>
+<h2 id="ten-rules-of-thumb">Ten rules of thumb</h2>
 <ol type="1">
-<li><strong>Evaluate the platform you have today.</strong> Check what
-HTML, CSS, JavaScript, and native Web APIs already provide, within the
-support requirements of your users.</li>
-<li><strong>Understand how the stack got here.</strong> Ask what problem
-each layer originally solved and what problem it solves for you
+<li><strong>Check the browser first.</strong> Look at what HTML, CSS,
+JavaScript, and native Web APIs already ship for your supported browsers
+before installing anything.</li>
+<li><strong>Know why each layer is there.</strong> Ask what problem a
+tool originally solved and whether you still have that problem.</li>
+<li><strong>Price the full lifetime of a dependency.</strong> Count
+upgrades, debugging, onboarding, and exit costs, not just the thirty
+seconds it takes to run <code>npm install</code>.</li>
+<li><strong>Keep source runnable when you can.</strong> A short loop
+from editor to browser is hard to beat; add a compiler or bundler when
+measurements or language needs actually pay for it.</li>
+<li><strong>Size the stack to the app and team.</strong> A public
+inquiry form and a twenty-panel collaborative editor don't need the same
+architecture.</li>
+<li><strong>Keep domain logic out of the DOM.</strong> Draw clean
+contracts between data, services, and UI so you can test business rules
+directly and swap views later.</li>
+<li><strong>Don't cut corners on fundamentals.</strong> A
+zero-dependency repo is worthless if it ships broken security, bad data,
+or an unusable keyboard flow.</li>
+<li><strong>Design foundations upfront; delay everything else.</strong>
+Lock down tenancy, auth, and data ownership early, and write down what
+evidence would make you add or remove optional layers later.</li>
+<li><strong>Measure honestly.</strong> Track install weight, shipped
+bytes, real browser behavior, and maintenance effort, and include the
+numbers that don't flatter your favorite approach.</li>
+<li><strong>Keep an exit door.</strong> Store user data in readable
+formats, wrap third-party libraries behind small adapters, and leave
+enough notes for the engineer who opens the repo five years from
 now.</li>
-<li><strong>Choose the right kind of complexity.</strong> Count the
-benefits and costs of every dependency, including collaboration,
-correctness, accessibility, maintenance and deployment.</li>
-<li><strong>Keep source runnable whenever practical.</strong> Prefer a
-short feedback loop and a clear path from authored code to runtime
-behavior. Use compilation and optimization when they provide a
-worthwhile return.</li>
-<li><strong>Match tooling to the app and the team.</strong> A small
-public form and a deeply interactive collaborative editor may call for
-very different stacks. Familiar conventions can be as valuable as
-technical capabilities.</li>
-<li><strong>Compose small pieces around explicit contracts.</strong>
-Keep domain logic independent of the UI and preserve stable interfaces
-between parts.</li>
-<li><strong>Never economize on fundamentals.</strong> Use proven tools
-where correctness, security, data integrity and accessibility depend on
-them. A short dependency list is a poor substitute for quality.</li>
-<li><strong>Make reversible choices, and name when to revisit
-them.</strong> Plan ahead for critical foundations; add or remove
-optional layers where the evidence supports doing so.</li>
-<li><strong>Measure honestly.</strong> Compare install weight, shipped
-bytes, real browser traces, developer experience and maintenance.
-Publish the inconvenient results too.</li>
-<li><strong>Protect your right to change direction.</strong> Keep data
-readable, isolate external tools where it makes sense, and document how
-to run the system.</li>
 </ol>
 <h2 id="the-one-project-challenge">The one-project challenge</h2>
 <p>If you've spent the last decade building exclusively inside

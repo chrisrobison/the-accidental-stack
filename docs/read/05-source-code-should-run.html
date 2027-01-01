@@ -290,10 +290,10 @@ step for production when measurements justify it.</p>
 compression and sane cache headers is often plenty fast as-is. If you
 end up with hundreds of tiny modules creating a measurable request
 waterfall on slow connections, bundle or preload them. If you want
-content-hashed asset filenames for aggressive long-term caching,
-generate them at deploy time. Several of my own projects ship a
-single-file built artifact for distribution while keeping day-to-day
-development completely build-free.</p>
+content-hashed asset filenames for long-term caching, generate them at
+deploy time. Several of my own projects ship a single-file built
+artifact for distribution while keeping day-to-day development
+completely build-free.</p>
 <p>Either way, test what you actually deploy, not just your local source
 tree. And never put long-lived <code>immutable</code> caching on an
 unversioned URL. Be paranoid about Service Worker updates too, or some

@@ -171,12 +171,12 @@ is still about 4.7 KB gzipped in total.</li>
 <code>assets/index-DnYkROXQ.css</code> (1,934 / 820 B),
 <code>assets/index-BlAihWqb.js</code> (229,046 / 71,305 B).</li>
 </ul>
-<p>Even with no extra runtime libraries (no router, no Redux, no date
-library, no UI kit), this React + Vite implementation used <strong>115
-development/install packages, 38.7 MB across 2,273 files on disk, and
-about 25× more gzipped JavaScript</strong> in the deployed artifact.
-Those are measurements of these two implementations and configurations,
-not fixed costs for every React or browser-native application.</p>
+<p>Even without a router, Redux, date library, or UI kit, this React +
+Vite implementation pulled in <strong>115 development/install packages,
+38.7 MB across 2,273 files on disk, and about 25× more gzipped
+JavaScript</strong> in the deployed artifact. Those are measurements of
+these two implementations and configurations, not fixed costs for every
+React or browser-native application.</p>
 <h2 id="the-parts-that-dont-flatter-me">The parts that don't flatter
 me</h2>
 <p>If you only stare at the bottom rows of that table, it looks like a
@@ -202,7 +202,7 @@ free.</strong> The React build produced 3 files
 You can serve <code>assets/index-*.js</code> with
 <code>Cache-Control: public, max-age=31536000, immutable</code> safely
 on day one. The browser-native version serves 5 unbundled files at
-static URLs. They are fast over HTTP/2, but if you want aggressive
+static URLs. They are fast over HTTP/2, but if you want long-lived
 immutable caching without stale-file bugs, you still need a versioning
 or deploy-manifest step.</p>
 <p><strong>3. These numbers don't measure everything.</strong> Setup,

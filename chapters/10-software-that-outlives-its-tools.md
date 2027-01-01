@@ -22,7 +22,7 @@ Which is not to say every new "standard" deserves the name. I mean the boring on
 
 ### Keep the data readable after the app is gone
 
-Ask one brutal question about anything you build: **if this application disappears tomorrow, what happens to the user's work?**
+Ask one blunt question about anything you build: **if this application disappears tomorrow, what happens to the user's work?**
 
 For creative tools and business systems alike, the data almost always matters longer than the UI wrapped around it. Documents, timelines, music, customer records, and financial ledgers shouldn't be trapped inside an undocumented binary blob or a framework's private serialized store.
 
@@ -36,7 +36,7 @@ If you used the web in the 1990s and 2000s, you remember how normal it was for d
 
 None of those protocols were utopias; spam, moderation, and rough UX caused headaches. Still, they gave users something rare: the ability to pick a different client without abandoning their data or their network.
 
-Application architecture faces the same trade-off on a smaller scale. Adopting a slick, all-encompassing framework or proprietary cloud platform can feel effortless on day one, right up until you realize every component, route, query, and test is written in its private dialect. Sometimes that convenience is a great bargain. Just never sign away portability by accident.
+Application architecture faces the same trade-off on a smaller scale. Adopting an all-encompassing framework or proprietary cloud platform can feel effortless on day one, right up until you realize every component, route, query, and test is written in its private dialect. Sometimes that convenience is worth the lock-in. Just never sign away portability by accident.
 
 ### Build for the engineer five years from now
 
@@ -54,6 +54,6 @@ Inside a component or behind a service boundary, refactor ruthlessly: swap a ren
 
 ### The right to walk away
 
-When you evaluate any tool, framework, or platform, the most underrated question isn't *"How fast can I start using this?"* It's **"How hard is it to stop using this?"**
+When you evaluate any tool, framework, or platform, ask **"How hard is it to stop using this?"** right alongside *"How fast can I start?"*
 
 That brings us to Part IV: prove it.

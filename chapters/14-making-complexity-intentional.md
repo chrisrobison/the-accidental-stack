@@ -6,18 +6,18 @@ What I found instead was that I could build a component bus, a WebGL game engine
 
 That experience is the reason I wrote this book. Yours may be different. The useful part is running the experiment rather than accepting an answer because everyone else has already accepted it.
 
-### Ten principles
+### Ten rules of thumb
 
-1. **Evaluate the platform you have today.** Check what HTML, CSS, JavaScript, and native Web APIs already provide, within the support requirements of your users.
-2. **Understand how the stack got here.** Ask what problem each layer originally solved and what problem it solves for you now.
-3. **Choose the right kind of complexity.** Count the benefits and costs of every dependency, including collaboration, correctness, accessibility, maintenance and deployment.
-4. **Keep source runnable whenever practical.** Prefer a short feedback loop and a clear path from authored code to runtime behavior. Use compilation and optimization when they provide a worthwhile return.
-5. **Match tooling to the app and the team.** A small public form and a deeply interactive collaborative editor may call for very different stacks. Familiar conventions can be as valuable as technical capabilities.
-6. **Compose small pieces around explicit contracts.** Keep domain logic independent of the UI and preserve stable interfaces between parts.
-7. **Never economize on fundamentals.** Use proven tools where correctness, security, data integrity and accessibility depend on them. A short dependency list is a poor substitute for quality.
-8. **Make reversible choices, and name when to revisit them.** Plan ahead for critical foundations; add or remove optional layers where the evidence supports doing so.
-9. **Measure honestly.** Compare install weight, shipped bytes, real browser traces, developer experience and maintenance. Publish the inconvenient results too.
-10. **Protect your right to change direction.** Keep data readable, isolate external tools where it makes sense, and document how to run the system.
+1. **Check the browser first.** Look at what HTML, CSS, JavaScript, and native Web APIs already ship for your supported browsers before installing anything.
+2. **Know why each layer is there.** Ask what problem a tool originally solved and whether you still have that problem.
+3. **Price the full lifetime of a dependency.** Count upgrades, debugging, onboarding, and exit costs, not just the thirty seconds it takes to run `npm install`.
+4. **Keep source runnable when you can.** A short loop from editor to browser is hard to beat; add a compiler or bundler when measurements or language needs actually pay for it.
+5. **Size the stack to the app and team.** A public inquiry form and a twenty-panel collaborative editor don't need the same architecture.
+6. **Keep domain logic out of the DOM.** Draw clean contracts between data, services, and UI so you can test business rules directly and swap views later.
+7. **Don't cut corners on fundamentals.** A zero-dependency repo is worthless if it ships broken security, bad data, or an unusable keyboard flow.
+8. **Design foundations upfront; delay everything else.** Lock down tenancy, auth, and data ownership early, and write down what evidence would make you add or remove optional layers later.
+9. **Measure honestly.** Track install weight, shipped bytes, real browser behavior, and maintenance effort, and include the numbers that don't flatter your favorite approach.
+10. **Keep an exit door.** Store user data in readable formats, wrap third-party libraries behind small adapters, and leave enough notes for the engineer who opens the repo five years from now.
 
 ### The one-project challenge
 

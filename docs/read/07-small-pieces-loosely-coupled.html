@@ -23,13 +23,12 @@
 <main>
 <article>
 <p class="kicker">Part III: Composing Software</p><h1>Chapter 7: Small Pieces, Loosely Coupled</h1>
-<p>Everybody in software claims to love modularity. The hard part is
-drawing the boundaries in the right places.</p>
-<p>Splitting a ten-thousand-line app into a hundred files doesn't
-automatically make it modular. If forty of those files mutate the same
-shared state object, depend on mysterious initialization order, and
-can't be tested without booting the entire application, you haven't
-built a modular system. You've just spread a monolith across more
+<p>Everybody in software claims to love modularity, yet drawing
+boundaries in the right places is where projects go wrong.</p>
+<p>Splitting a ten-thousand-line app into a hundred files doesn't make
+it modular. If forty of those files mutate the same shared state object,
+depend on mysterious initialization order, and can't be tested without
+booting the whole app, you've only spread a monolith across more
 folders.</p>
 <p>A component earns its boundary when it has one recognizable job, a
 clear public contract, and enough independence that you can understand
@@ -149,8 +148,8 @@ building an undocumented mini-framework instead of a component.</p>
 kitchen-sink components</h2>
 <p>Resist the urge to build one universal
 <code>&lt;super-dashboard&gt;</code> element configured by a 300-line
-JSON schema. Small, focused elements composed in plain HTML are
-dramatically easier to read, test, and rearrange:</p>
+JSON schema. Small, focused elements composed in plain HTML are much
+easier to read, test, and rearrange:</p>
 <pre class="html"><code>&lt;venue-dashboard&gt;
   &lt;date-range-filter&gt;&lt;/date-range-filter&gt;
   &lt;door-counter capacity=&quot;250&quot;&gt;&lt;/door-counter&gt;

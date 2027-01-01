@@ -2,9 +2,9 @@
 
 ## Chapter 7: Small Pieces, Loosely Coupled
 
-Everybody in software claims to love modularity. The hard part is drawing the boundaries in the right places.
+Everybody in software claims to love modularity, yet drawing boundaries in the right places is where projects go wrong.
 
-Splitting a ten-thousand-line app into a hundred files doesn't automatically make it modular. If forty of those files mutate the same shared state object, depend on mysterious initialization order, and can't be tested without booting the entire application, you haven't built a modular system. You've just spread a monolith across more folders.
+Splitting a ten-thousand-line app into a hundred files doesn't make it modular. If forty of those files mutate the same shared state object, depend on mysterious initialization order, and can't be tested without booting the whole app, you've only spread a monolith across more folders.
 
 A component earns its boundary when it has one recognizable job, a clear public contract, and enough independence that you can understand it or rip it out and replace it without rewriting the neighbors around it. That is equally true of a native custom element, a React component, or a server-rendered template.
 
@@ -103,7 +103,7 @@ When a component starts accumulating twenty-five optional attributes to handle e
 
 ### Composition beats kitchen-sink components
 
-Resist the urge to build one universal `<super-dashboard>` element configured by a 300-line JSON schema. Small, focused elements composed in plain HTML are dramatically easier to read, test, and rearrange:
+Resist the urge to build one universal `<super-dashboard>` element configured by a 300-line JSON schema. Small, focused elements composed in plain HTML are much easier to read, test, and rearrange:
 
 ```html
 <venue-dashboard>
